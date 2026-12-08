@@ -53,10 +53,6 @@
 <nav class="navbar">
     <div class="nav-container">
         <div class="logo-icon"><img src="icon1.png" alt="Logo"></div>
-        <div class="nav-search-wrapper">
-            <i class="fas fa-search"></i>
-            <input type="text" id="navSearchInput" class="nav-search-box" placeholder="Search...">
-        </div>
     </div>
 </nav>
 
@@ -82,12 +78,6 @@
 
 <div class="main-content">
     <div id="homePage">
-        <div class="categories-wrapper">
-            <div class="categories-container">
-                <div class="category-grid" id="categoryGrid"></div>
-            </div>
-        </div>
-        
         <div class="banner-slider-container" id="bannerSlider">
             <div class="banner-slider-wrapper" id="bannerWrapper"></div>
             <div class="banner-dots" id="bannerDots"></div>
@@ -113,6 +103,20 @@
                 <div class="hero-description" id="heroDesc">Download The Best Addons, Texture Packs, Worlds, Skins, And Even Mashups</div>
             </div>
         </section>
+        <div class="search-row">
+            <div class="search-row-inner">
+                <div class="nav-search-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="navSearchInput" class="nav-search-box" placeholder="Search...">
+                </div>
+                <button type="button" class="category-toggle" id="categoryToggle" aria-haspopup="true" aria-expanded="false" aria-controls="categoryPanel">
+                    <i class="fas fa-search"></i><span id="categoryToggleLabel" class="sr-only">All</span><i class="fas fa-caret-down category-caret"></i>
+                </button>
+                <div class="category-panel" id="categoryPanel">
+                    <div class="category-grid" id="categoryGrid"></div>
+                </div>
+            </div>
+        </div>
         <div class="container">
             <div class="content-header">
                 <div class="result-info"><span id="showingText">Showing</span> <strong id="resultCount">0</strong> <span id="itemsText">Items</span></div>
@@ -873,6 +877,11 @@ function renderCategories() {
     const counts = {};
     visibleItems.forEach(i => counts[i.category] = (counts[i.category] || 0) + 1);
     counts["all"] = visibleItems.length;
+    const activeCat = CATEGORIES.find(c => c.id === activeCategory);
+    const toggleLabel = document.getElementById("categoryToggleLabel");
+    if (activeCat && toggleLabel) toggleLabel.textContent = activeCat.name[currentLanguage];
+    const toggleBtn = document.getElementById("categoryToggle");
+    if (toggleBtn) toggleBtn.setAttribute("aria-label", currentLanguage === "id" ? "Kategori" : "Categories");
     document.getElementById("categoryGrid").innerHTML = CATEGORIES.map(cat => `
         <div class="category-chip ${activeCategory === cat.id ? 'active' : ''}" data-category="${cat.id}">
             <i class="${cat.icon}"></i>
@@ -885,6 +894,7 @@ function renderCategories() {
             activeCategory = chip.dataset.category; 
             renderCategories(); 
             renderItems(); 
+            setCategoryPanel(false);
         }); 
     });
 }
@@ -1255,6 +1265,25 @@ if (navSearchInput) navSearchInput.addEventListener("input", (e) => {
     searchKeyword = e.target.value; 
     renderItems(); 
 });
+
+function setCategoryPanel(open) {
+    const panel = document.getElementById("categoryPanel");
+    const toggle = document.getElementById("categoryToggle");
+    if (!panel || !toggle) return;
+    panel.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+}
+(function () {
+    const toggle = document.getElementById("categoryToggle");
+    if (toggle) toggle.addEventListener("click", () => {
+        const panel = document.getElementById("categoryPanel");
+        setCategoryPanel(!(panel && panel.classList.contains("open")));
+    });
+    document.addEventListener("click", (e) => {
+        if (!e.target.closest(".search-row-inner")) setCategoryPanel(false);
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setCategoryPanel(false); });
+})();
 
 document.addEventListener("keydown", (e) => { 
     if ((e.ctrlKey || e.metaKey) && e.key === 'k') { 
