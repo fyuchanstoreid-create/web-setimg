@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="author" content="FaizCraftMC">
+    <meta name="copyright" content="FaizCraftMC 2026">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
+    <meta property="og:title" content="FaizCraftMC Marketplace">
+    <meta property="og:description" content="Download addon Minecraft gratis & terbaru.">
+    <meta property="og:image" content="https://faizcraftmc.vercel.app/thumbnail.png">
+    <meta property="og:site_name" content="FaizCraftMC Marketplace">
+    <title>FaizCraftMC Marketplace</title>
+    <meta name="description" content="Download addon, texture pack, world, skin, dan mashups terbaru di FaizCraftMC Marketplace.">
+    <meta name="monetag" content="582a4d4a08d31c498419544b6d4848b3">
+    <link rel="icon" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0XY6DZNWBK"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-0XY6DZNWBK');
+    </script>
+    
+    <script>
+        const BANNER_IMAGES = [
+            "BANNER.jpg"
+        ];
+    </script>
+    
+    <style>
+        @font-face {
+            font-family: 'DaFontMinecraft';
+            src: url('Minecraft.ttf') format('truetype');
+            font-weight: 900;
+            font-style: normal;
+            font-display: swap;
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-animation"></div>
+<div class="particles" id="particles"></div>
+
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo-icon"><img src="icon1.png" alt="Logo"></div>
+        <div class="nav-search-wrapper">
+            <i class="fas fa-search"></i>
+            <input type="text" id="navSearchInput" class="nav-search-box" placeholder="Search...">
+        </div>
+    </div>
+</nav>
+
+<!-- Filter lup untuk navbar liquid glass (Chrome/Edge). Browser lain tetap memakai kaca bening. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <filter id="lens" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feImage preserveAspectRatio="none" result="map" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='64'><defs><linearGradient id='r' x1='0' y1='0' x2='1' y2='0'><stop offset='0' stop-color='%23f00'/><stop offset='1' stop-color='%23000'/></linearGradient><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%2300a300'/><stop offset='1' stop-color='%23005c00'/></linearGradient></defs><rect width='240' height='64' fill='%23000'/><rect width='240' height='64' fill='url(%23r)'/><rect width='240' height='64' fill='url(%23g)' style='mix-blend-mode:screen'/></svg>"/>
+        <feDisplacementMap in="SourceGraphic" in2="map" scale="60" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+</svg>
+
+<div class="bottom-nav">
+    <button class="nav-tab active" data-tab="home"><i class="fas fa-home"></i><span id="navHomeText">Home</span></button>
+    <button class="nav-tab" data-tab="settings"><i class="fas fa-sliders-h"></i><span id="navSettingsText">Settings</span></button>
+</div>
+
+<div class="side-buttons-left">
+    <button class="side-btn tutorial-btn" id="tutorialBtn"><i class="fas fa-question-circle"></i></button>
+</div>
+<div class="side-buttons-right">
+    <button class="side-btn feedback-btn" id="fabBtn"><i class="fas fa-comment-dots"></i></button>
+</div>
+
+<div class="main-content">
+    <div id="homePage">
+        <div class="categories-wrapper">
+            <div class="categories-container">
+                <div class="category-grid" id="categoryGrid"></div>
+            </div>
+        </div>
+        
+        <div class="banner-slider-container" id="bannerSlider">
+            <div class="banner-slider-wrapper" id="bannerWrapper"></div>
+            <div class="banner-dots" id="bannerDots"></div>
+        </div>
+        
+        <div class="support-section">
+            <div class="support-container">
+                <div class="support-icon"><i class="fas fa-heart"></i></div>
+                <h2 class="support-title"><span id="supportTitle">Support</span> <span class="gradient-text">FaizCraftMC</span></h2>
+                <p class="support-desc" id="supportDesc">Dukung perkembangan website FaizCraftMC Marketplace dengan donasi sekecil apapun. Setiap dukungan sangat berarti! ❤️</p>
+                <a href="https://saweria.co/FaizCraftMC" target="_blank" rel="noopener noreferrer" class="support-btn">
+                    <i class="fas fa-coffee"></i> <span id="supportBtnText">Support Us</span>
+                </a>
+            </div>
+        </div>
+        
+        <section class="hero">
+            <div class="hero-content">
+                <div class="title-line">
+                    <h1><span class="gradient-text">FaizCraftMC</span></h1>
+                    <div class="subtitle-text">MARKETPLACE</div>
+                </div>
+                <div class="hero-description" id="heroDesc">Download The Best Addons, Texture Packs, Worlds, Skins, And Even Mashups</div>
+            </div>
+        </section>
+        <div class="container">
+            <div class="content-header">
+                <div class="result-info"><span id="showingText">Showing</span> <strong id="resultCount">0</strong> <span id="itemsText">Items</span></div>
+            </div>
+            <div class="content-grid" id="contentGrid"><div class="loader"><i class="fas fa-spinner fa-pulse"></i> Loading marketplace...</div></div>
+        </div>
+    </div>
+    <div id="settingsPage" class="settings-page">
+        <div class="settings-card">
+            <h2 class="settings-title"><i class="fas fa-sliders-h"></i><span id="settingsTitle">Settings</span></h2>
+            
+            <div class="social-section">
+                <div class="social-item">
+                    <a href="https://whatsapp.com/channel/0029VaxJXqeDp2Q2AzLEWk0g" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <i class="fab fa-whatsapp"></i>
+                        <span id="socialChannelText">Saluran</span>
+                        <span class="social-url">whatsapp.com/channel/0029VaxJXqeDp2Q2AzLEWk0g</span>
+                        <i class="fas fa-arrow-right social-arrow"></i>
+                    </a>
+                </div>
+                <div class="social-item">
+                    <a href="https://linktr.ee/FaizCraftMC" target="_blank" rel="noopener noreferrer" class="social-link">
+                        <i class="fas fa-link"></i>
+                        <span id="socialAllLinkText">All Link</span>
+                        <span class="social-url">linktr.ee/FaizCraftMC</span>
+                        <i class="fas fa-arrow-right social-arrow"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="settings-option">
+                <label><span><i class="fas fa-globe"></i> <span id="languageLabel">Language</span></span>
+                    <select id="languageSelectOption" class="lang-select">
+                        <option value="en">🇬🇧 English</option>
+                        <option value="id">🇮🇩 Indonesia</option>
+                    </select>
+                </label>
+            </div>
+            <div class="settings-note"><i class="fas fa-info-circle"></i> <span id="settingsNote">Language will change immediately</span></div>
+        </div>
+        <div class="footer"><p>© 2026 FaizCraftMC Marketplace</p></div>
+    </div>
+</div>
+
+<div class="footer" id="mainFooter"><p>© 2026 FaizCraftMC Marketplace</p></div>
+<div class="security-badge">🔒 Secured v2.0</div>
+
+<div id="tutorialModal" class="tutorial-modal">
+    <div class="tutorial-modal-content">
+        <div class="modal-header"><h2><i class="fas fa-graduation-cap"></i> <span id="tutorialModalTitle">Tutorial</span></h2><div class="close-modal" id="closeTutorialModal">&times;</div></div>
+        <div id="tutorialListContainer"><div class="tutorial-list" id="tutorialList"></div></div>
+        <div id="videoPlayerContainer" class="video-player-container">
+            <button class="back-to-list" id="backToListBtn"><i class="fas fa-arrow-left"></i> <span id="backToListText">Back to Tutorial List</span></button>
+            <div class="video-wrapper-custom" id="videoWrapper">
+                <iframe id="tutorialIframe" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="editItemModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header"><h2><i class="fas fa-edit"></i> <span id="editItemTitle">Edit Item</span></h2><div class="close-modal" id="closeEditModal">&times;</div></div>
+        <form id="editItemForm">
+            <input type="hidden" id="editItemId">
+            <div class="form-group"><label id="editTitleLabel">Title</label><input type="text" id="editTitle" required></div>
+            <div class="form-group"><label id="editCategoryLabel">Category</label>
+                <select id="editCategory">
+                    <option value="addon">Addon</option>
+                    <option value="texture">Texture Pack</option>
+                    <option value="world">World</option>
+                    <option value="skin">Skin</option>
+                    <option value="mashup">Mashup</option>
+                </select>
+            </div>
+            <div class="form-group"><label id="editDescLabel">Description</label><textarea id="editDescription" rows="4" required placeholder="Use bullet points with - or * to create list"></textarea></div>
+            <div class="form-group"><label id="editDownloadLinkLabel">Download Link</label><input type="url" id="editDownloadUrl" placeholder="https://..."></div>
+            <div class="form-group"><label id="editImageUrlLabel">Main Image URL</label><input type="url" id="editImageUrl" placeholder="https://..."></div>
+            <div class="form-group"><label id="editVideoUrlLabel">YouTube Video URL</label><input type="url" id="editVideoUrl" placeholder="https://youtu.be/..."></div>
+            <div class="form-group"><label id="editExtraImagesLabel">Extra Images (comma separated)</label><input type="text" id="editExtraImages" placeholder="https://image1.jpg, https://image2.jpg"></div>
+            <div class="form-group">
+                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                    <input type="checkbox" id="editVisible">
+                    <span id="editShowLabel">Show on Marketplace</span>
+                </label>
+            </div>
+            <button type="submit" class="btn-submit"><i class="fas fa-save"></i> <span id="saveChangesBtn">Save Changes</span></button>
+        </form>
+    </div>
+</div>
+
+<div id="feedbackModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header"><h2><i class="fab fa-telegram"></i> <span id="feedbackTitle">Send Feedback</span></h2><div class="close-modal" id="closeFeedbackModal">&times;</div></div>
+        <form id="feedbackForm">
+            <div class="form-group"><label id="feedbackNameLabel">Name</label><input type="text" id="feedbackName" placeholder="Your name" required></div>
+            <div class="form-group"><label id="feedbackRatingLabel">Rating</label>
+                <div class="rating" id="ratingStars">
+                    <i class="far fa-star" data-rating="1"></i>
+                    <i class="far fa-star" data-rating="2"></i>
+                    <i class="far fa-star" data-rating="3"></i>
+                    <i class="far fa-star" data-rating="4"></i>
+                    <i class="far fa-star" data-rating="5"></i>
+                </div>
+            </div>
+            <div class="form-group"><label id="feedbackMessageLabel">Message</label><textarea id="feedbackMessage" rows="4" placeholder="Write feedback or request..." required></textarea></div>
+            <button type="submit" class="btn-submit" id="feedbackSubmitBtn"><i class="fab fa-telegram"></i> <span id="sendBtnText">Send</span></button>
+        </form>
+        <div id="feedbackRateLimitInfo" style="text-align:center; margin-top:0.8rem; font-size:0.8rem; opacity:0.5;"></div>
+    </div>
+</div>
+
+<div id="maintenanceOverlay" class="maintenance-overlay hidden">
+    <div class="maintenance-icon"><i class="fas fa-tools"></i></div>
+    <h2>Under <span class="m-letter" id="mLetter">M</span>aintenance</h2>
+    <p>The website is currently under maintenance.<br>Please come back later.</p>
+    <p class="small-text">FaizCraftMC</p>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+
+let db = null;
+let allItems = [];
+let activeCategory = "all";
+let searchKeyword = "";
+let selectedRating = 0;
+let isMaintenanceMode = false;
+let mClickCount = 0;
+let isBypassActive = false;
+let bypassTimeout = null;
+let savedScrollPosition = 0;
+let currentLanguage = "en";
+let typingInterval = null;
+let currentPhraseIndex = 0;
+let currentCharIndex = 0;
+let isDeleting = false;
+let currentTab = "home";
+
+let bannerImages = [];
+let bannerCurrentIndex = 0;
+let bannerAutoSlideInterval = null;
+let isBannerTransitioning = false;
+
+let isDragging = false;
+let startX = 0;
+let currentTranslate = 0;
+let prevTranslate = 0;
+let dragStartIndex = 0;
+
+const NOTIFIED_ITEMS_KEY = "faizcraftmc_notified_items";
+const NOTIFICATION_TIMESTAMP_KEY = "faizcraftmc_last_notification_time";
+let notifiedItemIds = new Set();
+
+// 🆕 KEY UNTUK SNAPSHOT ITEM (disimpan di localStorage, biar tetap ada walau refresh)
+const ITEMS_SNAPSHOT_KEY = "faizcraftmc_items_snapshot";
+// 🆕 KEY UNTUK MENANDAI APAKAH USER SUDAH PERNAH LOAD PERTAMA KALI
+const FIRST_VISIT_KEY = "faizcraftmc_first_visit_done";
+
+// 🆕 BATCHING NOTIFIKASI: kumpulkan item baru, tampilkan sekaligus setelah delay
+const NOTIF_BATCH_DELAY_MS = 3000;
+let pendingNotifyItems = new Set();
+let notifBatchTimer = null;
+
+const FEEDBACK_LIMIT = 5;
+const FEEDBACK_WINDOW_MS = 60000;
+let feedbackHistory = [];
+
+const PLACEHOLDER_TEXTS_EN = ["Search...", "Search Addons By FaizCraftMC..."];
+const PLACEHOLDER_TEXTS_ID = ["Cari...", "Cari Addon oleh FaizCraftMC..."];
+
+const TYPING_SPEED = 70;
+const DELETING_SPEED = 45;
+const PAUSE_BETWEEN = 2000;
+
+const DEFAULT_IMAGE = "https://picsum.photos/id/20/400/200";
+const DEFAULT_BANNER = "BANNER3.jpg";
+
+const translations = {
+    en: {
+        navHome: "Home", navSettings: "Settings",
+        heroDesc: "Download The Best Addons, Texture Packs, Worlds, Skins, And Even Mashups",
+        statDownloads: "Total Downloads", statItems: "Items Available", showing: "Showing", items: "Items",
+        settingsTitle: "Settings", languageLabel: "Language", settingsNote: "Language will change immediately",
+        loading: "Loading marketplace...", emptyTitle: "No Content Yet",
+        emptyDesc: "There are no items available at this time", notFoundTitle: "Item Not Found",
+        notFoundDesc: "Sorry, \"{keyword}\" is not available at this time. Try another keyword",
+        clickHint: "Click for details & download",
+        tutorialModalTitle: "Tutorial", backToListText: "Back to Tutorial List",
+        supportTitle: "Support", supportDesc: "Support the development of FaizCraftMC Marketplace website with any donation. Every support means a lot! ❤️", supportBtn: "Support Us",
+        socialChannel: "Channel", socialAllLink: "All Link",
+        feedbackLimit: "You can send {remaining} more feedback in this minute",
+        feedbackLimitReached: "Limit reached! Please wait {seconds} seconds",
+        newItemAdded: "+{count} New Item Added",
+        byCreator: "by"
+    },
+    id: {
+        navHome: "Beranda", navSettings: "Pengaturan",
+        heroDesc: "Download Addon, Texture Pack, Dunia, Kulit, dan Mashup Terbaik",
+        statDownloads: "Total Unduhan", statItems: "Item Tersedia", showing: "Menampilkan", items: "Item",
+        settingsTitle: "Pengaturan", languageLabel: "Bahasa", settingsNote: "Bahasa akan berubah segera",
+        loading: "Memuat marketplace...", emptyTitle: "Belum Ada Konten",
+        emptyDesc: "Saat ini belum ada item yang tersedia", notFoundTitle: "Item Tidak Ditemukan",
+        notFoundDesc: "Maaf, \"{keyword}\" tidak tersedia saat ini. Coba kata kunci lain",
+        clickHint: "Klik untuk detail & unduh",
+        tutorialModalTitle: "Tutorial", backToListText: "Kembali ke Daftar Tutorial",
+        supportTitle: "Dukung", supportDesc: "Dukung perkembangan website FaizCraftMC Marketplace dengan donasi sekecil apapun. Setiap dukungan sangat berarti! ❤️", supportBtn: "Dukung Kami",
+        socialChannel: "Saluran", socialAllLink: "Semua Link",
+        feedbackLimit: "Anda bisa kirim {remaining} lagi dalam menit ini",
+        feedbackLimitReached: "Batas tercapai! Tunggu {seconds} detik",
+        newItemAdded: "+{count} Item Baru Ditambahkan",
+        byCreator: "oleh"
+    }
+};
+
+function sanitizeHTML(str) {
+    if (!str) return '';
+    const temp = document.createElement('div');
+    temp.textContent = str;
+    return temp.innerHTML;
+}
+
+function safeEscape(str) { return sanitizeHTML(str); }
+
+function slugify(text) {
+    if (!text) return '';
+    return text
+        .toString()
+        .toLowerCase()
+        .trim()
+        .replace(/\s+/g, '-')
+        .replace(/[^\w\-]+/g, '')
+        .replace(/\-\-+/g, '-')
+        .replace(/^-+/, '')
+        .replace(/-+$/, '');
+}
+
+function getItemSlug(item) {
+    if (item.slug && item.slug.trim() !== '') {
+        return slugify(item.slug);
+    }
+    return slugify(item.title);
+}
+
+function showToast(msg, isErr = false, isNewItem = false) {
+    const toast = document.createElement("div");
+    toast.className = `toast ${isErr ? "error" : ""} ${isNewItem ? "new-item" : ""}`;
+    toast.innerHTML = `<i class="fas ${isErr ? 'fa-circle-exclamation' : (isNewItem ? 'fa-plus-circle' : 'fa-circle-check')}"></i> ${safeEscape(msg)}`;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 4000);
+}
+
+// ============================================================
+// 🔥 HITUNG RATING RATA-RATA (MULTI-USER, MAX 5.0)
+// ============================================================
+
+function calculateAverageRating(item) {
+    let values = [];
+    
+    // Prioritas 1: field `ratings` (object {userId: rating})
+    if (item.ratings && typeof item.ratings === 'object' && !Array.isArray(item.ratings)) {
+        values = Object.values(item.ratings)
+            .map(v => Number(v))
+            .filter(v => v >= 1 && v <= 5);
+    }
+    
+    // Fallback: field `rating` (single number dari sistem lama)
+    if (values.length === 0 && item.rating && Number(item.rating) >= 1 && Number(item.rating) <= 5) {
+        values = [Number(item.rating)];
+    }
+    
+    if (values.length === 0) return { avg: 0, count: 0 };
+    
+    const sum = values.reduce((s, v) => s + v, 0);
+    const avg = sum / values.length;
+    const finalAvg = Math.min(avg, 5.0);
+    
+    return { avg: finalAvg, count: values.length };
+}
+
+// ============================================================
+// 🔒 BANNER SLIDER FUNCTIONS
+// ============================================================
+
+function loadBannerImages() {
+    if (typeof BANNER_IMAGES !== 'undefined' && BANNER_IMAGES.length > 0) {
+        bannerImages = BANNER_IMAGES;
+    } else {
+        bannerImages = [DEFAULT_BANNER];
+    }
+    renderBannerSlider();
+    startBannerAutoSlide();
+}
+
+function renderBannerSlider() {
+    const wrapper = document.getElementById('bannerWrapper');
+    const dotsContainer = document.getElementById('bannerDots');
+    
+    if (!wrapper || !dotsContainer) return;
+    
+    wrapper.innerHTML = bannerImages.map((img, index) => `
+        <div class="banner-slide" data-index="${index}">
+            <img src="${safeEscape(img)}" alt="Banner ${index + 1}" loading="lazy" onerror="this.src='${DEFAULT_BANNER}'">
+        </div>
+    `).join('');
+    
+    dotsContainer.innerHTML = bannerImages.map((_, index) => `
+        <div class="banner-dot ${index === 0 ? 'active' : ''}" data-index="${index}"></div>
+    `).join('');
+    
+    bannerCurrentIndex = 0;
+    updateBannerPosition();
+    
+    document.querySelectorAll('.banner-dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+            const index = parseInt(dot.dataset.index);
+            stopBannerAutoSlide();
+            goToBannerSlide(index);
+            setTimeout(startBannerAutoSlide, 5000);
+        });
+    });
+    
+    setupBannerDrag();
+}
+
+function updateBannerPosition() {
+    const wrapper = document.getElementById('bannerWrapper');
+    if (!wrapper) return;
+    const totalSlides = bannerImages.length;
+    if (totalSlides === 0) return;
+    const offset = -bannerCurrentIndex * 100;
+    wrapper.style.transform = `translateX(${offset}%)`;
+    document.querySelectorAll('.banner-dot').forEach((dot, index) => {
+        dot.classList.toggle('active', index === bannerCurrentIndex);
+    });
+}
+
+function goToBannerSlide(index) {
+    if (isBannerTransitioning) return;
+    if (index < 0 || index >= bannerImages.length) return;
+    isBannerTransitioning = true;
+    bannerCurrentIndex = index;
+    updateBannerPosition();
+    setTimeout(() => { isBannerTransitioning = false; }, 500);
+}
+
+function nextBannerSlide() {
+    if (bannerImages.length === 0) return;
+    const nextIndex = (bannerCurrentIndex + 1) % bannerImages.length;
+    goToBannerSlide(nextIndex);
+}
+
+function startBannerAutoSlide() {
+    if (bannerAutoSlideInterval) {
+        clearInterval(bannerAutoSlideInterval);
+        bannerAutoSlideInterval = null;
+    }
+    if (bannerImages.length <= 1) return;
+    bannerAutoSlideInterval = setInterval(() => { nextBannerSlide(); }, 5000);
+}
+
+function stopBannerAutoSlide() {
+    if (bannerAutoSlideInterval) {
+        clearInterval(bannerAutoSlideInterval);
+        bannerAutoSlideInterval = null;
+    }
+}
+
+function setupBannerDrag() {
+    const wrapper = document.getElementById('bannerWrapper');
+    if (!wrapper) return;
+    wrapper.addEventListener('touchstart', dragStart, { passive: true });
+    wrapper.addEventListener('touchmove', dragMove, { passive: true });
+    wrapper.addEventListener('touchend', dragEnd, { passive: true });
+    wrapper.addEventListener('mousedown', dragStart);
+    wrapper.addEventListener('mousemove', dragMove);
+    wrapper.addEventListener('mouseup', dragEnd);
+    wrapper.addEventListener('mouseleave', dragEnd);
+}
+
+function dragStart(e) {
+    if (bannerImages.length <= 1) return;
+    stopBannerAutoSlide();
+    isDragging = true;
+    startX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
+    dragStartIndex = bannerCurrentIndex;
+    prevTranslate = -bannerCurrentIndex * 100;
+    currentTranslate = prevTranslate;
+    const wrapper = document.getElementById('bannerWrapper');
+    wrapper.style.transition = 'none';
+}
+
+function dragMove(e) {
+    if (!isDragging) return;
+    e.preventDefault();
+    const currentX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+    const container = e.target.closest('.banner-slider-container');
+    const diff = (currentX - startX) / (container ? container.offsetWidth : 1) * 100;
+    currentTranslate = prevTranslate + diff;
+    const maxTranslate = 0;
+    const minTranslate = -(bannerImages.length - 1) * 100;
+    if (currentTranslate > maxTranslate) currentTranslate = maxTranslate - (currentTranslate - maxTranslate) * 0.3;
+    if (currentTranslate < minTranslate) currentTranslate = minTranslate - (currentTranslate - minTranslate) * 0.3;
+    const wrapper = document.getElementById('bannerWrapper');
+    wrapper.style.transform = `translateX(${currentTranslate}%)`;
+}
+
+function dragEnd(e) {
+    if (!isDragging) return;
+    isDragging = false;
+    const wrapper = document.getElementById('bannerWrapper');
+    wrapper.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+    const totalSlides = bannerImages.length;
+    const currentPos = -currentTranslate / 100;
+    let targetIndex = Math.round(currentPos);
+    targetIndex = Math.max(0, Math.min(targetIndex, totalSlides - 1));
+    const diff = currentTranslate - prevTranslate;
+    const threshold = 15;
+    if (Math.abs(diff) > threshold) {
+        if (diff < 0) targetIndex = Math.min(bannerCurrentIndex + 1, totalSlides - 1);
+        else targetIndex = Math.max(bannerCurrentIndex - 1, 0);
+    }
+    bannerCurrentIndex = targetIndex;
+    updateBannerPosition();
+    setTimeout(startBannerAutoSlide, 5000);
+}
+
+// ============================================================
+// 🔒 NOTIFICATION SYSTEM
+// ============================================================
+
+function loadNotifiedItems() {
+    const stored = localStorage.getItem(NOTIFIED_ITEMS_KEY);
+    const timestamp = localStorage.getItem(NOTIFICATION_TIMESTAMP_KEY);
+    if (timestamp) {
+        const lastTime = parseInt(timestamp);
+        const twoDaysAgo = Date.now() - (2 * 24 * 60 * 60 * 1000);
+        if (lastTime < twoDaysAgo) {
+            localStorage.removeItem(NOTIFIED_ITEMS_KEY);
+            localStorage.removeItem(NOTIFICATION_TIMESTAMP_KEY);
+            notifiedItemIds = new Set();
+            return;
+        }
+    }
+    if (stored) {
+        try { notifiedItemIds = new Set(JSON.parse(stored)); }
+        catch(e) { notifiedItemIds = new Set(); }
+    } else {
+        notifiedItemIds = new Set();
+    }
+}
+
+function saveNotifiedItems() {
+    localStorage.setItem(NOTIFIED_ITEMS_KEY, JSON.stringify([...notifiedItemIds]));
+    localStorage.setItem(NOTIFICATION_TIMESTAMP_KEY, Date.now().toString());
+}
+
+function markItemAsNotified(itemId) {
+    if (!notifiedItemIds.has(itemId)) {
+        notifiedItemIds.add(itemId);
+        saveNotifiedItems();
+    }
+}
+
+// 🆕 AMBIL SNAPSHOT SEBELUMNYA DARI LOCALSTORAGE
+function getPreviousSnapshot() {
+    try {
+        const raw = localStorage.getItem(ITEMS_SNAPSHOT_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        return (parsed && typeof parsed === 'object') ? parsed : null;
+    } catch(e) {
+        return null;
+    }
+}
+
+// 🆕 SIMPAN SNAPSHOT KE LOCALSTORAGE
+function savePreviousSnapshot(items) {
+    const snapshot = {};
+    items.forEach(item => {
+        snapshot[item.id] = {
+            visible: item.visible !== false
+        };
+    });
+    try {
+        localStorage.setItem(ITEMS_SNAPSHOT_KEY, JSON.stringify(snapshot));
+    } catch(e) { /* ignore quota error */ }
+}
+
+// 🆕 FLUSH PENDING NOTIFIKASI: tampilkan notif gabungan setelah delay
+function flushPendingNotifications() {
+    notifBatchTimer = null;
+    
+    if (pendingNotifyItems.size === 0) return;
+    
+    const count = pendingNotifyItems.size;
+    
+    // Tandai semua sebagai notified
+    pendingNotifyItems.forEach(id => {
+        markItemAsNotified(id);
+    });
+    
+    // Kosongkan pending
+    pendingNotifyItems.clear();
+    
+    // Tampilkan notif gabungan
+    const t = translations[currentLanguage];
+    const msg = t.newItemAdded.replace('{count}', count);
+    showToast(msg, false, true);
+}
+
+// 🔔 DETEKSI ITEM BARU + HIDDEN → VISIBLE (dengan BATCHING)
+// Aturan:
+// - Kalau user BELUM PERNAH buka web (first visit) → simpan snapshot, JANGAN notif
+// - Kalau user SUDAH PERNAH buka web → bandingkan snapshot lama vs sekarang:
+//   - Item baru / hidden→visible → masukkan ke pendingNotifyItems
+//   - Timer 3 detik → tampilkan notif gabungan "+N Item Baru Ditambahkan"
+//   - Jadi kalau visible 30 item satu-satu dalam 3 detik → muncul "+30" sekaligus
+function checkAndNotifyNewItems(items) {
+    const prevSnapshot = getPreviousSnapshot();
+    const isFirstVisit = !localStorage.getItem(FIRST_VISIT_KEY);
+    
+    // Kalau first visit → simpan snapshot & tandai, JANGAN notif
+    if (isFirstVisit || !prevSnapshot) {
+        savePreviousSnapshot(items);
+        localStorage.setItem(FIRST_VISIT_KEY, "1");
+        return 0;
+    }
+    
+    // 🔄 Reset notified status untuk item yang sekarang hidden
+    // biar kalau nanti di-visible-kan lagi, bisa dinotif ulang
+    items.forEach(item => {
+        if (item.visible === false && notifiedItemIds.has(item.id)) {
+            notifiedItemIds.delete(item.id);
+        }
+    });
+    saveNotifiedItems();
+    
+    // Kumpulkan item yang perlu dinotif (TIDAK langsung show toast)
+    items.forEach(item => {
+        const isVisible = item.visible !== false;
+        const prev = prevSnapshot[item.id];
+        
+        // Skip kalau item tidak visible
+        if (!isVisible) return;
+        
+        // Skip kalau sudah pernah dinotif
+        if (notifiedItemIds.has(item.id)) return;
+        
+        // Skip kalau sudah ada di pending
+        if (pendingNotifyItems.has(item.id)) return;
+        
+        if (!prev) {
+            // 🆕 Item benar-benar baru (tidak ada di snapshot lama)
+            pendingNotifyItems.add(item.id);
+        } else if (prev.visible === false && isVisible === true) {
+            // 👁️ Item lama yang baru di-visible-kan (hidden → visible)
+            pendingNotifyItems.add(item.id);
+        }
+    });
+    
+    // Simpan snapshot terbaru untuk perbandingan berikutnya
+    savePreviousSnapshot(items);
+    
+    // Kalau ada yang pending → jadwalkan flush setelah delay
+    if (pendingNotifyItems.size > 0) {
+        if (notifBatchTimer) clearTimeout(notifBatchTimer);
+        notifBatchTimer = setTimeout(flushPendingNotifications, NOTIF_BATCH_DELAY_MS);
+    }
+    
+    return pendingNotifyItems.size;
+}
+
+// ============================================================
+// 🔒 ANTI SPAM FEEDBACK
+// ============================================================
+
+function canSendFeedback() {
+    const now = Date.now();
+    feedbackHistory = feedbackHistory.filter(time => now - time < FEEDBACK_WINDOW_MS);
+    return feedbackHistory.length < FEEDBACK_LIMIT;
+}
+
+function getRemainingFeedback() {
+    const now = Date.now();
+    feedbackHistory = feedbackHistory.filter(time => now - time < FEEDBACK_WINDOW_MS);
+    return FEEDBACK_LIMIT - feedbackHistory.length;
+}
+
+function getWaitTimeSeconds() {
+    if (feedbackHistory.length === 0) return 0;
+    const now = Date.now();
+    const oldest = feedbackHistory[0];
+    const waitUntil = oldest + FEEDBACK_WINDOW_MS;
+    return Math.ceil((waitUntil - now) / 1000);
+}
+
+function updateFeedbackUI() {
+    const infoEl = document.getElementById('feedbackRateLimitInfo');
+    if (!infoEl) return;
+    const remaining = getRemainingFeedback();
+    const t = translations[currentLanguage];
+    if (remaining > 0) {
+        infoEl.textContent = t.feedbackLimit.replace('{remaining}', remaining);
+        infoEl.style.color = 'rgba(255,255,255,0.5)';
+    } else {
+        const wait = getWaitTimeSeconds();
+        infoEl.textContent = t.feedbackLimitReached.replace('{seconds}', wait);
+        infoEl.style.color = '#ffa502';
+    }
+}
+
+function recordFeedback() {
+    feedbackHistory.push(Date.now());
+    updateFeedbackUI();
+    setTimeout(updateFeedbackUI, FEEDBACK_WINDOW_MS);
+}
+
+setInterval(updateFeedbackUI, 1000);
+
+// ============================================================
+// 🔒 FUNGSI LAINNYA
+// ============================================================
+
+function loadLanguagePreference() {
+    const saved = localStorage.getItem("faizcraft_language");
+    currentLanguage = (saved === "id" || saved === "en") ? saved : "en";
+    const langSelect = document.getElementById("languageSelectOption");
+    if (langSelect) langSelect.value = currentLanguage;
+    applyLanguage();
+}
+
+function saveLanguagePreference() {
+    localStorage.setItem("faizcraft_language", currentLanguage);
+}
+
+function applyLanguage() {
+    const t = translations[currentLanguage];
+    document.getElementById("navHomeText").innerText = t.navHome;
+    document.getElementById("navSettingsText").innerText = t.navSettings;
+    document.getElementById("heroDesc").innerText = t.heroDesc;
+    const statDownloadLabel = document.getElementById("statDownloadLabel");
+    const statItemsLabel = document.getElementById("statItemsLabel");
+    if (statDownloadLabel) statDownloadLabel.innerText = t.statDownloads;
+    if (statItemsLabel) statItemsLabel.innerText = t.statItems;
+    document.getElementById("showingText").innerText = t.showing;
+    document.getElementById("itemsText").innerText = t.items;
+    document.getElementById("settingsTitle").innerText = t.settingsTitle;
+    document.getElementById("languageLabel").innerText = t.languageLabel;
+    document.getElementById("settingsNote").innerText = t.settingsNote;
+    if (document.getElementById("tutorialModalTitle")) document.getElementById("tutorialModalTitle").innerText = t.tutorialModalTitle;
+    if (document.getElementById("backToListText")) document.getElementById("backToListText").innerText = t.backToListText;
+    document.getElementById("supportTitle").innerText = t.supportTitle;
+    document.getElementById("supportDesc").innerText = t.supportDesc;
+    document.getElementById("supportBtnText").innerText = t.supportBtn;
+    document.getElementById("socialChannelText").innerText = t.socialChannel;
+    document.getElementById("socialAllLinkText").innerText = t.socialAllLink;
+    updateFeedbackUI();
+    renderTutorialList();
+    restartTypingAnimation();
+    renderCategories();
+    renderItems();
+}
+
+function getPlaceholderTexts() {
+    return currentLanguage === "id" ? PLACEHOLDER_TEXTS_ID : PLACEHOLDER_TEXTS_EN;
+}
+
+function startTypingAnimation() {
+    const searchInput = document.getElementById("navSearchInput");
+    if (!searchInput) return;
+    const placeholderTexts = getPlaceholderTexts();
+    function animatePlaceholder() {
+        const currentPhrase = placeholderTexts[currentPhraseIndex];
+        if (!isDeleting) {
+            if (currentCharIndex <= currentPhrase.length) {
+                searchInput.placeholder = currentPhrase.substring(0, currentCharIndex);
+                currentCharIndex++;
+                typingInterval = setTimeout(animatePlaceholder, TYPING_SPEED);
+            } else {
+                isDeleting = true;
+                typingInterval = setTimeout(animatePlaceholder, PAUSE_BETWEEN);
+            }
+        } else {
+            if (currentCharIndex > 0) {
+                searchInput.placeholder = currentPhrase.substring(0, currentCharIndex - 1);
+                currentCharIndex--;
+                typingInterval = setTimeout(animatePlaceholder, DELETING_SPEED);
+            } else {
+                isDeleting = false;
+                currentPhraseIndex = (currentPhraseIndex + 1) % placeholderTexts.length;
+                typingInterval = setTimeout(animatePlaceholder, TYPING_SPEED);
+            }
+        }
+    }
+    if (typingInterval) clearTimeout(typingInterval);
+    currentCharIndex = 0;
+    isDeleting = false;
+    animatePlaceholder();
+}
+
+function restartTypingAnimation() {
+    if (typingInterval) clearTimeout(typingInterval);
+    currentCharIndex = 0;
+    isDeleting = false;
+    currentPhraseIndex = 0;
+    startTypingAnimation();
+}
+
+function isLinkValid(url) { 
+    if (!url) return false;
+    if (url === "#" || url === "" || url === "https://#" || url === "http://#") return false;
+    return true;
+}
+
+function isValidImageUrl(url) { 
+    if (!url || url === "") return false; 
+    if (url.match(/^[A-Za-z]:\\/i) || url.match(/^file:\/\//i)) return false; 
+    if (url.includes("drive.google.com")) return false; 
+    return true;
+}
+
+function getValidImageUrl(url, isDetail = false) { 
+    return isValidImageUrl(url) ? url : (isDetail ? "https://picsum.photos/id/20/800/400" : DEFAULT_IMAGE); 
+}
+
+function formatNumber(n) { 
+    return n?.toLocaleString() || "0"; 
+}
+
+function getCategoryIcon(cat) { 
+    const icons = { addon: "🧩", texture: "🎨", world: "🌍", skin: "👤", mashup: "⚡" }; 
+    return icons[cat] || "📦"; 
+}
+
+async function updateStats() { 
+    let totalDl = allItems.reduce((s, i) => s + (i.downloads || 0), 0); 
+    const totalItemsEl = document.getElementById("totalItems");
+    const totalDownloadsEl = document.getElementById("totalDownloads");
+    if (totalItemsEl) totalItemsEl.innerText = allItems.filter(i => i.visible !== false).length; 
+    if (totalDownloadsEl) totalDownloadsEl.innerText = formatNumber(totalDl); 
+}
+
+const CATEGORIES = [
+    { id: "all", name: { en: "All", id: "Semua" }, icon: "fas fa-th-large" },
+    { id: "addon", name: { en: "Addons", id: "Addon" }, icon: "fas fa-puzzle-piece" },
+    { id: "texture", name: { en: "Texture Packs", id: "Paket Tekstur" }, icon: "fas fa-palette" },
+    { id: "world", name: { en: "Worlds", id: "Dunia" }, icon: "fas fa-globe-asia" },
+    { id: "skin", name: { en: "Skins", id: "Kulit" }, icon: "fas fa-user-astronaut" },
+    { id: "mashup", name: { en: "Mashups", id: "Mashup" }, icon: "fas fa-code-branch" }
+];
+
+function renderCategories() {
+    const visibleItems = allItems.filter(i => i.visible !== false);
+    const counts = {};
+    visibleItems.forEach(i => counts[i.category] = (counts[i.category] || 0) + 1);
+    counts["all"] = visibleItems.length;
+    document.getElementById("categoryGrid").innerHTML = CATEGORIES.map(cat => `
+        <div class="category-chip ${activeCategory === cat.id ? 'active' : ''}" data-category="${cat.id}">
+            <i class="${cat.icon}"></i>
+            <span class="category-name">${safeEscape(cat.name[currentLanguage])}</span>
+            <span class="category-count">${counts[cat.id] || 0}</span>
+        </div>
+    `).join("");
+    document.querySelectorAll(".category-chip").forEach(chip => { 
+        chip.addEventListener("click", () => { 
+            activeCategory = chip.dataset.category; 
+            renderCategories(); 
+            renderItems(); 
+        }); 
+    });
+}
+
+function renderItems() {
+    let filtered = allItems.filter(i => { 
+        const isVisible = i.visible !== false; 
+        return (activeCategory === "all" || i.category === activeCategory) && 
+               (!searchKeyword.trim() || 
+                i.title.toLowerCase().includes(searchKeyword.toLowerCase()) || 
+                i.description.toLowerCase().includes(searchKeyword.toLowerCase())) && 
+               isVisible; 
+    });
+    
+    filtered.sort((a, b) => {
+        if (a.pinned && !b.pinned) return -1;
+        if (!a.pinned && b.pinned) return 1;
+        return (b.order || 0) - (a.order || 0);
+    });
+    
+    const t = translations[currentLanguage];
+    document.getElementById("resultCount").innerText = filtered.length;
+    const grid = document.getElementById("contentGrid");
+    
+    if (!filtered.length) {
+        if (searchKeyword.trim() !== "") { 
+            grid.innerHTML = `<div class="empty-state"><i class="fas fa-search"></i><h3>${safeEscape(t.notFoundTitle)}</h3><p>${safeEscape(t.notFoundDesc.replace("{keyword}", searchKeyword))}</p></div>`; 
+        } else { 
+            grid.innerHTML = `<div class="empty-state"><i class="fas fa-box-open"></i><h3>${safeEscape(t.emptyTitle)}</h3><p>${safeEscape(t.emptyDesc)}</p></div>`; 
+        }
+        return;
+    }
+    
+    grid.innerHTML = filtered.map(item => { 
+        const imgUrl = getValidImageUrl(item.imageUrl, false); 
+        const title = safeEscape(item.title);
+        const desc = safeEscape(item.description.substring(0, 90)) + (item.description.length > 90 ? '...' : '');
+        const category = safeEscape(item.category.toUpperCase());
+        const icon = getCategoryIcon(item.category);
+        const clickHint = safeEscape(t.clickHint);
+        
+        // 🔥 HITUNG RATING RATA-RATA DARI SEMUA USER
+        const ratingData = calculateAverageRating(item);
+        const avgRating = ratingData.avg;
+        
+        const ratingDisplay = avgRating > 0 
+            ? `<span class="rating-display"><i class="fas fa-star"></i> ${avgRating.toFixed(1)}</span>` 
+            : `<span class="rating-display no-rating"><i class="far fa-star"></i> —</span>`;
+        
+        const creatorDisplay = item.creator 
+            ? `<span class="creator-display">by ${safeEscape(item.creator)}</span>` 
+            : '';
+        
+        const pinnedBadge = item.pinned ? '<span style="background:#ffa502;color:#0a0c15;font-size:0.5rem;padding:0.1rem 0.5rem;border-radius:30px;font-weight:700;margin-left:0.5rem;">📌</span>' : '';
+        const newBadge = item.isNew ? '<span style="background:#ff4757;color:white;font-size:0.5rem;padding:0.1rem 0.5rem;border-radius:30px;font-weight:700;margin-left:0.5rem;">NEW</span>' : '';
+        
+        return `<div class="card" data-id="${safeEscape(item.id)}">
+            <div class="card-image-wrapper">
+                <img class="card-image" src="${safeEscape(imgUrl)}" alt="${title}" loading="lazy" onerror="this.src='${DEFAULT_IMAGE}'">
+            </div>
+            <div class="card-category-badge">${icon} ${category} ${pinnedBadge} ${newBadge}</div>
+            <div class="card-content">
+                <h3 class="card-title">${title}</h3>
+                <p class="card-desc">${desc}</p>
+                <div class="card-footer">
+                    ${creatorDisplay}
+                    ${ratingDisplay}
+                </div>
+                <div class="click-hint"><i class="fas fa-mouse-pointer"></i> ${clickHint}</div>
+            </div>
+        </div>`; 
+    }).join("");
+    
+    document.querySelectorAll(".card").forEach(card => { 
+        card.addEventListener("click", () => { 
+            const id = card.dataset.id; 
+            const item = allItems.find(i => i.id === id); 
+            if (item) {
+                sessionStorage.setItem('detailItem', JSON.stringify(item));
+                sessionStorage.setItem('detailScrollPos', window.scrollY.toString());
+                sessionStorage.setItem('detailLanguage', currentLanguage);
+                const slug = getItemSlug(item);
+                window.location.href = '/shared/' + encodeURIComponent(slug);
+            }
+        }); 
+    });
+}
+
+function updateMaintenanceOverlay() { 
+    const overlay = document.getElementById("maintenanceOverlay"); 
+    if (!overlay) return; 
+    if (isMaintenanceMode && !isBypassActive) { 
+        overlay.classList.remove("hidden"); 
+        document.body.classList.add("maintenance-lock"); 
+    } else { 
+        overlay.classList.add("hidden"); 
+        document.body.classList.remove("maintenance-lock"); 
+    } 
+}
+
+async function loadMaintenanceStatus() { 
+    if (!db) return; 
+    try { 
+        const doc = await db.collection("settings").doc("maintenance").get(); 
+        isMaintenanceMode = doc.exists ? (doc.data().enabled || false) : false; 
+        if (!doc.exists) await db.collection("settings").doc("maintenance").set({ enabled: false }); 
+        updateMaintenanceOverlay(); 
+    } catch(e) { console.warn(e); } 
+}
+
+function setupMClickHandler() { 
+    const mLetter = document.getElementById("mLetter"); 
+    if (!mLetter) return; 
+    let resetTimeout = null; 
+    mLetter.addEventListener("click", () => { 
+        mClickCount++; 
+        if (mClickCount >= 20 && !isBypassActive) { 
+            isBypassActive = true; 
+            if (bypassTimeout) clearTimeout(bypassTimeout); 
+            bypassTimeout = setTimeout(() => { isBypassActive = false; updateMaintenanceOverlay(); }, 30 * 60 * 1000); 
+            updateMaintenanceOverlay(); 
+            mClickCount = 0; 
+        } else if (mClickCount >= 20) { mClickCount = 0; } 
+        if (resetTimeout) clearTimeout(resetTimeout); 
+        resetTimeout = setTimeout(() => { mClickCount = 0; }, 5000); 
+    }); 
+}
+
+const tutorials = [
+    { id: 1, title: { en: "How To Open SFL Link", id: "Cara Membuka Link SFL" }, description: { en: "Step by Step Guide to Opening SFL Links", id: "Panduan Langkah Langkah Membuka Link SFL" }, videoId: "9XofAWcQAKI", duration: "0:55", type: "shorts" }
+];
+
+function renderTutorialList() {
+    const container = document.getElementById("tutorialList");
+    if (!container) return;
+    container.innerHTML = tutorials.map(tutorial => `
+        <div class="tutorial-item" data-video-id="${safeEscape(tutorial.videoId)}" data-video-type="${safeEscape(tutorial.type)}">
+            <div class="tutorial-item-icon"><i class="fas fa-play-circle"></i></div>
+            <div class="tutorial-item-info">
+                <div class="tutorial-item-title">${safeEscape(tutorial.title[currentLanguage])}</div>
+                <div class="tutorial-item-desc">${safeEscape(tutorial.description[currentLanguage])}</div>
+            </div>
+            <div class="tutorial-item-duration"><i class="fas fa-clock"></i> ${safeEscape(tutorial.duration)}</div>
+        </div>
+    `).join("");
+    document.querySelectorAll(".tutorial-item").forEach(item => {
+        item.addEventListener("click", () => {
+            const videoId = item.dataset.videoId;
+            const videoType = item.dataset.videoType;
+            playTutorialVideo(videoId, videoType);
+        });
+    });
+}
+
+function playTutorialVideo(videoId, videoType) {
+    const iframe = document.getElementById("tutorialIframe");
+    const container = document.getElementById("videoPlayerContainer");
+    const listContainer = document.getElementById("tutorialListContainer");
+    const videoWrapper = document.getElementById("videoWrapper");
+    if (videoType === 'shorts') videoWrapper.classList.add('shorts');
+    else videoWrapper.classList.remove('shorts');
+    iframe.src = `https://www.youtube.com/embed/${safeEscape(videoId)}?autoplay=1&rel=0`;
+    listContainer.style.display = "none";
+    container.classList.add("active");
+}
+
+function showTutorialList() {
+    const iframe = document.getElementById("tutorialIframe");
+    const container = document.getElementById("videoPlayerContainer");
+    const listContainer = document.getElementById("tutorialListContainer");
+    iframe.src = "";
+    listContainer.style.display = "block";
+    container.classList.remove("active");
+}
+
+// ============================================================
+// 🔒 START APP
+// ============================================================
+
+async function startApp() {
+    try {
+        console.log('🔄 Loading config from server...');
+        const res = await fetch('/api/config');
+        const config = await res.json();
+        
+        firebase.initializeApp(config.firebase);
+        db = firebase.firestore();
+        db.enablePersistence({ synchronizeTabs: true }).catch(() => {});
+        
+        console.log('✅ Firebase connected');
+        console.log('✅ Telegram loaded!');
+        
+        loadNotifiedItems();
+        setupMClickHandler();
+        loadMaintenanceStatus();
+        loadLanguagePreference();
+        await loadItems();
+        loadBannerImages();
+        startTypingAnimation();
+        switchTab("home");
+        
+        setInterval(async () => { 
+            if (db && !isMaintenanceMode) {
+                await loadItems();
+            }
+        }, 30000);
+        
+        const slider = document.getElementById('bannerSlider');
+        if (slider) {
+            slider.addEventListener('mouseenter', stopBannerAutoSlide);
+            slider.addEventListener('mouseleave', startBannerAutoSlide);
+        }
+        
+    } catch(e) {
+        console.error('❌ Error:', e);
+        showToast('⚠️ Gagal koneksi ke server!', true);
+        bannerImages = [DEFAULT_BANNER];
+        renderBannerSlider();
+        startBannerAutoSlide();
+    }
+}
+
+async function loadItems() {
+    if (!db) { 
+        allItems = []; 
+        renderCategories(); 
+        renderItems(); 
+        updateStats(); 
+        return; 
+    }
+    try { 
+        const snap = await db.collection("items").get(); 
+        const newItems = []; 
+        snap.forEach(doc => newItems.push({ id: doc.id, ...doc.data() })); 
+        newItems.sort((a, b) => (a.order || 0) - (b.order || 0)); 
+        
+        checkAndNotifyNewItems(newItems);
+        allItems = newItems; 
+    } catch(e) { allItems = []; }
+    renderCategories(); 
+    renderItems(); 
+    updateStats(); 
+}
+
+async function sendToTelegram(name, rating, message) {
+    const cleanName = String(name || "").trim().slice(0, 80);
+    const cleanMessage = String(message || "").trim().slice(0, 1500);
+    const numericRating = Number(rating);
+
+    if (!cleanName || !cleanMessage || !Number.isInteger(numericRating) ||
+        numericRating < 1 || numericRating > 5) {
+        showToast('⚠️ Periksa kembali nama, rating, dan pesan!', true);
+        return false;
+    }
+
+    try {
+        const res = await fetch('/api/feedback', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                name: cleanName,
+                rating: numericRating,
+                message: cleanMessage
+            })
+        });
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || !result.success) {
+            console.error('Feedback API error:', result.error || res.status);
+            return false;
+        }
+        return true;
+    } catch (e) {
+        console.error('❌ Feedback request failed:', e);
+        return false;
+    }
+}
+
+function switchTab(tab) {
+    currentTab = tab;
+    const homePage = document.getElementById("homePage");
+    const settingsPage = document.getElementById("settingsPage");
+    const mainFooter = document.getElementById("mainFooter");
+    const homeTab = document.querySelector('.nav-tab[data-tab="home"]');
+    const settingsTab = document.querySelector('.nav-tab[data-tab="settings"]');
+    if (tab === "home") { 
+        homePage.style.display = "block"; 
+        settingsPage.classList.remove("active"); 
+        homeTab.classList.add("active"); 
+        settingsTab.classList.remove("active");
+        mainFooter.style.display = "block";
+    } else { 
+        homePage.style.display = "none"; 
+        settingsPage.classList.add("active"); 
+        homeTab.classList.remove("active"); 
+        settingsTab.classList.add("active");
+        mainFooter.style.display = "none";
+    }
+}
+
+startApp();
+
+const feedbackModal = document.getElementById("feedbackModal");
+const fabBtn = document.getElementById("fabBtn");
+const closeFeedback = document.getElementById("closeFeedbackModal");
+const feedbackSubmitBtn = document.getElementById("feedbackSubmitBtn");
+
+fabBtn.onclick = () => {
+    updateFeedbackUI();
+    feedbackModal.classList.add("show");
+};
+closeFeedback.onclick = () => feedbackModal.classList.remove("show");
+window.addEventListener("click", (e) => { if (e.target === feedbackModal) feedbackModal.classList.remove("show"); });
+
+const ratingStars = document.querySelectorAll("#ratingStars i");
+ratingStars.forEach(star => star.addEventListener("click", () => { 
+    selectedRating = parseInt(star.dataset.rating); 
+    ratingStars.forEach(s => { 
+        if (parseInt(s.dataset.rating) <= selectedRating) s.className = "fas fa-star"; 
+        else s.className = "far fa-star"; 
+    }); 
+}));
+
+document.getElementById("feedbackForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    
+    if (!canSendFeedback()) {
+        const wait = getWaitTimeSeconds();
+        const t = translations[currentLanguage];
+        showToast(`⏳ ${t.feedbackLimitReached.replace('{seconds}', wait)}`, true);
+        return;
+    }
+    
+    const name = document.getElementById("feedbackName").value.trim(); 
+    const msg = document.getElementById("feedbackMessage").value.trim();
+    
+    if (!name || !msg) { showToast("Isi nama dan pesan!", true); return; }
+    if (selectedRating === 0) { showToast("Klik rating bintangnya!", true); return; }
+    
+    feedbackSubmitBtn.disabled = true;
+    feedbackSubmitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Mengirim...';
+    
+    const ok = await sendToTelegram(name, selectedRating, msg);
+    
+    if (ok) {
+        showToast("✅ Feedback terkirim!");
+        recordFeedback();
+    } else {
+        showToast("⚠️ Gagal mengirim!", true);
+    }
+    
+    document.getElementById("feedbackName").value = ""; 
+    document.getElementById("feedbackMessage").value = "";
+    ratingStars.forEach(s => s.className = "far fa-star"); 
+    selectedRating = 0;
+    
+    feedbackSubmitBtn.disabled = false;
+    feedbackSubmitBtn.innerHTML = '<i class="fab fa-telegram"></i> <span id="sendBtnText">Send</span>';
+    
+    updateFeedbackUI();
+    
+    if (ok) {
+        setTimeout(() => feedbackModal.classList.remove("show"), 1000);
+    }
+});
+
+const navSearchInput = document.getElementById("navSearchInput");
+if (navSearchInput) navSearchInput.addEventListener("input", (e) => { 
+    searchKeyword = e.target.value; 
+    renderItems(); 
+});
+
+document.addEventListener("keydown", (e) => { 
+    if ((e.ctrlKey || e.metaKey) && e.key === 'k') { 
+        e.preventDefault(); 
+        if (navSearchInput) navSearchInput.focus(); 
+    } 
+});
+
+const languageSelectOption = document.getElementById("languageSelectOption");
+if (languageSelectOption) languageSelectOption.addEventListener("change", (e) => { 
+    currentLanguage = e.target.value; 
+    saveLanguagePreference(); 
+    applyLanguage(); 
+});
+
+document.querySelectorAll('.nav-tab').forEach(btn => { 
+    btn.addEventListener('click', () => { 
+        const tab = btn.dataset.tab; 
+        switchTab(tab); 
+    }); 
+});
+
+const tutorialModal = document.getElementById("tutorialModal");
+const tutorialBtn = document.getElementById("tutorialBtn");
+const closeTutorialModal = document.getElementById("closeTutorialModal");
+const backToListBtn = document.getElementById("backToListBtn");
+
+tutorialBtn.addEventListener("click", () => {
+    showTutorialList();
+    tutorialModal.classList.add("show");
+});
+closeTutorialModal.addEventListener("click", () => tutorialModal.classList.remove("show"));
+window.addEventListener("click", (e) => { if (e.target === tutorialModal) tutorialModal.classList.remove("show"); });
+if (backToListBtn) backToListBtn.addEventListener("click", showTutorialList);
+
+for (let i = 0; i < 50; i++) {
+    const particle = document.createElement("div");
+    particle.classList.add("particle");
+    particle.style.width = Math.random() * 3 + "px";
+    particle.style.height = particle.style.width;
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration = Math.random() * 10 + 8 + "s";
+    particle.style.animationDelay = Math.random() * 5 + "s";
+    document.getElementById("particles").appendChild(particle);
+}
+
+console.log('✅ FaizCraftMC Ready!');
+console.log('📡 Telegram token loaded from server!');
+console.log('🛡️ Anti-spam: Max 5 feedback per minute!');
+console.log('⭐ Multi-user rating system active!');
+console.log('🔗 URL cantik /shared/:slug aktif!');
+console.log('🔔 Smart notification: new item + hidden→visible aktif!');
+</script>
+</body>
+</html>
