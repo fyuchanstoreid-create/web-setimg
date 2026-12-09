@@ -28,13 +28,6 @@
         gtag('js', new Date());
         gtag('config', 'G-0XY6DZNWBK');
     </script>
-    
-    <script>
-        const BANNER_IMAGES = [
-            "BANNER.jpg"
-        ];
-    </script>
-    
     <style>
         @font-face {
             font-family: 'DaFontMinecraft';
@@ -260,10 +253,14 @@ let currentCharIndex = 0;
 let isDeleting = false;
 let currentTab = "home";
 
-let bannerImages = [];
+let bannerItems = [];
 let bannerCurrentIndex = 0;
 let bannerAutoSlideInterval = null;
 let isBannerTransitioning = false;
+let bannerDragMoved = false;
+let bannerSignature = "";
+const TOP_BANNER_LIMIT = 5;          // jumlah addon di banner
+const TOP_BANNER_CATEGORY = "all";   // "all" = semua item, ganti "addon" kalau hanya kategori Addon
 
 let isDragging = false;
 let startX = 0;
@@ -309,6 +306,7 @@ const translations = {
         emptyDesc: "There are no items available at this time", notFoundTitle: "Item Not Found",
         notFoundDesc: "Sorry, \"{keyword}\" is not available at this time. Try another keyword",
         clickHint: "Click for details & download",
+        topDownloadLabel: "Top Downloaded", bannerDownloads: "downloads",
         tutorialModalTitle: "Tutorial", backToListText: "Back to Tutorial List",
         supportTitle: "Support", supportDesc: "Support the development of FaizCraftMC Marketplace website with any donation. Every support means a lot! ❤️", supportBtn: "Support Us",
         socialChannel: "Channel", socialAllLink: "All Link",
@@ -326,6 +324,7 @@ const translations = {
         emptyDesc: "Saat ini belum ada item yang tersedia", notFoundTitle: "Item Tidak Ditemukan",
         notFoundDesc: "Maaf, \"{keyword}\" tidak tersedia saat ini. Coba kata kunci lain",
         clickHint: "Klik untuk detail & unduh",
+        topDownloadLabel: "Paling Banyak Diunduh", bannerDownloads: "unduhan",
         tutorialModalTitle: "Tutorial", backToListText: "Kembali ke Daftar Tutorial",
         supportTitle: "Dukung", supportDesc: "Dukung perkembangan website FaizCraftMC Marketplace dengan donasi sekecil apapun. Setiap dukungan sangat berarti! ❤️", supportBtn: "Dukung Kami",
         socialChannel: "Saluran", socialAllLink: "Semua Link",
@@ -405,13 +404,36 @@ function calculateAverageRating(item) {
 // 🔒 BANNER SLIDER FUNCTIONS
 // ============================================================
 
-function loadBannerImages() {
-    if (typeof BANNER_IMAGES !== 'undefined' && BANNER_IMAGES.length > 0) {
-        bannerImages = BANNER_IMAGES;
-    } else {
-        bannerImages = [DEFAULT_BANNER];
-    }
+function openItemDetail(id) {
+    const item = allItems.find(i => i.id === id);
+    if (!item) return;
+    sessionStorage.setItem('detailItem', JSON.stringify(item));
+    sessionStorage.setItem('detailScrollPos', window.scrollY.toString());
+    sessionStorage.setItem('detailLanguage', currentLanguage);
+    window.location.href = '/shared/' + encodeURIComponent(getItemSlug(item));
+}
+
+function getTopDownloadedItems() {
+    return allItems
+        .filter(i => i.visible !== false && (TOP_BANNER_CATEGORY === "all" || i.category === TOP_BANNER_CATEGORY))
+        .sort((a, b) => ((b.downloads || 0) - (a.downloads || 0)) || ((b.order || 0) - (a.order || 0)))
+        .slice(0, TOP_BANNER_LIMIT);
+}
+
+// Dipanggil setiap data item dimuat ulang: ranking dihitung ulang, banner berubah otomatis
+function updateTopBanner() {
+    const slider = document.getElementById('bannerSlider');
+    if (!slider) return;
+    const top = getTopDownloadedItems();
+    slider.style.display = top.length ? '' : 'none';
+    const signature = currentLanguage + '|' + top.map(i => [i.id, i.downloads || 0, i.title, i.imageUrl].join(':')).join('|');
+    if (signature === bannerSignature) return;
+    bannerSignature = signature;
+    const prevId = bannerItems[bannerCurrentIndex] && bannerItems[bannerCurrentIndex].id;
+    bannerItems = top;
     renderBannerSlider();
+    const keep = top.findIndex(i => i.id === prevId);
+    if (keep > 0) { bannerCurrentIndex = keep; updateBannerPosition(); }
     startBannerAutoSlide();
 }
 
@@ -420,14 +442,31 @@ function renderBannerSlider() {
     const dotsContainer = document.getElementById('bannerDots');
     
     if (!wrapper || !dotsContainer) return;
+    const t = translations[currentLanguage];
     
-    wrapper.innerHTML = bannerImages.map((img, index) => `
-        <div class="banner-slide" data-index="${index}">
-            <img src="${safeEscape(img)}" alt="Banner ${index + 1}" loading="lazy" onerror="this.src='${DEFAULT_BANNER}'">
-        </div>
-    `).join('');
+    wrapper.innerHTML = bannerItems.map((item, index) => {
+        const imgUrl = getValidImageUrl(item.imageUrl, true);
+        const rating = calculateAverageRating(item).avg;
+        const desc = safeEscape((item.description || '').substring(0, 120)) + ((item.description || '').length > 120 ? '...' : '');
+        return `
+        <div class="banner-slide" data-index="${index}" data-id="${safeEscape(item.id)}" role="link" tabindex="0" aria-label="${safeEscape(item.title)}">
+            <img src="${safeEscape(imgUrl)}" alt="${safeEscape(item.title)}" loading="${index === 0 ? 'eager' : 'lazy'}" onerror="this.src='${DEFAULT_IMAGE}'">
+            <div class="banner-overlay"></div>
+            <div class="banner-rank"><i class="fas fa-fire"></i> #${index + 1} ${safeEscape(t.topDownloadLabel)}</div>
+            <div class="banner-info">
+                <span class="banner-cat">${getCategoryIcon(item.category)} ${safeEscape((item.category || '').toUpperCase())}</span>
+                <h3 class="banner-title">${safeEscape(item.title)}</h3>
+                <p class="banner-desc">${desc}</p>
+                <div class="banner-meta">
+                    <span><i class="fas fa-download"></i> ${formatNumber(item.downloads || 0)} ${safeEscape(t.bannerDownloads)}</span>
+                    ${rating > 0 ? `<span><i class="fas fa-star"></i> ${rating.toFixed(1)}</span>` : ''}
+                    ${item.creator ? `<span>by ${safeEscape(item.creator)}</span>` : ''}
+                </div>
+            </div>
+        </div>`;
+    }).join('');
     
-    dotsContainer.innerHTML = bannerImages.map((_, index) => `
+    dotsContainer.innerHTML = bannerItems.map((_, index) => `
         <div class="banner-dot ${index === 0 ? 'active' : ''}" data-index="${index}"></div>
     `).join('');
     
@@ -449,7 +488,7 @@ function renderBannerSlider() {
 function updateBannerPosition() {
     const wrapper = document.getElementById('bannerWrapper');
     if (!wrapper) return;
-    const totalSlides = bannerImages.length;
+    const totalSlides = bannerItems.length;
     if (totalSlides === 0) return;
     const offset = -bannerCurrentIndex * 100;
     wrapper.style.transform = `translateX(${offset}%)`;
@@ -460,7 +499,7 @@ function updateBannerPosition() {
 
 function goToBannerSlide(index) {
     if (isBannerTransitioning) return;
-    if (index < 0 || index >= bannerImages.length) return;
+    if (index < 0 || index >= bannerItems.length) return;
     isBannerTransitioning = true;
     bannerCurrentIndex = index;
     updateBannerPosition();
@@ -468,8 +507,8 @@ function goToBannerSlide(index) {
 }
 
 function nextBannerSlide() {
-    if (bannerImages.length === 0) return;
-    const nextIndex = (bannerCurrentIndex + 1) % bannerImages.length;
+    if (bannerItems.length === 0) return;
+    const nextIndex = (bannerCurrentIndex + 1) % bannerItems.length;
     goToBannerSlide(nextIndex);
 }
 
@@ -478,7 +517,7 @@ function startBannerAutoSlide() {
         clearInterval(bannerAutoSlideInterval);
         bannerAutoSlideInterval = null;
     }
-    if (bannerImages.length <= 1) return;
+    if (bannerItems.length <= 1) return;
     bannerAutoSlideInterval = setInterval(() => { nextBannerSlide(); }, 5000);
 }
 
@@ -491,7 +530,18 @@ function stopBannerAutoSlide() {
 
 function setupBannerDrag() {
     const wrapper = document.getElementById('bannerWrapper');
-    if (!wrapper) return;
+    if (!wrapper || wrapper.dataset.dragReady) return;
+    wrapper.dataset.dragReady = "1";
+    wrapper.addEventListener('click', (e) => {
+        if (bannerDragMoved) return;
+        const slide = e.target.closest('.banner-slide');
+        if (slide) openItemDetail(slide.dataset.id);
+    });
+    wrapper.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter') return;
+        const slide = e.target.closest('.banner-slide');
+        if (slide) openItemDetail(slide.dataset.id);
+    });
     wrapper.addEventListener('touchstart', dragStart, { passive: true });
     wrapper.addEventListener('touchmove', dragMove, { passive: true });
     wrapper.addEventListener('touchend', dragEnd, { passive: true });
@@ -502,9 +552,10 @@ function setupBannerDrag() {
 }
 
 function dragStart(e) {
-    if (bannerImages.length <= 1) return;
+    if (bannerItems.length <= 1) return;
     stopBannerAutoSlide();
     isDragging = true;
+    bannerDragMoved = false;
     startX = e.type === 'touchstart' ? e.touches[0].clientX : e.clientX;
     dragStartIndex = bannerCurrentIndex;
     prevTranslate = -bannerCurrentIndex * 100;
@@ -517,11 +568,12 @@ function dragMove(e) {
     if (!isDragging) return;
     e.preventDefault();
     const currentX = e.type === 'touchmove' ? e.touches[0].clientX : e.clientX;
+    if (Math.abs(currentX - startX) > 6) bannerDragMoved = true;
     const container = e.target.closest('.banner-slider-container');
     const diff = (currentX - startX) / (container ? container.offsetWidth : 1) * 100;
     currentTranslate = prevTranslate + diff;
     const maxTranslate = 0;
-    const minTranslate = -(bannerImages.length - 1) * 100;
+    const minTranslate = -(bannerItems.length - 1) * 100;
     if (currentTranslate > maxTranslate) currentTranslate = maxTranslate - (currentTranslate - maxTranslate) * 0.3;
     if (currentTranslate < minTranslate) currentTranslate = minTranslate - (currentTranslate - minTranslate) * 0.3;
     const wrapper = document.getElementById('bannerWrapper');
@@ -533,7 +585,7 @@ function dragEnd(e) {
     isDragging = false;
     const wrapper = document.getElementById('bannerWrapper');
     wrapper.style.transition = 'transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-    const totalSlides = bannerImages.length;
+    const totalSlides = bannerItems.length;
     const currentPos = -currentTranslate / 100;
     let targetIndex = Math.round(currentPos);
     targetIndex = Math.max(0, Math.min(targetIndex, totalSlides - 1));
@@ -783,6 +835,7 @@ function applyLanguage() {
     restartTypingAnimation();
     renderCategories();
     renderItems();
+    updateTopBanner();
 }
 
 function getPlaceholderTexts() {
@@ -1093,7 +1146,6 @@ async function startApp() {
         loadMaintenanceStatus();
         loadLanguagePreference();
         await loadItems();
-        loadBannerImages();
         startTypingAnimation();
         switchTab("home");
         
@@ -1102,6 +1154,10 @@ async function startApp() {
                 await loadItems();
             }
         }, 30000);
+        
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && db && !isMaintenanceMode) loadItems();
+        });
         
         const slider = document.getElementById('bannerSlider');
         if (slider) {
@@ -1112,9 +1168,7 @@ async function startApp() {
     } catch(e) {
         console.error('❌ Error:', e);
         showToast('⚠️ Gagal koneksi ke server!', true);
-        bannerImages = [DEFAULT_BANNER];
-        renderBannerSlider();
-        startBannerAutoSlide();
+        updateTopBanner();
     }
 }
 
@@ -1123,7 +1177,7 @@ async function loadItems() {
         allItems = []; 
         renderCategories(); 
         renderItems(); 
-        updateStats(); 
+        updateStats(); updateTopBanner(); 
         return; 
     }
     try { 
@@ -1137,7 +1191,7 @@ async function loadItems() {
     } catch(e) { allItems = []; }
     renderCategories(); 
     renderItems(); 
-    updateStats(); 
+    updateStats(); updateTopBanner(); 
 }
 
 async function sendToTelegram(name, rating, message) {
