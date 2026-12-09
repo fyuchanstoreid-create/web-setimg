@@ -103,14 +103,6 @@
         <div class="container">
             <div class="content-header">
                 <div class="result-info"><span id="showingText">Showing</span> <strong id="resultCount">0</strong> <span id="itemsText">Items</span></div>
-                <div class="filter-bar" id="filterBar">
-                    <button type="button" class="filter-chip active" data-filter="popular"><i class="fas fa-fire"></i><span id="filterPopularText">Popular</span></button>
-                    <button type="button" class="filter-chip" data-filter="newest"><i class="fas fa-bolt"></i><span id="filterNewestText">Newest</span></button>
-                    <div class="row-arrows">
-                        <button type="button" id="rowPrev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
-                        <button type="button" id="rowNext" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
-                    </div>
-                </div>
             </div>
             <div class="content-grid" id="contentGrid"><div class="loader"><i class="fas fa-spinner fa-pulse"></i> Loading marketplace...</div></div>
         </div>
@@ -255,7 +247,6 @@ let bannerCurrentIndex = 0;
 let bannerAutoSlideInterval = null;
 let isBannerTransitioning = false;
 let bannerDragMoved = false;
-let activeFilter = "popular";
 let bannerSignature = "";
 const TOP_BANNER_LIMIT = 5;          // jumlah addon di banner
 const TOP_BANNER_CATEGORY = "all";   // "all" = semua item, ganti "addon" kalau hanya kategori Addon
@@ -304,7 +295,7 @@ const translations = {
         emptyDesc: "There are no items available at this time", notFoundTitle: "Item Not Found",
         notFoundDesc: "Sorry, \"{keyword}\" is not available at this time. Try another keyword",
         clickHint: "Click for details & download",
-        topDownloadLabel: "Top Downloaded", bannerDownloads: "downloads", filterPopular: "Popular", filterNewest: "Newest",
+        topDownloadLabel: "Top Downloaded", bannerDownloads: "downloads", sectionPopular: "Popular", sectionNewest: "Newest {cat}", seeAll: "See All",
         tutorialModalTitle: "Tutorial", backToListText: "Back to Tutorial List",
         supportTitle: "Support", supportDesc: "Support the development of FaizCraftMC Marketplace website with any donation. Every support means a lot! ❤️", supportBtn: "Support Us",
         socialChannel: "Channel", socialAllLink: "All Link",
@@ -322,7 +313,7 @@ const translations = {
         emptyDesc: "Saat ini belum ada item yang tersedia", notFoundTitle: "Item Tidak Ditemukan",
         notFoundDesc: "Maaf, \"{keyword}\" tidak tersedia saat ini. Coba kata kunci lain",
         clickHint: "Klik untuk detail & unduh",
-        topDownloadLabel: "Paling Banyak Diunduh", bannerDownloads: "unduhan", filterPopular: "Populer", filterNewest: "Terbaru",
+        topDownloadLabel: "Paling Banyak Diunduh", bannerDownloads: "unduhan", sectionPopular: "Populer", sectionNewest: "{cat} Terbaru", seeAll: "Lihat Semua",
         tutorialModalTitle: "Tutorial", backToListText: "Kembali ke Daftar Tutorial",
         supportTitle: "Dukung", supportDesc: "Dukung perkembangan website FaizCraftMC Marketplace dengan donasi sekecil apapun. Setiap dukungan sangat berarti! ❤️", supportBtn: "Dukung Kami",
         socialChannel: "Saluran", socialAllLink: "Semua Link",
@@ -818,8 +809,6 @@ function applyLanguage() {
     if (statItemsLabel) statItemsLabel.innerText = t.statItems;
     document.getElementById("showingText").innerText = t.showing;
     document.getElementById("itemsText").innerText = t.items;
-    if (document.getElementById("filterPopularText")) document.getElementById("filterPopularText").innerText = t.filterPopular;
-    if (document.getElementById("filterNewestText")) document.getElementById("filterNewestText").innerText = t.filterNewest;
     document.getElementById("settingsTitle").innerText = t.settingsTitle;
     document.getElementById("languageLabel").innerText = t.languageLabel;
     document.getElementById("settingsNote").innerText = t.settingsNote;
@@ -953,6 +942,53 @@ function renderCategories() {
     });
 }
 
+function getCategoryLabel(cat) {
+    const c = CATEGORIES.find(x => x.id === cat);
+    return c ? c.name[currentLanguage] : (cat || "");
+}
+
+function buildMiniCard(item) {
+    const imgUrl = getValidImageUrl(item.imageUrl, false);
+    const title = safeEscape(item.title);
+    return `
+    <div class="mini-card" data-id="${safeEscape(item.id)}" role="link" tabindex="0" aria-label="${title}">
+        <div class="mini-img"><img src="${safeEscape(imgUrl)}" alt="${title}" loading="lazy" onerror="this.src='${DEFAULT_IMAGE}'"></div>
+        <div class="mini-title">${title}</div>
+        <div class="mini-type">${getCategoryIcon(item.category)} ${safeEscape(getCategoryLabel(item.category))}</div>
+    </div>`;
+}
+
+// Beranda: Populer, lalu "terbaru" untuk tiap kategori, masing-masing satu baris mendatar
+function renderSections(items, t) {
+    const grid = document.getElementById("contentGrid");
+    const saved = {};
+    grid.querySelectorAll(".row-track").forEach(el => { saved[el.dataset.key] = el.scrollLeft; });
+    
+    const byNewest = (a, b) => (b.order || 0) - (a.order || 0);
+    const sections = [];
+    const popular = items.slice().sort((a, b) => ((b.downloads || 0) - (a.downloads || 0)) || byNewest(a, b)).slice(0, 12);
+    if (popular.length) sections.push({ key: "popular", icon: "fas fa-fire", title: t.sectionPopular, items: popular });
+    CATEGORIES.filter(c => c.id !== "all").forEach(cat => {
+        const list = items.filter(i => i.category === cat.id).sort(byNewest).slice(0, 12);
+        if (list.length) sections.push({ key: cat.id, cat: cat.id, icon: cat.icon, title: t.sectionNewest.replace("{cat}", cat.name[currentLanguage]), items: list });
+    });
+    
+    grid.innerHTML = sections.map(sec => `
+    <section class="row-section">
+        <div class="row-head">
+            <h3 class="row-title"><i class="${sec.icon}"></i> ${safeEscape(sec.title)}</h3>
+            <div class="row-tools">
+                <button type="button" class="row-arrow" data-dir="-1" data-key="${sec.key}" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="row-arrow" data-dir="1" data-key="${sec.key}" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+                ${sec.cat ? `<button type="button" class="row-all" data-cat="${sec.cat}">${safeEscape(t.seeAll)} <i class="fas fa-chevron-right"></i></button>` : ""}
+            </div>
+        </div>
+        <div class="row-track" data-key="${sec.key}">${sec.items.map(buildMiniCard).join("")}</div>
+    </section>`).join("");
+    
+    grid.querySelectorAll(".row-track").forEach(el => { if (saved[el.dataset.key]) el.scrollLeft = saved[el.dataset.key]; });
+}
+
 function renderItems() {
     let filtered = allItems.filter(i => { 
         const isVisible = i.visible !== false; 
@@ -963,18 +999,7 @@ function renderItems() {
                isVisible; 
     });
     
-    // Tanpa kategori & tanpa pencarian: tampil berjejer ke samping dengan filter Populer/Terbaru.
-    // Saat kategori dipilih atau mencari: daftar biasa tanpa filter.
-    const rowMode = activeCategory === "all" && !searchKeyword.trim();
-    const filterBar = document.getElementById("filterBar");
-    if (filterBar) filterBar.style.display = rowMode ? "flex" : "none";
-    document.getElementById("contentGrid").classList.toggle("content-row", rowMode);
-    
     filtered.sort((a, b) => {
-        if (rowMode) {
-            if (activeFilter === "popular") return ((b.downloads || 0) - (a.downloads || 0)) || ((b.order || 0) - (a.order || 0));
-            return (b.order || 0) - (a.order || 0);
-        }
         if (a.pinned && !b.pinned) return -1;
         if (!a.pinned && b.pinned) return 1;
         return (b.order || 0) - (a.order || 0);
@@ -983,6 +1008,10 @@ function renderItems() {
     const t = translations[currentLanguage];
     document.getElementById("resultCount").innerText = filtered.length;
     const grid = document.getElementById("contentGrid");
+    // Tanpa kategori & tanpa pencarian: beranda berupa baris-baris mendatar per bagian.
+    // Saat kategori dipilih atau mencari: daftar biasa ke bawah.
+    const sectionMode = activeCategory === "all" && !searchKeyword.trim();
+    grid.classList.toggle("content-sections", sectionMode);
     
     if (!filtered.length) {
         if (searchKeyword.trim() !== "") { 
@@ -993,7 +1022,11 @@ function renderItems() {
         return;
     }
     
-    const prevScrollLeft = grid.scrollLeft;
+    if (sectionMode) {
+        renderSections(filtered, t);
+        return;
+    }
+    
     grid.innerHTML = filtered.map(item => { 
         const imgUrl = getValidImageUrl(item.imageUrl, false); 
         const title = safeEscape(item.title);
@@ -1033,7 +1066,6 @@ function renderItems() {
             </div>
         </div>`; 
     }).join("");
-    if (rowMode) grid.scrollLeft = prevScrollLeft;
     
     document.querySelectorAll(".card").forEach(card => { 
         card.addEventListener("click", () => { 
@@ -1349,21 +1381,32 @@ if (navSearchInput) navSearchInput.addEventListener("input", (e) => {
     renderItems(); 
 });
 
-document.querySelectorAll(".filter-chip").forEach(chip => {
-    chip.addEventListener("click", () => {
-        activeFilter = chip.dataset.filter;
-        document.querySelectorAll(".filter-chip").forEach(c => c.classList.toggle("active", c === chip));
-        renderItems();
-        document.getElementById("contentGrid").scrollTo({ left: 0, behavior: "smooth" });
+(function () {
+    const gridEl = document.getElementById("contentGrid");
+    if (!gridEl) return;
+    gridEl.addEventListener("click", (e) => {
+        const mini = e.target.closest(".mini-card");
+        if (mini) { openItemDetail(mini.dataset.id); return; }
+        const arrow = e.target.closest(".row-arrow");
+        if (arrow) {
+            const track = gridEl.querySelector('.row-track[data-key="' + arrow.dataset.key + '"]');
+            if (track) track.scrollBy({ left: Number(arrow.dataset.dir) * track.clientWidth * 0.8, behavior: "smooth" });
+            return;
+        }
+        const all = e.target.closest(".row-all");
+        if (all) {
+            activeCategory = all.dataset.cat;
+            renderCategories();
+            renderItems();
+            window.scrollTo({ top: Math.max(0, gridEl.getBoundingClientRect().top + window.scrollY - 150), behavior: "smooth" });
+        }
     });
-});
-[["rowPrev", -1], ["rowNext", 1]].forEach(([id, dir]) => {
-    const btn = document.getElementById(id);
-    if (btn) btn.addEventListener("click", () => {
-        const g = document.getElementById("contentGrid");
-        g.scrollBy({ left: dir * g.clientWidth * 0.8, behavior: "smooth" });
+    gridEl.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter") return;
+        const mini = e.target.closest(".mini-card");
+        if (mini) openItemDetail(mini.dataset.id);
     });
-});
+})();
 
 function setCategoryPanel(open) {
     const panel = document.getElementById("categoryPanel");
