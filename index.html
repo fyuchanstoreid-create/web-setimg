@@ -77,17 +77,6 @@
             <div class="banner-dots" id="bannerDots"></div>
         </div>
         
-        <div class="support-section">
-            <div class="support-container">
-                <div class="support-icon"><i class="fas fa-heart"></i></div>
-                <h2 class="support-title"><span id="supportTitle">Support</span> <span class="gradient-text">FaizCraftMC</span></h2>
-                <p class="support-desc" id="supportDesc">Dukung perkembangan website FaizCraftMC Marketplace dengan donasi sekecil apapun. Setiap dukungan sangat berarti! ❤️</p>
-                <a href="https://saweria.co/FaizCraftMC" target="_blank" rel="noopener noreferrer" class="support-btn">
-                    <i class="fas fa-coffee"></i> <span id="supportBtnText">Support Us</span>
-                </a>
-            </div>
-        </div>
-        
         <section class="hero">
             <div class="hero-content">
                 <div class="title-line">
@@ -825,9 +814,9 @@ function applyLanguage() {
     document.getElementById("settingsNote").innerText = t.settingsNote;
     if (document.getElementById("tutorialModalTitle")) document.getElementById("tutorialModalTitle").innerText = t.tutorialModalTitle;
     if (document.getElementById("backToListText")) document.getElementById("backToListText").innerText = t.backToListText;
-    document.getElementById("supportTitle").innerText = t.supportTitle;
-    document.getElementById("supportDesc").innerText = t.supportDesc;
-    document.getElementById("supportBtnText").innerText = t.supportBtn;
+    if (document.getElementById("supportTitle")) document.getElementById("supportTitle").innerText = t.supportTitle;
+    if (document.getElementById("supportDesc")) document.getElementById("supportDesc").innerText = t.supportDesc;
+    if (document.getElementById("supportBtnText")) document.getElementById("supportBtnText").innerText = t.supportBtn;
     document.getElementById("socialChannelText").innerText = t.socialChannel;
     document.getElementById("socialAllLinkText").innerText = t.socialAllLink;
     updateFeedbackUI();
@@ -1227,7 +1216,12 @@ async function sendToTelegram(name, rating, message) {
     }
 }
 
+const tabScrollPos = { home: 0, settings: 0 };
+
 function switchTab(tab) {
+    const prevTab = currentTab;
+    // simpan posisi scroll tab yang ditinggalkan supaya bisa dilanjutkan saat kembali
+    if (prevTab !== tab) tabScrollPos[prevTab] = window.scrollY;
     currentTab = tab;
     const homePage = document.getElementById("homePage");
     const settingsPage = document.getElementById("settingsPage");
@@ -1246,6 +1240,16 @@ function switchTab(tab) {
         homeTab.classList.remove("active"); 
         settingsTab.classList.add("active");
         mainFooter.style.display = "none";
+    }
+    if (prevTab !== tab) {
+        // kembali ke posisi terakhir tab ini (bukan dari atas), lalu animasi masuk searah
+        window.scrollTo({ top: tabScrollPos[tab] || 0, behavior: "instant" });
+        const incoming = tab === "home" ? homePage : settingsPage;
+        const cls = tab === "settings" ? "page-in-right" : "page-in-left";
+        incoming.classList.remove("page-in-right", "page-in-left");
+        void incoming.offsetWidth;
+        incoming.classList.add(cls);
+        setTimeout(() => incoming.classList.remove(cls), 520);
     }
 }
 

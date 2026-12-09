@@ -87,10 +87,22 @@ body.detail-open { overflow: hidden; position: fixed; width: 100%; height: 100%;
 }
 .bottom-nav:has(.nav-tab[data-tab="settings"].active)::before {
     transform: translateX(calc(100% + var(--nav-gap)));
-    animation: navPillSquish 0.55s cubic-bezier(0.3, 1.4, 0.5, 1);
+    animation: navPillSquishB 0.55s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 .bottom-nav:has(.nav-tab[data-tab="home"].active)::before {
-    animation: navPillSquish 0.55s cubic-bezier(0.3, 1.4, 0.5, 1);
+    animation: navPillSquishA 0.55s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+@keyframes navPillSquishA {
+    0% { scale: 1 1; }
+    30% { scale: 1.14 0.9; }
+    65% { scale: 0.97 1.06; }
+    100% { scale: 1 1; }
+}
+@keyframes navPillSquishB {
+    0% { scale: 1 1; }
+    30% { scale: 1.14 0.9; }
+    65% { scale: 0.97 1.06; }
+    100% { scale: 1 1; }
 }
 @keyframes navPillSquish {
     0% { scale: 1 1; }
@@ -1277,4 +1289,32 @@ input:checked + .toggle-slider:before { transform: translateX(26px); }
     .banner-title { font-size: 1.05rem; margin: 0.15rem 0; }
     .banner-desc { display: none; }
     .banner-meta { font-size: 0.68rem; margin-top: 0.3rem; }
+}
+
+/* ===== PERPINDAHAN TAB MULUS + NAVBAR LEBIH CANTIK ===== */
+@keyframes pageInRight { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
+@keyframes pageInLeft  { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
+.page-in-right { animation: pageInRight 0.45s cubic-bezier(0.22, 1, 0.36, 1) both !important; }
+.page-in-left  { animation: pageInLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1) both !important; }
+@keyframes navIconPop { 0% { transform: scale(0.8) translateY(2px); } 55% { transform: scale(1.3) translateY(-4px); } 100% { transform: translateY(-2px) scale(1.1); } }
+.bottom-nav::before {
+    background: linear-gradient(135deg, rgba(255, 71, 87, 0.3), rgba(255, 165, 2, 0.16));
+    box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.65),
+        inset 0 -2px 6px rgba(255, 255, 255, 0.12),
+        inset 0 0 14px rgba(255, 120, 130, 0.25),
+        0 0 22px rgba(255, 71, 87, 0.3),
+        0 4px 14px rgba(0, 0, 0, 0.3);
+}
+.nav-tab.active i { animation: navIconPop 0.5s cubic-bezier(0.34, 1.6, 0.5, 1) both; }
+.nav-tab.active span { font-weight: 700; text-shadow: 0 0 12px rgba(255, 71, 87, 0.55); }
+.nav-tab { font-size: 0.68rem; padding: 0.65rem 1.2rem; }
+.nav-tab i { font-size: 1.35rem; }
+@media (hover: none) {
+    .nav-tab:hover { transform: none; color: rgba(255, 255, 255, 0.6); }
+    .nav-tab.active:hover { color: #ff4757; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .page-in-right, .page-in-left { animation: none !important; }
+    .nav-tab.active i { animation: none; }
 }
