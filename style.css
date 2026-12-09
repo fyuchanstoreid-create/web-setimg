@@ -1430,3 +1430,15 @@ input:checked + .toggle-slider:before { transform: translateX(26px); }
 /* ===== TANPA TEKS HAK CIPTA: RUANG BAWAH SECUKUPNYA UNTUK NAVBAR ===== */
 .footer#mainFooter { padding-bottom: 4.8rem; }
 #settingsPage { margin-bottom: 0; padding-bottom: 5rem; }
+
+/* ===== TRANSISI TAB: HALAMAN LAMA MEMUDAR SAAT HALAMAN BARU MASUK (TANPA JEDA KOSONG) ===== */
+@keyframes pageOutLeft  { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(-22px); } }
+@keyframes pageOutRight { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(22px); } }
+.page-out-left  { animation: pageOutLeft 0.28s cubic-bezier(0.4, 0, 0.8, 1) both !important; }
+.page-out-right { animation: pageOutRight 0.28s cubic-bezier(0.4, 0, 0.8, 1) both !important; }
+.page-in-right { animation: pageInRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) both !important; }
+.page-in-left  { animation: pageInLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) both !important; }
+.page-leaving, .page-in-left, .page-in-right { will-change: opacity, transform; }
+@media (prefers-reduced-motion: reduce) { .page-out-left, .page-out-right { animation: none !important; } }
+/* Animasi lama fadeInUp di .settings-page.active ikut berulang saat kelas transisi dilepas (penyebab "muncul lagi seperti reload"); dimatikan, transisi kini dipegang kelas page-in/page-out */
+.settings-page.active { animation: none; }

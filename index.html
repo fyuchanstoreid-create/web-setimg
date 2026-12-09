@@ -147,9 +147,8 @@
     <div class="follow-section">
         <h3 class="follow-title"><span id="followTitleText">Follow</span> <span class="gradient-text">FaizCraftMC</span></h3>
         <div class="follow-links">
-            <!-- GANTI href TikTok & YouTube di bawah dengan link akun kamu (sementara mengarah ke Linktree) -->
-            <a class="follow-btn follow-tiktok" href="https://linktr.ee/FaizCraftMC" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i><span>TikTok</span></a>
-            <a class="follow-btn follow-youtube" href="https://linktr.ee/FaizCraftMC" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i><span>YouTube</span></a>
+            <a class="follow-btn follow-tiktok" href="https://tiktok.com/@faiz_craftmc" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i><span>TikTok</span></a>
+            <a class="follow-btn follow-youtube" href="https://youtube.com/@faizcraftmc" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i><span>YouTube</span></a>
             <a class="follow-btn follow-channel" href="https://whatsapp.com/channel/0029VaxJXqeDp2Q2AzLEWk0g" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i><span id="followChannelText">Saluran</span></a>
         </div>
     </div>
@@ -1304,40 +1303,83 @@ async function sendToTelegram(name, rating, message) {
 }
 
 const tabScrollPos = { home: 0, settings: 0 };
+let tabTransitionTimer = null;
+
+// Selesaikan transisi yang masih berjalan: halaman yang keluar benar-benar disembunyikan
+function finishTabTransition() {
+    clearTimeout(tabTransitionTimer);
+    document.querySelectorAll('.page-leaving').forEach(el => {
+        el.classList.remove('page-leaving', 'page-out-left', 'page-out-right');
+        el.removeAttribute('style');
+        if (el.id === 'settingsPage') el.classList.remove('active');
+        else el.style.display = 'none';
+    });
+    document.querySelectorAll('.page-in-left, .page-in-right').forEach(el => el.classList.remove('page-in-left', 'page-in-right'));
+}
+
+// Halaman lama "dibekukan" di posisinya (fixed) lalu memudar, sementara halaman baru masuk bersamaan
+function leavePage(el, dirClass) {
+    const r = el.getBoundingClientRect();
+    el.style.cssText += ';position:fixed;top:' + r.top + 'px;left:' + r.left + 'px;width:' + r.width + 'px;max-width:none;margin:0;box-sizing:border-box;pointer-events:none;';
+    el.classList.add('page-leaving', dirClass);
+}
+
+function enterPage(el, dirClass) {
+    el.classList.remove('page-in-left', 'page-in-right');
+    void el.offsetWidth;
+    el.classList.add(dirClass);
+}
 
 function switchTab(tab) {
     const prevTab = currentTab;
-    // simpan posisi scroll tab yang ditinggalkan supaya bisa dilanjutkan saat kembali
-    if (prevTab !== tab) tabScrollPos[prevTab] = window.scrollY;
-    currentTab = tab;
     const homePage = document.getElementById("homePage");
     const settingsPage = document.getElementById("settingsPage");
     const mainFooter = document.getElementById("mainFooter");
     const homeTab = document.querySelector('.nav-tab[data-tab="home"]');
     const settingsTab = document.querySelector('.nav-tab[data-tab="settings"]');
-    if (tab === "home") { 
-        homePage.style.display = "block"; 
-        settingsPage.classList.remove("active"); 
-        homeTab.classList.add("active"); 
-        settingsTab.classList.remove("active");
+    
+    homeTab.classList.toggle("active", tab === "home");
+    settingsTab.classList.toggle("active", tab === "settings");
+    
+    if (prevTab === tab) {
+        // keadaan awal / klik tab yang sama: cukup pastikan tampilan benar
+        finishTabTransition();
+        homePage.style.display = tab === "home" ? "block" : "none";
+        settingsPage.classList.toggle("active", tab === "settings");
+        mainFooter.style.display = tab === "home" ? "block" : "none";
+        return;
+    }
+    
+    tabScrollPos[prevTab] = window.scrollY;
+    finishTabTransition();
+    currentTab = tab;
+    
+    const toSettings = tab === "settings";
+    const outClass = toSettings ? "page-out-left" : "page-out-right";
+    const inClass = toSettings ? "page-in-right" : "page-in-left";
+    
+    // 1) bekukan halaman yang keluar sebelum apa pun berubah
+    const outgoing = toSettings ? homePage : settingsPage;
+    leavePage(outgoing, outClass);
+    if (toSettings && mainFooter.style.display !== "none") leavePage(mainFooter, outClass);
+    
+    // 2) tampilkan halaman yang masuk
+    if (toSettings) {
+        settingsPage.classList.add("active");
+        enterPage(settingsPage, inClass);
+    } else {
+        homePage.style.display = "block";
         mainFooter.style.display = "block";
-    } else { 
-        homePage.style.display = "none"; 
-        settingsPage.classList.add("active"); 
-        homeTab.classList.remove("active"); 
-        settingsTab.classList.add("active");
-        mainFooter.style.display = "none";
+        enterPage(homePage, inClass);
+        enterPage(mainFooter, inClass);
     }
-    if (prevTab !== tab) {
-        // kembali ke posisi terakhir tab ini (bukan dari atas), lalu animasi masuk searah
-        window.scrollTo({ top: tabScrollPos[tab] || 0, behavior: "instant" });
-        const incoming = tab === "home" ? homePage : settingsPage;
-        const cls = tab === "settings" ? "page-in-right" : "page-in-left";
-        incoming.classList.remove("page-in-right", "page-in-left");
-        void incoming.offsetWidth;
-        incoming.classList.add(cls);
-        setTimeout(() => incoming.classList.remove(cls), 520);
-    }
+    window.scrollTo({ top: tabScrollPos[tab] || 0, behavior: "instant" });
+    
+    // 3) setelah transisi selesai, rapikan
+    tabTransitionTimer = setTimeout(() => {
+        finishTabTransition();
+        if (toSettings) mainFooter.style.display = "none";
+    }, 380);
 }
 
 startApp();
