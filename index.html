@@ -466,8 +466,8 @@ function renderBannerSlider() {
                     ${item.creator ? `<span>by ${safeEscape(item.creator)}</span>` : ''}
                 </div>
             </div>
-            <button type="button" class="banner-download${isLinkValid(item.downloadUrl) ? '' : ' disabled'}" data-id="${safeEscape(item.id)}" ${isLinkValid(item.downloadUrl) ? '' : 'disabled'}>
-                <i class="fas fa-download"></i> ${safeEscape(isLinkValid(item.downloadUrl) ? t.bannerDownloadBtn : t.bannerLinkNone)}
+            <button type="button" class="banner-download" data-id="${safeEscape(item.id)}">
+                <i class="fas fa-download"></i> ${safeEscape(t.bannerDownloadBtn)}
             </button>
         </div>`;
     }).join('');
@@ -541,7 +541,8 @@ function setupBannerDrag() {
     wrapper.addEventListener('click', (e) => {
         if (bannerDragMoved) return;
         const dl = e.target.closest('.banner-download');
-        if (dl) { if (!dl.disabled) downloadFromBanner(dl.dataset.id); return; }
+        // Sementara tombol Download membuka halaman detail addon (downloadFromBanner siap dipakai nanti)
+        if (dl) { openItemDetail(dl.dataset.id); return; }
         const slide = e.target.closest('.banner-slide');
         if (slide) openItemDetail(slide.dataset.id);
     });
