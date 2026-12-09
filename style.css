@@ -1426,3 +1426,7 @@ input:checked + .toggle-slider:before { transform: translateX(26px); }
 .footer#mainFooter { padding-top: 1.2rem; }
 .main-content { margin-bottom: 0; }
 #settingsPage { margin-bottom: 90px; }
+
+/* ===== TANPA TEKS HAK CIPTA: RUANG BAWAH SECUKUPNYA UNTUK NAVBAR ===== */
+.footer#mainFooter { padding-bottom: 4.8rem; }
+#settingsPage { margin-bottom: 0; padding-bottom: 5rem; }
