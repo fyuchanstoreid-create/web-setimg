@@ -142,6 +142,58 @@
             .bg-animation,.particle,.detail-layout,.toast{animation:none}
             *{transition-duration:.01ms!important}
         }
+
+        /* ===== Upgrade v2 ===== */
+        .detail-ambient{opacity:.4}
+        .detail-header{box-shadow:0 1px 0 rgba(255,71,87,.18)}
+        .detail-layout{animation:none}
+        .detail-layout>*{animation:layoutIn .7s cubic-bezier(.2,.7,.2,1) both}
+        .detail-panel{animation-delay:.08s}
+        .detail-desc{animation-delay:.16s}
+
+        .detail-swiper-container{border-radius:28px;border-color:rgba(255,71,87,.28);box-shadow:0 0 0 1px rgba(255,165,2,.06),0 40px 100px -35px rgba(255,71,87,.45),0 30px 80px -30px rgba(0,0,0,.9)}
+        @media (hover:hover){
+            .detail-swiper-container .swiper-button-next,.detail-swiper-container .swiper-button-prev{opacity:0}
+            .detail-swiper-container:hover .swiper-button-next,.detail-swiper-container:hover .swiper-button-prev{opacity:1}
+        }
+        .detail-swiper-pagination{margin-top:.9rem;gap:.9rem}
+        .pagination-bullets{position:relative;max-width:none;min-width:0;padding:.35rem .2rem .6rem;gap:.6rem;overflow-x:auto;scrollbar-width:none}
+        .pagination-bullets::-webkit-scrollbar{display:none}
+        .slide-thumb{position:relative;flex:0 0 auto;width:96px;aspect-ratio:16/10;padding:0;border-radius:14px;overflow:hidden;border:2px solid transparent;background:#06080f;cursor:pointer;opacity:.5;transition:opacity .25s,border-color .25s,transform .25s,box-shadow .25s}
+        .slide-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+        .slide-thumb:hover{opacity:.9;transform:translateY(-2px)}
+        .slide-thumb.active{opacity:1;border-color:var(--red);box-shadow:0 8px 20px -8px rgba(255,71,87,.75)}
+        .slide-thumb .thumb-play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.4);color:#fff;font-size:1rem}
+        .slide-counter{padding:.3rem .8rem;border-radius:30px;background:rgba(255,255,255,.06);border:1px solid var(--line);white-space:nowrap}
+
+        .detail-panel{border-color:rgba(255,255,255,.12);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.02))}
+        .detail-panel::after{content:'';position:absolute;top:-90px;right:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,71,87,.24),transparent 70%);pointer-events:none;z-index:0}
+        .detail-panel>*{position:relative;z-index:1}
+        .detail-category-badge{background:linear-gradient(135deg,rgba(255,71,87,.3),rgba(255,165,2,.18));border-color:rgba(255,120,80,.4)}
+        .panel-head h1{font-size:clamp(1.8rem,2.8vw,2.5rem);background:linear-gradient(135deg,#fff 35%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+        .dl-stat{padding:.8rem 1rem;border-radius:18px;background:linear-gradient(135deg,rgba(255,71,87,.14),rgba(255,165,2,.06));border:1px solid rgba(255,71,87,.22)}
+        .dl-icon{background:linear-gradient(135deg,var(--red),var(--orange));color:#fff}
+        .download-btn-full{position:relative;overflow:hidden;padding:1.1rem 1.5rem;font-size:1.05rem}
+        .download-btn-full::after{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:skewX(-20deg);transition:left .7s ease}
+        .download-btn-full:not(.disabled):hover::after{left:130%}
+        .download-btn-full.disabled::after{display:none}
+
+        .rating-avg-number{font-size:3rem;background:linear-gradient(135deg,var(--orange),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+        .rating-stars-input-full i{font-size:1.5rem}
+        .rating-stars-input-full i.active,.rating-stars-input-full:hover i{text-shadow:0 0 14px rgba(255,165,2,.55)}
+        .rating-stars-input-full i:hover~i{text-shadow:none}
+
+        .detail-desc{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015))}
+        .description-box{padding-left:1.1rem;border-left:3px solid rgba(255,71,87,.55)}
+        .description-box p{font-size:1.02rem;line-height:1.85}
+
+        @media (max-width:768px){
+            .detail-swiper-container{border-radius:20px}
+            .slide-thumb{width:76px;border-radius:11px}
+            .panel-head h1{font-size:1.7rem}
+        }
+        @media (prefers-reduced-motion:reduce){.detail-layout>*{animation:none}}
     </style>
 </head>
 <body class="detail-open">
@@ -769,7 +821,8 @@ function setupAutoplayControl(swiper, hasVideo) {
 }
 
 function updateCustomPagination(swiper, container) { 
-    const totalSlides = Array.from(swiper.slides).filter(s => !s.classList.contains('swiper-slide-duplicate')).length; 
+    const realSlides = Array.from(swiper.slides).filter(s => !s.classList.contains('swiper-slide-duplicate')); 
+    const totalSlides = realSlides.length; 
     const currentIndex = swiper.realIndex; 
     let paginationContainer = container.querySelector('.detail-swiper-pagination'); 
     if (!paginationContainer) { 
@@ -777,20 +830,47 @@ function updateCustomPagination(swiper, container) {
         paginationContainer.className = 'detail-swiper-pagination'; 
         container.appendChild(paginationContainer); 
     } 
-    paginationContainer.innerHTML = ''; 
-    const bullets = document.createElement('div'); 
-    bullets.className = 'pagination-bullets'; 
-    for (let i = 0; i < totalSlides; i++) { 
-        const bullet = document.createElement('div'); 
-        bullet.className = 'custom-pagination-bullet'; 
-        if (i === currentIndex) bullet.classList.add('active'); 
-        bullet.addEventListener('click', () => swiper.slideToLoop(i)); 
-        bullets.appendChild(bullet); 
+    let bullets = paginationContainer.querySelector('.pagination-bullets'); 
+    if (!bullets || bullets.children.length !== totalSlides) { 
+        paginationContainer.innerHTML = ''; 
+        bullets = document.createElement('div'); 
+        bullets.className = 'pagination-bullets'; 
+        realSlides.forEach((slide, i) => { 
+            const thumb = document.createElement('button'); 
+            thumb.type = 'button'; 
+            thumb.className = 'slide-thumb'; 
+            thumb.setAttribute('aria-label', (i + 1) + ' / ' + totalSlides); 
+            const img = slide.querySelector('img'); 
+            const iframe = slide.querySelector('iframe'); 
+            let thumbSrc = img ? img.getAttribute('src') : ''; 
+            if (!img && iframe) { 
+                const m = (iframe.getAttribute('src') || '').match(/embed\/([^?&]+)/); 
+                if (m) thumbSrc = 'https://i.ytimg.com/vi/' + m[1] + '/mqdefault.jpg'; 
+            } 
+            if (thumbSrc) { 
+                const ti = document.createElement('img'); 
+                ti.src = thumbSrc; ti.alt = ''; ti.loading = 'lazy'; 
+                ti.onerror = () => { ti.style.display = 'none'; }; 
+                thumb.appendChild(ti); 
+            } 
+            if (iframe) { 
+                const play = document.createElement('span'); 
+                play.className = 'thumb-play'; 
+                play.innerHTML = '<i class="fas fa-play"></i>'; 
+                thumb.appendChild(play); 
+            } 
+            thumb.addEventListener('click', () => swiper.slideToLoop(i)); 
+            bullets.appendChild(thumb); 
+        }); 
+        const counter = document.createElement('span'); 
+        counter.className = 'slide-counter'; 
+        paginationContainer.append(bullets, counter); 
     } 
-    const counter = document.createElement('span'); 
-    counter.className = 'slide-counter'; 
-    counter.textContent = `${currentIndex + 1} / ${totalSlides}`; 
-    paginationContainer.append(bullets, counter); 
+    Array.from(bullets.children).forEach((b, i) => b.classList.toggle('active', i === currentIndex)); 
+    const active = bullets.children[currentIndex]; 
+    if (active) bullets.scrollTo({ left: active.offsetLeft - (bullets.clientWidth - active.clientWidth) / 2, behavior: 'smooth' }); 
+    const counterEl = paginationContainer.querySelector('.slide-counter'); 
+    if (counterEl) counterEl.textContent = (currentIndex + 1) + ' / ' + totalSlides; 
 }
 
 // ============================================================
