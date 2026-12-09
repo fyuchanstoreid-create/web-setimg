@@ -295,7 +295,7 @@ const translations = {
         emptyDesc: "There are no items available at this time", notFoundTitle: "Item Not Found",
         notFoundDesc: "Sorry, \"{keyword}\" is not available at this time. Try another keyword",
         clickHint: "Click for details & download",
-        topDownloadLabel: "Top Downloaded", bannerDownloads: "downloads", sectionPopular: "Popular", sectionNewest: "Newest {cat}", seeAll: "See All",
+        topDownloadLabel: "Top Downloaded", bannerDownloads: "downloads", sectionPopular: "Popular", sectionNewest: "Newest {cat}", seeAll: "See All", bannerDownloadBtn: "Download", bannerLinkNone: "Unavailable",
         tutorialModalTitle: "Tutorial", backToListText: "Back to Tutorial List",
         supportTitle: "Support", supportDesc: "Support the development of FaizCraftMC Marketplace website with any donation. Every support means a lot! ❤️", supportBtn: "Support Us",
         socialChannel: "Channel", socialAllLink: "All Link",
@@ -313,7 +313,7 @@ const translations = {
         emptyDesc: "Saat ini belum ada item yang tersedia", notFoundTitle: "Item Tidak Ditemukan",
         notFoundDesc: "Maaf, \"{keyword}\" tidak tersedia saat ini. Coba kata kunci lain",
         clickHint: "Klik untuk detail & unduh",
-        topDownloadLabel: "Paling Banyak Diunduh", bannerDownloads: "unduhan", sectionPopular: "Populer", sectionNewest: "{cat} Terbaru", seeAll: "Lihat Semua",
+        topDownloadLabel: "Paling Banyak Diunduh", bannerDownloads: "unduhan", sectionPopular: "Populer", sectionNewest: "{cat} Terbaru", seeAll: "Lihat Semua", bannerDownloadBtn: "Unduh", bannerLinkNone: "Tidak tersedia",
         tutorialModalTitle: "Tutorial", backToListText: "Kembali ke Daftar Tutorial",
         supportTitle: "Dukung", supportDesc: "Dukung perkembangan website FaizCraftMC Marketplace dengan donasi sekecil apapun. Setiap dukungan sangat berarti! ❤️", supportBtn: "Dukung Kami",
         socialChannel: "Saluran", socialAllLink: "Semua Link",
@@ -402,6 +402,22 @@ function openItemDetail(id) {
     window.location.href = '/shared/' + encodeURIComponent(getItemSlug(item));
 }
 
+function downloadFromBanner(id) {
+    const item = allItems.find(i => i.id === id);
+    if (!item) return;
+    const url = item.downloadUrl;
+    if (!isLinkValid(url)) {
+        showToast(currentLanguage === "id" ? "⚠️ Link download belum tersedia!" : "⚠️ Download link not available!", true);
+        return;
+    }
+    window.open(url, "_blank");
+    if (db) {
+        db.collection("items").doc(id).update({ downloads: (item.downloads || 0) + 1 })
+            .then(() => { item.downloads = (item.downloads || 0) + 1; updateTopBanner(); })
+            .catch(() => {});
+    }
+}
+
 function getTopDownloadedItems() {
     return allItems
         .filter(i => i.visible !== false && (TOP_BANNER_CATEGORY === "all" || i.category === TOP_BANNER_CATEGORY))
@@ -441,17 +457,18 @@ function renderBannerSlider() {
         <div class="banner-slide" data-index="${index}" data-id="${safeEscape(item.id)}" role="link" tabindex="0" aria-label="${safeEscape(item.title)}">
             <img src="${safeEscape(imgUrl)}" alt="${safeEscape(item.title)}" loading="${index === 0 ? 'eager' : 'lazy'}" onerror="this.src='${DEFAULT_IMAGE}'">
             <div class="banner-overlay"></div>
-            <div class="banner-rank"><i class="fas fa-fire"></i> #${index + 1} ${safeEscape(t.topDownloadLabel)}</div>
             <div class="banner-info">
                 <span class="banner-cat">${getCategoryIcon(item.category)} ${safeEscape((item.category || '').toUpperCase())}</span>
                 <h3 class="banner-title">${safeEscape(item.title)}</h3>
                 <p class="banner-desc">${desc}</p>
                 <div class="banner-meta">
-                    <span><i class="fas fa-download"></i> ${formatNumber(item.downloads || 0)} ${safeEscape(t.bannerDownloads)}</span>
                     ${rating > 0 ? `<span><i class="fas fa-star"></i> ${rating.toFixed(1)}</span>` : ''}
                     ${item.creator ? `<span>by ${safeEscape(item.creator)}</span>` : ''}
                 </div>
             </div>
+            <button type="button" class="banner-download${isLinkValid(item.downloadUrl) ? '' : ' disabled'}" data-id="${safeEscape(item.id)}" ${isLinkValid(item.downloadUrl) ? '' : 'disabled'}>
+                <i class="fas fa-download"></i> ${safeEscape(isLinkValid(item.downloadUrl) ? t.bannerDownloadBtn : t.bannerLinkNone)}
+            </button>
         </div>`;
     }).join('');
     
@@ -523,11 +540,13 @@ function setupBannerDrag() {
     wrapper.dataset.dragReady = "1";
     wrapper.addEventListener('click', (e) => {
         if (bannerDragMoved) return;
+        const dl = e.target.closest('.banner-download');
+        if (dl) { if (!dl.disabled) downloadFromBanner(dl.dataset.id); return; }
         const slide = e.target.closest('.banner-slide');
         if (slide) openItemDetail(slide.dataset.id);
     });
     wrapper.addEventListener('keydown', (e) => {
-        if (e.key !== 'Enter') return;
+        if (e.key !== 'Enter' || e.target.closest('.banner-download')) return;
         const slide = e.target.closest('.banner-slide');
         if (slide) openItemDetail(slide.dataset.id);
     });
