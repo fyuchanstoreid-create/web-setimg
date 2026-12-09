@@ -1318,3 +1318,13 @@ input:checked + .toggle-slider:before { transform: translateX(26px); }
     .page-in-right, .page-in-left { animation: none !important; }
     .nav-tab.active i { animation: none; }
 }
+
+/* ===== NAVBAR BAWAH LEBIH KECIL ===== */
+.bottom-nav { --nav-px: 0.3rem; --nav-py: 0.3rem; --nav-gap: 0.2rem; bottom: 16px; }
+.nav-tab { padding: 0.42rem 0.9rem; min-width: 3.9rem; gap: 0.1rem; font-size: 0.6rem; }
+.nav-tab i { font-size: 1.05rem; }
+@media (max-width: 768px) {
+    .bottom-nav { --nav-px: 0.25rem; --nav-py: 0.25rem; --nav-gap: 0.15rem; bottom: 12px; }
+    .nav-tab { padding: 0.38rem 0.7rem; min-width: 3.4rem; font-size: 0.58rem; }
+    .nav-tab i { font-size: 1rem; }
+}
