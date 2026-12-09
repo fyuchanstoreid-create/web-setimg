@@ -1419,3 +1419,10 @@ input:checked + .toggle-slider:before { transform: translateX(26px); }
 .follow-tiktok:hover { background: rgba(37, 244, 238, 0.12); border-color: rgba(37, 244, 238, 0.55); box-shadow: 0 6px 18px rgba(254, 44, 85, 0.25); }
 .follow-youtube:hover { background: rgba(255, 0, 0, 0.14); border-color: rgba(255, 60, 60, 0.6); box-shadow: 0 6px 18px rgba(255, 0, 0, 0.25); }
 .follow-channel:hover { background: rgba(37, 211, 102, 0.14); border-color: rgba(37, 211, 102, 0.6); box-shadow: 0 6px 18px rgba(37, 211, 102, 0.25); }
+
+/* ===== JARAK KE BAGIAN IKUTI FAIZCRAFTMC LEBIH DEKAT ===== */
+#homePage .container { padding-bottom: 0.5rem; }
+.content-grid.content-sections .row-section:last-child { margin-bottom: 0; }
+.footer#mainFooter { padding-top: 1.2rem; }
+.main-content { margin-bottom: 0; }
+#settingsPage { margin-bottom: 90px; }
