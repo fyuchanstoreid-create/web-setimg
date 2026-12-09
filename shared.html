@@ -6,6 +6,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <meta name="theme-color" content="#0a0c15">
     <title>Content Details</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -22,165 +23,124 @@
         ::-webkit-scrollbar-track { background: #1a1d2e; }
         ::-webkit-scrollbar-thumb { background: linear-gradient(135deg, #ff4757, #ff6b81); border-radius: 10px; }
 
-        .detail-fullscreen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0a0c15; z-index: 2000; overflow-y: auto; display: block; }
-        .detail-fullscreen .detail-header { position: sticky; top: 0; background: rgba(10, 12, 21, 0.95); backdrop-filter: blur(20px); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,71,87,0.2); z-index: 10; }
-        .detail-fullscreen .detail-header h2 { background: linear-gradient(135deg, #ffa502, #ff4757); -webkit-background-clip: text; background-clip: text; color: transparent; font-size: 1.3rem; }
-        .detail-fullscreen .close-detail-full { width: 45px; height: 45px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s; font-size: 1.5rem; }
-        .detail-fullscreen .close-detail-full:hover { background: #ff4757; transform: rotate(90deg); }
-        .detail-fullscreen .detail-body-full { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        :root{--red:#ff4757;--red-2:#e84118;--pink:#ff6b81;--orange:#ffa502;--blue:#00a8ff;--blue-2:#0097e6;--green:#2ed573;--line:rgba(255,255,255,.09);--muted:rgba(255,255,255,.62)}
+        :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+        button{font-family:inherit}
 
-        .detail-swiper-wrapper { position: relative; margin-bottom: 1.5rem; }
-        .detail-swiper-container { position: relative; width: 100%; border-radius: 28px; overflow: hidden; background: #0f111a; }
-        .detail-swiper { width: 100%; }
-        .swiper-slide { display: flex; justify-content: center; align-items: center; background: #0f111a; }
-        .swiper-slide img { width: auto; max-width: 100%; height: auto; max-height: 70vh; object-fit: contain; display: block; margin: 0 auto; }
-        .video-wrapper { position: relative; width: 100%; padding-bottom: 56.25%; background: #000; }
-        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+        .detail-fullscreen{position:fixed;inset:0;z-index:2000;overflow-y:auto;background:transparent}
+        .detail-ambient{position:fixed;inset:-10%;z-index:0;background:center/cover no-repeat;filter:blur(80px) saturate(1.5);opacity:.28;pointer-events:none;-webkit-mask-image:linear-gradient(#000 25%,transparent 85%);mask-image:linear-gradient(#000 25%,transparent 85%)}
+        .detail-header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 2rem;background:rgba(10,12,21,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+        .detail-header h2{font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:.6rem;background:linear-gradient(135deg,var(--orange),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+        .close-detail-full{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:1.1rem;cursor:pointer;display:grid;place-items:center;transition:background .25s,transform .25s}
+        .close-detail-full:hover{background:var(--red);transform:rotate(90deg)}
+        .detail-body-full{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:1.75rem 2rem 4rem}
 
-        .detail-swiper-container .swiper-button-next,
-        .detail-swiper-container .swiper-button-prev {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 50px;
-            height: 50px;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(8px);
-            border-radius: 50%;
-            border: 2px solid rgba(255, 71, 87, 0.5);
-            transition: all 0.3s ease;
-            z-index: 5;
-            cursor: pointer;
-            margin: 0;
+        .detail-loading{min-height:60vh;display:grid;place-content:center;justify-items:center;gap:1rem;color:var(--muted);font-size:.9rem}
+        .loader-ring{width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,255,255,.1);border-top-color:var(--red);animation:spin .8s linear infinite}
+        @keyframes spin{to{transform:rotate(360deg)}}
+        @keyframes layoutIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+        .detail-layout{display:grid;grid-template-columns:minmax(0,1fr) 410px;grid-template-rows:auto 1fr;grid-template-areas:"gallery panel" "desc panel";gap:1.5rem 2rem;align-items:start;animation:layoutIn .6s ease both}
+        .detail-swiper-wrapper{grid-area:gallery;min-width:0}
+        .detail-panel{grid-area:panel;min-width:0}
+        .detail-desc{grid-area:desc;min-width:0}
+
+        .detail-swiper-container{position:relative;width:100%;border-radius:24px;overflow:hidden;background:#06080f;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,0,0,.85)}
+        .detail-swiper{width:100%}
+        .swiper-slide{display:flex;justify-content:center;align-items:center;aspect-ratio:16/9;background:#06080f}
+        .swiper-slide img{width:100%;height:100%;object-fit:contain;display:block}
+        .video-wrapper{position:relative;width:100%;height:100%;background:#000}
+        .video-wrapper iframe{position:absolute;inset:0;width:100%;height:100%;border:none}
+        .detail-swiper-container .swiper-button-next,.detail-swiper-container .swiper-button-prev{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;margin:0;border-radius:50%;background:rgba(10,12,21,.65);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);z-index:5;cursor:pointer;transition:background .25s,border-color .25s}
+        .detail-swiper-container .swiper-button-next{right:14px;left:auto}
+        .detail-swiper-container .swiper-button-prev{left:14px;right:auto}
+        .detail-swiper-container .swiper-button-next:hover,.detail-swiper-container .swiper-button-prev:hover{background:rgba(255,71,87,.85);border-color:rgba(255,255,255,.6)}
+        .detail-swiper-container .swiper-button-next:after,.detail-swiper-container .swiper-button-prev:after{font-size:16px;font-weight:700;color:#fff}
+        .detail-swiper-container.hide-navigation .swiper-button-next,.detail-swiper-container.hide-navigation .swiper-button-prev,.detail-swiper-container.hide-navigation~.detail-swiper-pagination{display:none!important}
+        .detail-swiper-pagination{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.7rem;padding:0 .25rem}
+        .pagination-bullets{display:flex;gap:6px;flex:1;max-width:320px}
+        .custom-pagination-bullet{flex:1;height:20px;padding:8px 0;background:rgba(255,255,255,.2);background-clip:content-box;border-radius:4px;cursor:pointer;transition:background .2s}
+        .custom-pagination-bullet:hover{background:rgba(255,71,87,.6);background-clip:content-box}
+        .custom-pagination-bullet.active{background:linear-gradient(90deg,var(--red),var(--orange));background-clip:content-box}
+        .slide-counter{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+        .detail-panel{display:flex;flex-direction:column;gap:1.25rem;position:relative;overflow:hidden;padding:1.5rem;border-radius:28px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.025));backdrop-filter:blur(10px)}
+        .detail-panel::before{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,var(--orange),var(--red))}
+        .panel-block{padding-top:1.25rem;border-top:1px solid var(--line)}
+        .chip-row{display:flex;flex-wrap:wrap;gap:.5rem}
+        .detail-category-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .9rem;border-radius:40px;font-size:.8rem;font-weight:600;background:rgba(255,71,87,.14);border:1px solid rgba(255,71,87,.3)}
+        .detail-creator{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .9rem;border-radius:40px;font-size:.8rem;font-style:italic;font-weight:600;color:rgba(0,168,255,.95);background:rgba(0,168,255,.1);border:1px solid rgba(0,168,255,.22)}
+        .panel-head h1{font-size:clamp(1.6rem,2.6vw,2.2rem);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:.9rem 0 .7rem;overflow-wrap:anywhere}
+        .link-status{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .8rem;border-radius:20px;font-size:.72rem;font-weight:600}
+        .link-status.available{background:rgba(46,213,115,.15);color:var(--green);border:1px solid rgba(46,213,115,.3)}
+        .link-status.unavailable{background:rgba(255,71,87,.15);color:var(--red);border:1px solid rgba(255,71,87,.3)}
+
+        .detail-download-full{display:flex;flex-direction:column;gap:.9rem}
+        .dl-stat{display:flex;align-items:center;gap:.8rem}
+        .dl-icon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:rgba(255,71,87,.14);color:var(--pink)}
+        .dl-count{display:block;font-size:1.35rem;font-weight:800;line-height:1.1}
+        .dl-label{font-size:.75rem;color:var(--muted)}
+        .download-btn-full{width:100%;border:0;border-radius:16px;padding:1rem 1.5rem;font-size:1rem;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--red),var(--red-2));box-shadow:0 10px 28px -10px rgba(255,71,87,.65);transition:transform .25s,box-shadow .25s}
+        .download-btn-full:not(.disabled):hover{transform:translateY(-2px);box-shadow:0 14px 32px -10px rgba(255,71,87,.8)}
+        .download-btn-full.disabled{background:linear-gradient(135deg,#6c757d,#495057);box-shadow:none;cursor:not-allowed}
+
+        .detail-adsterra-wrap{width:100%;padding:.75rem;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035);overflow:hidden}
+        .detail-adsterra-label{display:block;margin:0 0 .5rem .15rem;color:rgba(255,255,255,.5);font-size:.7rem;font-weight:500}
+        #adsterra-display-ad{width:320px;max-width:100%;min-height:50px;margin:0 auto;overflow:hidden;display:flex;justify-content:center;align-items:center}
+        #adsterra-display-ad iframe{display:block;width:320px;max-width:100%!important;height:50px;border:0}
+
+        .detail-rating-full{display:flex;flex-direction:column;gap:1rem}
+        .rating-summary-box{display:flex;align-items:center;gap:1rem}
+        .rating-avg-number{font-size:2.6rem;font-weight:900;color:var(--orange);line-height:1}
+        .rating-avg-detail{display:flex;flex-direction:column;gap:.15rem}
+        .rating-stars-display{color:var(--orange);letter-spacing:3px;font-size:1.1rem}
+        .rating-count-text{font-size:.75rem;color:var(--muted)}
+        .rating-input-full{display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:.7rem 1rem;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:.85rem}
+        .rating-stars-input-full{display:flex;gap:.25rem}
+        .rating-stars-input-full i{font-size:1.35rem;color:rgba(255,255,255,.3);cursor:pointer;transition:color .15s,transform .15s}
+        .rating-stars-input-full i.active{color:var(--orange)}
+        .rating-stars-input-full:hover i{color:var(--orange);font-weight:900}
+        .rating-stars-input-full i:hover~i{color:rgba(255,255,255,.3);font-weight:400}
+        .rating-stars-input-full i:hover{transform:scale(1.15)}
+
+        .share-btn-full{width:100%;display:flex;justify-content:center;align-items:center;gap:.6rem;padding:.85rem 1.5rem;border-radius:16px;font-weight:600;font-size:.95rem;color:#fff;cursor:pointer;background:rgba(0,168,255,.12);border:1px solid rgba(0,168,255,.4);transition:background .25s,transform .25s,box-shadow .25s}
+        .share-btn-full:hover{background:linear-gradient(135deg,var(--blue),var(--blue-2));transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(0,168,255,.6)}
+
+        .detail-desc{padding:1.5rem;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+        .desc-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem 1rem;margin-bottom:1rem;padding-bottom:1rem;border-bottom:1px solid var(--line)}
+        .desc-head h3{display:flex;align-items:center;gap:.6rem;font-size:1.05rem;font-weight:700}
+        .desc-head h3 i{color:var(--orange)}
+        .translate-section{display:flex;gap:.5rem;flex-wrap:wrap}
+        .language-select{max-width:100%;padding:.55rem 1rem;border-radius:30px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:#fff;font-family:inherit;font-size:.85rem;cursor:pointer}
+        .language-select option{background:#10121c}
+        .translate-btn{border:0;padding:.55rem 1.2rem;border-radius:30px;background:linear-gradient(135deg,var(--blue),var(--blue-2));color:#fff;font-size:.85rem;font-weight:600;cursor:pointer;transition:transform .25s}
+        .translate-btn:hover{transform:translateY(-2px)}
+        .description-box p{max-width:75ch;font-size:1rem;line-height:1.8;color:rgba(255,255,255,.86);white-space:pre-wrap;overflow-wrap:anywhere}
+
+        .toast{position:fixed;bottom:110px;right:30px;background:#1e1f2e;padding:.8rem 1.5rem;border-radius:50px;color:#fff;z-index:2500;animation:slideInRight .3s ease;border-left:4px solid var(--green);font-size:.85rem;box-shadow:0 4px 15px rgba(0,0,0,.3)}
+        .toast.error{border-left-color:var(--red)}
+        @keyframes slideInRight{from{transform:translateX(100px);opacity:0}to{transform:translateX(0);opacity:1}}
+
+        @media (min-width:1025px) and (min-height:860px){.detail-panel{position:sticky;top:5.5rem}}
+        @media (max-width:1024px){
+            .detail-layout{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-template-areas:"gallery" "panel" "desc"}
         }
-        .detail-swiper-container .swiper-button-next { right: 15px; left: auto; }
-        .detail-swiper-container .swiper-button-prev { left: 15px; right: auto; }
-        .detail-swiper-container .swiper-button-next:hover,
-        .detail-swiper-container .swiper-button-prev:hover {
-            background: rgba(255, 71, 87, 0.8);
-            border-color: rgba(255, 255, 255, 0.8);
-            transform: translateY(-50%) scale(1.1);
+        @media (max-width:768px){
+            .detail-header{padding:.7rem 1rem}
+            .detail-body-full{padding:1rem 1rem 3rem}
+            .detail-layout{gap:1.1rem}
+            .detail-swiper-container{border-radius:18px}
+            .detail-panel{padding:1.2rem;border-radius:22px}
+            .detail-desc{padding:1.2rem;border-radius:20px}
+            .detail-swiper-container .swiper-button-next,.detail-swiper-container .swiper-button-prev{width:36px;height:36px}
+            .detail-swiper-container .swiper-button-next:after,.detail-swiper-container .swiper-button-prev:after{font-size:13px}
+            .detail-swiper-container .swiper-button-next{right:8px}
+            .detail-swiper-container .swiper-button-prev{left:8px}
+            .toast{bottom:110px;right:15px;font-size:.75rem;padding:.6rem 1.2rem}
         }
-        .detail-swiper-container .swiper-button-next:after,
-        .detail-swiper-container .swiper-button-prev:after { font-size: 20px; font-weight: bold; color: white; }
-
-        .detail-swiper-pagination { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 15px; padding: 8px 0; }
-        .custom-pagination-bullet { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.4); cursor: pointer; transition: all 0.2s ease; }
-        .custom-pagination-bullet:hover { background: rgba(255, 71, 87, 0.6); transform: scale(1.2); }
-        .custom-pagination-bullet.active { background: #ff4757; transform: scale(1.2); }
-
-        .detail-swiper-container.hide-navigation .swiper-button-next,
-        .detail-swiper-container.hide-navigation .swiper-button-prev { display: none !important; }
-
-        .detail-info-full { display: flex; flex-direction: column; gap: 1rem; }
-        .detail-info-full h1 { font-size: 2rem; background: linear-gradient(135deg, #ffffff, #ff4757); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .detail-category-badge { display: inline-block; padding: 0.4rem 1.2rem; background: rgba(255,71,87,0.2); border-radius: 40px; font-size: 0.85rem; width: fit-content; border: 1px solid rgba(255,71,87,0.3); }
-
-        /* 🔥 CREATOR DISPLAY DI DETAIL */
-        .detail-creator {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            font-size: 0.85rem;
-            font-style: italic;
-            color: rgba(0, 168, 255, 0.9);
-            background: rgba(0, 168, 255, 0.1);
-            padding: 0.35rem 0.9rem;
-            border-radius: 30px;
-            width: fit-content;
-            border: 1px solid rgba(0, 168, 255, 0.2);
-            font-weight: 600;
-        }
-
-        /* Adsterra Display Banner 320x50 — same position, centered and responsive */
-        .detail-adsterra-wrap {
-            width: 100%;
-            box-sizing: border-box;
-            margin: 0.25rem 0 0.5rem;
-            padding: 0.75rem;
-            border: 1px solid rgba(255,255,255,0.09);
-            border-radius: 16px;
-            background: rgba(255,255,255,0.035);
-            overflow: hidden;
-        }
-        .detail-adsterra-label {
-            display: block;
-            margin: 0 0 0.5rem 0.15rem;
-            color: rgba(255,255,255,0.55);
-            font-size: 0.68rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-        }
-        #adsterra-display-ad {
-            width: 320px;
-            max-width: 100%;
-            min-height: 50px;
-            margin: 0 auto;
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        #adsterra-display-ad iframe {
-            display: block;
-            width: 320px;
-            max-width: 100% !important;
-            height: 50px;
-            border: 0;
-        }
-
-        .translate-section { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 0.5rem 0; background: rgba(255,255,255,0.05); padding: 0.8rem 1rem; border-radius: 20px; }
-        .translate-section label { font-size: 0.85rem; opacity: 0.8; }
-        .language-select { background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.1); padding: 0.5rem 1rem; border-radius: 30px; color: white; font-family: 'Poppins', sans-serif; cursor: pointer; }
-        .translate-btn { background: linear-gradient(135deg, #00a8ff, #0097e6); border: none; padding: 0.5rem 1.2rem; border-radius: 30px; color: white; cursor: pointer; font-family: 'Poppins', sans-serif; transition: 0.3s; }
-        .translate-btn:hover { transform: translateY(-2px); }
-
-        .description-box { background: rgba(255,255,255,0.03); padding: 1.2rem; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); line-height: 1.6; }
-        .description-box p { font-size: 0.95rem; opacity: 0.9; white-space: pre-wrap; word-wrap: break-word; line-height: 1.6; }
-
-        .detail-rating-full { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 20px; }
-        .rating-stars-display { font-size: 1.2rem; color: #ffa502; letter-spacing: 3px; }
-        .rating-input-full { display: flex; align-items: center; gap: 0.8rem; }
-        .rating-stars-input-full i { font-size: 1.3rem; color: rgba(255,255,255,0.3); cursor: pointer; transition: 0.2s; }
-        .rating-stars-input-full i:hover, .rating-stars-input-full i.active { color: #ffa502; }
-
-        /* 🔥 RATING SUMMARY BOX */
-        .rating-summary-box { display: flex; align-items: center; gap: 0.8rem; }
-        .rating-avg-number { font-size: 1.8rem; font-weight: 900; color: #ffa502; line-height: 1; }
-        .rating-avg-detail { display: flex; flex-direction: column; gap: 0.1rem; }
-        .rating-avg-detail .rating-stars-display { font-size: 1rem; }
-        .rating-avg-detail .rating-count-text { font-size: 0.7rem; opacity: 0.6; }
-
-        .detail-download-full { background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-        .download-btn-full { background: linear-gradient(135deg, #ff4757, #e84118); border: none; padding: 0.8rem 2rem; border-radius: 50px; color: white; font-weight: 700; cursor: pointer; transition: 0.3s; font-size: 1rem; }
-        .download-btn-full.disabled { background: linear-gradient(135deg, #6c757d, #495057); cursor: not-allowed; }
-        .download-btn-full:not(.disabled):hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(255,71,87,0.3); }
-
-        .share-section { background: rgba(255,255,255,0.03); padding: 1rem; border-radius: 20px; display: flex; justify-content: center; align-items: center; gap: 1rem; }
-        .share-btn-full { background: linear-gradient(135deg, #00a8ff, #0097e6); border: none; padding: 0.8rem 2rem; border-radius: 50px; color: white; font-weight: 700; cursor: pointer; transition: 0.3s; font-size: 1rem; font-family: 'Poppins', sans-serif; }
-        .share-btn-full:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,168,255,0.4); }
-
-        .link-status { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 20px; font-size: 0.7rem; font-weight: 600; margin-left: 0.5rem; }
-        .link-status.available { background: rgba(46, 213, 115, 0.2); color: #2ed573; border: 1px solid rgba(46, 213, 115, 0.3); }
-        .link-status.unavailable { background: rgba(255, 71, 87, 0.2); color: #ff4757; border: 1px solid rgba(255, 71, 87, 0.3); }
-
-        .toast { position: fixed; bottom: 110px; right: 30px; background: #1e1f2e; padding: 0.8rem 1.5rem; border-radius: 50px; color: white; z-index: 1500; animation: slideInRight 0.3s ease; border-left: 4px solid #2ed573; font-size: 0.85rem; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
-        .toast.error { border-left-color: #ff4757; }
-        @keyframes slideInRight { from { transform: translateX(100px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-
-        @media (max-width: 768px) {
-            .swiper-slide img { max-height: 50vh; }
-            .detail-fullscreen .detail-body-full { padding: 1rem; }
-            .detail-info-full h1 { font-size: 1.4rem; }
-            .detail-swiper-container .swiper-button-next,
-            .detail-swiper-container .swiper-button-prev { width: 35px; height: 35px; }
-            .detail-swiper-container .swiper-button-next:after,
-            .detail-swiper-container .swiper-button-prev:after { font-size: 14px; }
-            .detail-swiper-container .swiper-button-next { right: 8px; }
-            .detail-swiper-container .swiper-button-prev { left: 8px; }
-            .custom-pagination-bullet { width: 8px; height: 8px; }
-            .toast { bottom: 110px; right: 15px; font-size: 0.75rem; padding: 0.6rem 1.2rem; }
+        @media (prefers-reduced-motion:reduce){
+            .bg-animation,.particle,.detail-layout,.toast{animation:none}
+            *{transition-duration:.01ms!important}
         }
     </style>
 </head>
@@ -190,8 +150,9 @@
 <div class="particles" id="particles"></div>
 
 <div id="detailFullscreen" class="detail-fullscreen">
-    <div class="detail-header"><h2><i class="fas fa-crown"></i> <span id="detailTitleText">Content Details</span></h2><div class="close-detail-full" id="closeDetailFull">&times;</div></div>
-    <div class="detail-body-full" id="detailBodyFull"></div>
+    <div class="detail-ambient" id="detailAmbient"></div>
+    <div class="detail-header"><h2><i class="fas fa-crown"></i> <span id="detailTitleText">Content Details</span></h2><button class="close-detail-full" id="closeDetailFull" aria-label="Close"><i class="fas fa-xmark"></i></button></div>
+    <div class="detail-body-full" id="detailBodyFull"><div class="detail-loading"><div class="loader-ring"></div><span>Loading…</span></div></div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
@@ -215,7 +176,7 @@ const USER_VOTES_KEY = "faizcraftmc_user_votes";
 
 const translations = {
     en: {
-        detailTitle: "Content Details",
+        detailTitle: "Content Details", descTitle: "Description",
         linkAvailable: "Link Available", linkNotAvailable: "Link Not Available", download: "Download Now",
         linkUnavailable: "Link Not Available", rating: "Rate It", translate: "Translate",
         share: "Share", copied: "Link copied to clipboard!", shareFail: "Failed to copy link",
@@ -226,7 +187,7 @@ const translations = {
         noRatings: "No ratings yet"
     },
     id: {
-        detailTitle: "Detail Konten",
+        detailTitle: "Detail Konten", descTitle: "Deskripsi",
         linkAvailable: "Tautan Tersedia", linkNotAvailable: "Tautan Tidak Tersedia", download: "Unduh Sekarang",
         linkUnavailable: "Tautan Tidak Tersedia", rating: "Beri Rating", translate: "Terjemahkan",
         share: "Bagikan", copied: "Link berhasil di-copy!", shareFail: "Gagal copy link",
@@ -480,27 +441,64 @@ async function openDetailFullscreen(item) {
     // User's existing vote
     const userVote = getUserVoteForItem(item.id);
     
-    body.innerHTML = `<div class="detail-swiper-wrapper">
+    body.innerHTML = `<div class="detail-layout">
+    <div class="detail-swiper-wrapper">
         <div class="detail-swiper-container ${!hasMultipleSlides ? 'hide-navigation' : ''}">
-            <div class="detail-swiper swiper">
-                <div class="swiper-wrapper">${slidesHtml}</div>
-            </div>
+            <div class="detail-swiper swiper"><div class="swiper-wrapper">${slidesHtml}</div></div>
             <div class="swiper-button-next"></div>
             <div class="swiper-button-prev"></div>
         </div>
         <div class="detail-swiper-pagination"></div>
     </div>
-    <div class="detail-info-full">
-        <h1>${title} ${linkValid ? '<span class="link-status available"><i class="fas fa-link"></i> ' + safeEscape(t.linkAvailable) + '</span>' : '<span class="link-status unavailable"><i class="fas fa-exclamation-triangle"></i> ' + safeEscape(t.linkNotAvailable) + '</span>'}</h1>
-        <div class="detail-category-badge">${icon} ${category}</div>
-        ${creatorHtml}
+    <aside class="detail-panel">
+        <div class="panel-head">
+            <div class="chip-row">
+                <span class="detail-category-badge">${icon} ${category}</span>
+                ${creatorHtml}
+            </div>
+            <h1>${title}</h1>
+            ${linkValid ? '<span class="link-status available"><i class="fas fa-link"></i> ' + safeEscape(t.linkAvailable) + '</span>' : '<span class="link-status unavailable"><i class="fas fa-exclamation-triangle"></i> ' + safeEscape(t.linkNotAvailable) + '</span>'}
+        </div>
+        <div class="panel-block detail-download-full">
+            <div class="dl-stat">
+                <span class="dl-icon"><i class="fas fa-download"></i></span>
+                <div><span class="dl-count">${downloads}</span><span class="dl-label">downloads</span></div>
+            </div>
+            <button class="download-btn-full ${!linkValid ? 'disabled' : ''}" data-url="${safeEscape(item.downloadUrl)}" data-id="${safeEscape(item.id)}" ${!linkValid ? 'disabled' : ''}>
+                <i class="fas fa-download"></i> ${linkValid ? safeEscape(t.download) : safeEscape(t.linkUnavailable)}
+            </button>
+        </div>
         <div class="detail-adsterra-wrap">
             <span class="detail-adsterra-label">Advertisement</span>
             <div id="adsterra-display-ad"></div>
         </div>
-        <div class="translate-section">
-            <label><i class="fas fa-language"></i> Translate Description:</label>
-            <select id="languageSelect" class="language-select">
+        <div class="panel-block detail-rating-full">
+            <div class="rating-summary-box">
+                <span class="rating-avg-number" id="ratingAvgNumber">${ratingSummary.avgText}</span>
+                <div class="rating-avg-detail">
+                    <span class="rating-stars-display" id="ratingStarsDisplay">${ratingSummary.starsHtml}</span>
+                    <span class="rating-count-text" id="ratingCountText">${ratingSummary.countText}</span>
+                </div>
+            </div>
+            <div class="rating-input-full">
+                <span><i class="fas fa-star" style="color:#ffa502;"></i> ${safeEscape(t.rating)}:</span>
+                <div class="rating-stars-input-full" id="ratingStarsInputFull">
+                    ${[1,2,3,4,5].map(r => {
+                        const isActive = userVote >= r;
+                        return `<i class="${isActive ? 'fas fa-star active' : 'far fa-star'}" data-rating="${r}" role="button" tabindex="0" aria-label="${r}/5"></i>`;
+                    }).join('')}
+                </div>
+            </div>
+        </div>
+        <div class="share-section">
+            <button class="share-btn-full" id="shareBtn"><i class="fas fa-share-alt"></i> ${safeEscape(t.share)}</button>
+        </div>
+    </aside>
+    <section class="detail-desc">
+        <div class="desc-head">
+            <h3><i class="fas fa-align-left"></i> ${safeEscape(t.descTitle)}</h3>
+            <div class="translate-section">
+                <select id="languageSelect" aria-label="Translate description" class="language-select">
                 <option value="en">🇬🇧 English (Original)</option>
                 <option value="id">🇮🇩 Indonesia</option>
                 <option value="ar">🇸🇦 العربية</option>
@@ -519,41 +517,16 @@ async function openDetailFullscreen(item) {
                 <option value="vi">🇻🇳 Tiếng Việt</option>
                 <option value="ms">🇲🇾 Bahasa Melayu</option>
             </select>
-            <button id="translateBtn" class="translate-btn"><i class="fas fa-language"></i> ${safeEscape(t.translate)}</button>
-        </div>
-        <div class="description-box" id="descriptionBox">
-            <p id="descriptionText" style="white-space: pre-wrap; word-wrap: break-word;">${descText}</p>
-        </div>
-        <div class="detail-rating-full">
-            <div class="rating-summary-box">
-                <span class="rating-avg-number" id="ratingAvgNumber">${ratingSummary.avgText}</span>
-                <div class="rating-avg-detail">
-                    <span class="rating-stars-display" id="ratingStarsDisplay">${ratingSummary.starsHtml}</span>
-                    <span class="rating-count-text" id="ratingCountText">${ratingSummary.countText}</span>
-                </div>
-            </div>
-            <div class="rating-input-full">
-                <span><i class="fas fa-star" style="color:#ffa502;"></i> ${safeEscape(t.rating)}:</span>
-                <div class="rating-stars-input-full" id="ratingStarsInputFull">
-                    ${[1,2,3,4,5].map(r => {
-                        const isActive = userVote >= r;
-                        return `<i class="${isActive ? 'fas fa-star active' : 'far fa-star'}" data-rating="${r}"></i>`;
-                    }).join('')}
-                </div>
+                <button id="translateBtn" class="translate-btn"><i class="fas fa-language"></i> ${safeEscape(t.translate)}</button>
             </div>
         </div>
-        <div class="detail-download-full">
-            <span><i class="fas fa-download"></i> ${downloads} downloads</span>
-            <button class="download-btn-full ${!linkValid ? 'disabled' : ''}" data-url="${safeEscape(item.downloadUrl)}" data-id="${safeEscape(item.id)}" ${!linkValid ? 'disabled' : ''}>
-                <i class="fas fa-download"></i> ${linkValid ? safeEscape(t.download) : safeEscape(t.linkUnavailable)}
-            </button>
-        </div>
-        <div class="share-section">
-            <button class="share-btn-full" id="shareBtn">
-                <i class="fas fa-share-alt"></i> ${safeEscape(t.share)}
-            </button>
-        </div>
+        <div class="description-box" id="descriptionBox"><p id="descriptionText">${descText}</p></div>
+    </section>
     </div>`;
+
+    const ambientEl = document.getElementById("detailAmbient");
+    if (ambientEl) ambientEl.style.backgroundImage = 'url("' + mainImg.replace(/\\/g, '%5C').replace(/"/g, '%22') + '")';
+
 
     // Load Adsterra Display Banner 320x50 after its container exists.
     const adsterraContainer = body.querySelector("#adsterra-display-ad");
@@ -598,6 +571,7 @@ async function openDetailFullscreen(item) {
     // 🔥 RATING INPUT (multi-user voting)
     const ratingInputStars = body.querySelectorAll("#ratingStarsInputFull i");
     ratingInputStars.forEach(star => {
+        star.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); star.click(); } });
         star.addEventListener("click", async () => { 
             const newRating = parseInt(star.dataset.rating); 
             await submitUserRating(item.id, newRating);
@@ -795,7 +769,7 @@ function setupAutoplayControl(swiper, hasVideo) {
 }
 
 function updateCustomPagination(swiper, container) { 
-    const totalSlides = swiper.slides.length; 
+    const totalSlides = Array.from(swiper.slides).filter(s => !s.classList.contains('swiper-slide-duplicate')).length; 
     const currentIndex = swiper.realIndex; 
     let paginationContainer = container.querySelector('.detail-swiper-pagination'); 
     if (!paginationContainer) { 
@@ -804,13 +778,19 @@ function updateCustomPagination(swiper, container) {
         container.appendChild(paginationContainer); 
     } 
     paginationContainer.innerHTML = ''; 
+    const bullets = document.createElement('div'); 
+    bullets.className = 'pagination-bullets'; 
     for (let i = 0; i < totalSlides; i++) { 
         const bullet = document.createElement('div'); 
         bullet.className = 'custom-pagination-bullet'; 
         if (i === currentIndex) bullet.classList.add('active'); 
         bullet.addEventListener('click', () => swiper.slideToLoop(i)); 
-        paginationContainer.appendChild(bullet); 
+        bullets.appendChild(bullet); 
     } 
+    const counter = document.createElement('span'); 
+    counter.className = 'slide-counter'; 
+    counter.textContent = `${currentIndex + 1} / ${totalSlides}`; 
+    paginationContainer.append(bullets, counter); 
 }
 
 // ============================================================
