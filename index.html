@@ -144,7 +144,18 @@
     </div>
 </div>
 
-<div class="footer" id="mainFooter"><p>© 2026 FaizCraftMC Marketplace</p></div>
+<div class="footer" id="mainFooter">
+    <div class="follow-section">
+        <h3 class="follow-title"><span id="followTitleText">Follow</span> <span class="gradient-text">FaizCraftMC</span></h3>
+        <div class="follow-links">
+            <!-- GANTI href TikTok & YouTube di bawah dengan link akun kamu (sementara mengarah ke Linktree) -->
+            <a class="follow-btn follow-tiktok" href="https://linktr.ee/FaizCraftMC" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i><span>TikTok</span></a>
+            <a class="follow-btn follow-youtube" href="https://linktr.ee/FaizCraftMC" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i><span>YouTube</span></a>
+            <a class="follow-btn follow-channel" href="https://whatsapp.com/channel/0029VaxJXqeDp2Q2AzLEWk0g" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i><span id="followChannelText">Saluran</span></a>
+        </div>
+    </div>
+    <p>© 2026 FaizCraftMC Marketplace</p>
+</div>
 <div class="security-badge">🔒 Secured v2.0</div>
 
 <div id="tutorialModal" class="tutorial-modal">
@@ -298,7 +309,7 @@ const translations = {
         topDownloadLabel: "Top Downloaded", bannerDownloads: "downloads", sectionPopular: "Popular", sectionNewest: "Newest {cat}", seeAll: "See All", bannerDownloadBtn: "Download", bannerLinkNone: "Unavailable",
         tutorialModalTitle: "Tutorial", backToListText: "Back to Tutorial List",
         supportTitle: "Support", supportDesc: "Support the development of FaizCraftMC Marketplace website with any donation. Every support means a lot! ❤️", supportBtn: "Support Us",
-        socialChannel: "Channel", socialAllLink: "All Link",
+        socialChannel: "Channel", socialAllLink: "All Link", followUs: "Follow",
         feedbackLimit: "You can send {remaining} more feedback in this minute",
         feedbackLimitReached: "Limit reached! Please wait {seconds} seconds",
         newItemAdded: "+{count} New Item Added",
@@ -316,7 +327,7 @@ const translations = {
         topDownloadLabel: "Paling Banyak Diunduh", bannerDownloads: "unduhan", sectionPopular: "Populer", sectionNewest: "{cat} Terbaru", seeAll: "Lihat Semua", bannerDownloadBtn: "Unduh", bannerLinkNone: "Tidak tersedia",
         tutorialModalTitle: "Tutorial", backToListText: "Kembali ke Daftar Tutorial",
         supportTitle: "Dukung", supportDesc: "Dukung perkembangan website FaizCraftMC Marketplace dengan donasi sekecil apapun. Setiap dukungan sangat berarti! ❤️", supportBtn: "Dukung Kami",
-        socialChannel: "Saluran", socialAllLink: "Semua Link",
+        socialChannel: "Saluran", socialAllLink: "Semua Link", followUs: "Ikuti",
         feedbackLimit: "Anda bisa kirim {remaining} lagi dalam menit ini",
         feedbackLimitReached: "Batas tercapai! Tunggu {seconds} detik",
         newItemAdded: "+{count} Item Baru Ditambahkan",
@@ -838,6 +849,8 @@ function applyLanguage() {
     if (document.getElementById("supportDesc")) document.getElementById("supportDesc").innerText = t.supportDesc;
     if (document.getElementById("supportBtnText")) document.getElementById("supportBtnText").innerText = t.supportBtn;
     document.getElementById("socialChannelText").innerText = t.socialChannel;
+    if (document.getElementById("followTitleText")) document.getElementById("followTitleText").innerText = t.followUs;
+    if (document.getElementById("followChannelText")) document.getElementById("followChannelText").innerText = t.socialChannel;
     document.getElementById("socialAllLinkText").innerText = t.socialAllLink;
     updateFeedbackUI();
     renderTutorialList();
