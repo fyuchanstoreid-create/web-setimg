@@ -78,6 +78,8 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
 .linkbox input{font-size:.75rem}
 .steps{margin:.2rem 0 0 1.1rem;font-size:.78rem;line-height:1.7;color:var(--dim)}
 .steps b{color:#fff;font-weight:600}
+.more{margin-top:1rem;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:.2rem .9rem .5rem}
+.more summary{cursor:pointer;padding:.6rem 0;font-size:.78rem;font-weight:600;color:var(--dim)}
 .err{display:none;margin-top:.9rem;padding:.7rem .9rem;border-radius:16px;font-size:.78rem;color:#ffb3ba;background:rgba(255,71,87,.12);border:1px solid rgba(255,71,87,.4)}
 .err.show{display:block}
 
@@ -149,20 +151,26 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
 
   <section class="glass card result" id="result">
     <h2><i class="fas fa-circle-check"></i> Link download siap</h2>
-    <p class="sub">Salin link ini, lalu pasang di Content Details.</p>
+    <p class="sub">Link pendek ini yang dipasang di Content Details.</p>
     <div class="linkbox">
       <input id="out" readonly aria-label="Link download">
       <button class="btn sm" type="button" id="copyBtn"><i class="fas fa-copy"></i> Salin</button>
     </div>
     <div class="row-actions">
       <a class="btn ghost sm" id="openBtn" href="#" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square"></i> Buka pratinjau</a>
+      <button class="btn ghost sm" type="button" id="jsonBtn"><i class="fas fa-file-arrow-down"></i> Unduh <span id="jsonName">data.json</span></button>
     </div>
-    <h2 style="margin-top:1.3rem;font-size:.9rem"><i class="fas fa-list-check"></i> Cara memasang di Content Details</h2>
+    <h2 style="margin-top:1.3rem;font-size:.9rem"><i class="fas fa-list-check"></i> Agar link pendek berfungsi</h2>
     <ol class="steps">
-      <li>Buka situs, masuk ke <b>panel admin</b>, lalu pilih <b>Edit</b> pada addon yang dimaksud.</li>
-      <li>Tempel link di atas ke kolom <b>Download Link</b>, lalu simpan.</li>
-      <li>Tombol download di halaman detail sekarang membuka halaman download ini.</li>
+      <li>Upload file pack ke folder <b>files/</b> di project, dengan nama persis seperti di daftar file di atas.</li>
+      <li>Upload <b id="jsonPath">packs/data.json</b> (tombol Unduh di atas) ke folder <b>packs/</b> di project, lalu redeploy.</li>
+      <li>Tempel link pendek ke kolom <b>Download Link</b> di panel admin (Edit addon), lalu simpan.</li>
     </ol>
+    <p class="sub" style="margin:.8rem 0 0">Tip: kalau nama file pack sama dengan <b id="slugTip">nama-pack</b>.mcaddon, link pendek tetap jalan walau file json belum diupload (info versi dan pembuat tidak tampil).</p>
+    <details class="more">
+      <summary>Link cadangan (panjang, tanpa upload json)</summary>
+      <div class="linkbox"><input id="outLong" readonly aria-label="Link cadangan"><button class="btn sm" type="button" id="copyLong"><i class="fas fa-copy"></i> Salin</button></div>
+    </details>
   </section>
 
   <section class="glass card">
@@ -187,6 +195,13 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
   function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2200); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function fmtBytes(b) { if (b < 1024) return b + ' B'; var u = ['KB','MB','GB'], i = -1; do { b /= 1024; i++; } while (b >= 1024 && i < 2); return (b >= 100 ? b.toFixed(0) : b.toFixed(1)).replace(/\.0$/, '') + ' ' + u[i]; }
+  function slugify(t) { return String(t || '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w\-]+/g, '').replace(/\-\-+/g, '-').replace(/^-+/, '').replace(/-+$/, ''); }
+  var lastJson = '', lastSlug = '';
+  function downloadJson(text, slug) {
+    var blob = new Blob([text], { type: 'application/json' }), a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = slug + '.json'; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 600);
+  }
   function isValidFileUrl(u) {
     u = String(u || '').trim();
     if (/^\/(?![\/\\])/.test(u)) return true;
@@ -222,6 +237,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
   $('pickBtn').addEventListener('click', function () { $('picker').click(); });
   $('picker').addEventListener('change', function () {
     Array.prototype.forEach.call($('picker').files, function (file) {
+      if (!$('n').value.trim()) { $('n').value = pretty(file.name); }
       var safe = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
       files.push({ l: pretty(file.name), u: '/files/' + safe, s: fmtBytes(file.size), h: 'Upload file ini ke folder files/ di project dengan nama: ' + safe });
     });
@@ -267,14 +283,19 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
     var p = { n: d.n, t: d.t };
     if (d.v) p.v = d.v; if (d.mc) p.mc = d.mc; if (d.c) p.c = d.c; if (d.img) p.img = d.img; if (d.desc) p.desc = d.desc;
     p.f = fl.map(function (f) { var o = { u: f.u }; if (f.l) o.l = f.l; if (f.s) o.s = f.s; return o; });
-    var link = base + '/download.html?d=' + b64url(JSON.stringify(p));
+    var slug = slugify(d.n);
+    if (!slug) return showErr('Nama addon harus berisi huruf atau angka.');
+    var longLink = base + '/download.html?d=' + b64url(JSON.stringify(p));
+    var link = base + '/download.html?' + slug;
+    lastJson = JSON.stringify(p, null, 2); lastSlug = slug;
 
-    $('out').value = link; $('openBtn').href = link;
+    $('out').value = link; $('outLong').value = longLink; $('openBtn').href = longLink;
+    $('jsonName').textContent = slug + '.json'; $('jsonPath').textContent = 'packs/' + slug + '.json'; $('slugTip').textContent = slug;
     $('result').classList.add('show');
     $('result').scrollIntoView({ behavior: 'smooth', block: 'center' });
 
     var h = load(HIST, []).filter(function (x) { return x.n !== d.n; });
-    h.unshift({ n: d.n, t: d.t, link: link, ts: Date.now(), data: d });
+    h.unshift({ n: d.n, t: d.t, link: link, long: longLink, json: lastJson, slug: slug, ts: Date.now(), data: d });
     save(HIST, h.slice(0, 40));
     renderHist();
     toast('Link dibuat dan disimpan');
@@ -291,6 +312,9 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
     }
   }
   $('copyBtn').addEventListener('click', function () { if ($('out').value) copy($('out').value); });
+  $('copyLong').addEventListener('click', function () { if ($('outLong').value) copy($('outLong').value); });
+  $('jsonBtn').addEventListener('click', function () { if (lastJson) downloadJson(lastJson, lastSlug); });
+  $('outLong').addEventListener('focus', function () { this.select(); });
   $('out').addEventListener('focus', function () { this.select(); });
 
   $('resetBtn').addEventListener('click', function () {
@@ -312,7 +336,8 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
       var b = el('div', 'hbtns');
       function ib(cls, title, onclick) { var n = el('button', 'ib'); n.type = 'button'; n.title = title; n.setAttribute('aria-label', title); n.innerHTML = '<i class="fas ' + cls + '"></i>'; n.addEventListener('click', onclick); return n; }
       b.appendChild(ib('fa-copy', 'Salin link', function () { copy(x.link); }));
-      var open = el('a', 'ib'); open.href = x.link; open.target = '_blank'; open.rel = 'noopener'; open.title = 'Buka'; open.setAttribute('aria-label', 'Buka'); open.innerHTML = '<i class="fas fa-up-right-from-square"></i>'; b.appendChild(open);
+      if (x.json) b.appendChild(ib('fa-file-code', 'Unduh ' + x.slug + '.json', function () { downloadJson(x.json, x.slug); }));
+      var open = el('a', 'ib'); open.href = x.long || x.link; open.target = '_blank'; open.rel = 'noopener'; open.title = 'Buka'; open.setAttribute('aria-label', 'Buka'); open.innerHTML = '<i class="fas fa-up-right-from-square"></i>'; b.appendChild(open);
       b.appendChild(ib('fa-pen', 'Edit', function () { fill(x.data || {}); saveDraft(); window.scrollTo({ top: 0, behavior: 'smooth' }); toast('Data dimuat ke formulir'); }));
       b.appendChild(ib('fa-trash', 'Hapus', function () { var l = load(HIST, []); l.splice(i, 1); save(HIST, l); renderHist(); }));
       it.appendChild(b);
