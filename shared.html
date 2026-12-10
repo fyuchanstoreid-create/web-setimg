@@ -395,7 +395,8 @@ function getSlugFromUrl() {
 
 function goBackToMain() {
     sessionStorage.removeItem('detailItem');
-    window.location.href = '/';
+    sessionStorage.setItem('returnToMain', '1');
+    window.location.replace('/');
 }
 
 // ============================================================

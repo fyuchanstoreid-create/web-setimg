@@ -401,11 +401,36 @@ function calculateAverageRating(item) {
 // 🔒 BANNER SLIDER FUNCTIONS
 // ============================================================
 
+function saveMainState() {
+    const rows = {};
+    document.querySelectorAll('.row-track').forEach(t => { if (t.dataset.key) rows[t.dataset.key] = t.scrollLeft; });
+    sessionStorage.setItem('mainState', JSON.stringify({ y: window.scrollY, cat: activeCategory, q: searchKeyword, rows: rows, t: Date.now() }));
+}
+
+function restoreMainState() {
+    const wanted = sessionStorage.getItem('returnToMain') === '1';
+    let s = null;
+    try { s = JSON.parse(sessionStorage.getItem('mainState') || 'null'); } catch (e) {}
+    sessionStorage.removeItem('returnToMain');
+    sessionStorage.removeItem('mainState');
+    if (!wanted || !s || Date.now() - s.t > 60 * 60 * 1000) return;
+    activeCategory = s.cat || 'all';
+    searchKeyword = s.q || '';
+    const si = document.getElementById('navSearchInput');
+    if (si) si.value = searchKeyword;
+    renderCategories();
+    renderItems();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.querySelectorAll('.row-track').forEach(t => { if (s.rows && s.rows[t.dataset.key] != null) t.scrollLeft = s.rows[t.dataset.key]; });
+        window.scrollTo({ top: s.y || 0, behavior: 'instant' });
+    }));
+}
+
 function openItemDetail(id) {
     const item = allItems.find(i => i.id === id);
     if (!item) return;
     sessionStorage.setItem('detailItem', JSON.stringify(item));
-    sessionStorage.setItem('detailScrollPos', window.scrollY.toString());
+    sessionStorage.setItem('detailScrollPos', window.scrollY.toString()); saveMainState();
     sessionStorage.setItem('detailLanguage', currentLanguage);
     window.location.href = '/shared/' + encodeURIComponent(getItemSlug(item));
 }
@@ -1103,7 +1128,7 @@ function renderItems() {
             const item = allItems.find(i => i.id === id); 
             if (item) {
                 sessionStorage.setItem('detailItem', JSON.stringify(item));
-                sessionStorage.setItem('detailScrollPos', window.scrollY.toString());
+                sessionStorage.setItem('detailScrollPos', window.scrollY.toString()); saveMainState();
                 sessionStorage.setItem('detailLanguage', currentLanguage);
                 const slug = getItemSlug(item);
                 window.location.href = '/shared/' + encodeURIComponent(slug);
@@ -1223,6 +1248,7 @@ async function startApp() {
         await loadItems();
         startTypingAnimation();
         switchTab("home");
+        restoreMainState();
         
         setInterval(async () => { 
             if (db && !isMaintenanceMode) {
