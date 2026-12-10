@@ -194,6 +194,45 @@
             .panel-head h1{font-size:1.7rem}
         }
         @media (prefers-reduced-motion:reduce){.detail-layout>*{animation:none}}
+
+        /* ===== Upgrade v3 ===== */
+        .detail-ambient{display:none}
+        .detail-panel::before{inset:0;height:auto;padding:1px;border-radius:inherit;background:linear-gradient(135deg,rgba(255,71,87,.75),rgba(255,255,255,.06) 45%,rgba(255,165,2,.55));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:2}
+        .detail-flag{display:inline-flex;align-items:center;gap:.3rem;padding:.35rem .75rem;border-radius:40px;font-size:.7rem;font-weight:800}
+        .detail-flag.new{background:var(--red);color:#fff}
+        .detail-flag.pin{background:var(--orange);color:#0a0c15}
+
+        .rec-section{margin-top:3.2rem;animation:layoutIn .7s cubic-bezier(.2,.7,.2,1) .24s both}
+        .rec-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1.1rem}
+        .rec-head h3{display:flex;align-items:center;gap:.6rem;font-size:clamp(1.3rem,2.2vw,1.7rem);font-weight:800;letter-spacing:-.01em;background:linear-gradient(135deg,#fff,var(--orange),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+        .rec-head p{margin-top:.25rem;font-size:.85rem;color:var(--muted)}
+        .rec-controls{display:flex;align-items:center;gap:.5rem}
+        .rec-all{display:inline-flex;align-items:center;gap:.4rem;margin-right:.5rem;font-size:.85rem;font-weight:600;color:var(--orange);text-decoration:none;transition:color .25s}
+        .rec-all:hover{color:#fff}
+        .rec-nav{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .25s,border-color .25s}
+        .rec-nav:hover{background:var(--red);border-color:transparent}
+        .rec-track{display:flex;gap:1.1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem .2rem 1.3rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+        .rec-track::-webkit-scrollbar{display:none}
+        .rec-card{flex:0 0 clamp(210px,23%,285px);scroll-snap-align:start;display:flex;flex-direction:column;overflow:hidden;border-radius:22px;text-decoration:none;color:#fff;background:linear-gradient(145deg,rgba(25,28,45,.95),rgba(18,20,35,.95));border:1px solid var(--line);transition:transform .3s,border-color .3s,box-shadow .3s}
+        .rec-card:hover{transform:translateY(-6px);border-color:rgba(255,71,87,.5);box-shadow:0 22px 40px -18px rgba(255,71,87,.45)}
+        .rec-thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#06080f}
+        .rec-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+        .rec-card:hover .rec-thumb img{transform:scale(1.07)}
+        .rec-thumb::after{content:'';position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(0deg,rgba(6,8,18,.85),transparent);pointer-events:none}
+        .rec-cat{position:absolute;left:.7rem;bottom:.6rem;z-index:1;padding:.25rem .65rem;border-radius:30px;font-size:.7rem;font-weight:600;background:rgba(255,71,87,.25);border:1px solid rgba(255,120,80,.45);backdrop-filter:blur(6px)}
+        .rec-new{position:absolute;top:.7rem;left:.7rem;z-index:1;padding:.2rem .6rem;border-radius:30px;font-size:.62rem;font-weight:800;background:var(--red)}
+        .rec-info{display:flex;flex-direction:column;gap:.25rem;padding:.9rem 1rem 1rem}
+        .rec-info h4{font-size:.98rem;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .rec-by{font-size:.75rem;font-style:italic;color:var(--blue)}
+        .rec-foot{display:flex;justify-content:space-between;align-items:center;margin-top:.55rem;padding-top:.65rem;border-top:1px solid var(--line);font-size:.8rem}
+        .rec-rate{color:var(--orange);font-weight:700}
+        .rec-dl{color:var(--muted)}
+        @media (max-width:768px){
+            .rec-section{margin-top:2.2rem}
+            .rec-card{flex-basis:62%}
+            .rec-nav{display:none}
+        }
+        @media (prefers-reduced-motion:reduce){.rec-section{animation:none}}
     </style>
 </head>
 <body class="detail-open">
@@ -202,7 +241,6 @@
 <div class="particles" id="particles"></div>
 
 <div id="detailFullscreen" class="detail-fullscreen">
-    <div class="detail-ambient" id="detailAmbient"></div>
     <div class="detail-header"><h2><i class="fas fa-crown"></i> <span id="detailTitleText">Content Details</span></h2><button class="close-detail-full" id="closeDetailFull" aria-label="Close"><i class="fas fa-xmark"></i></button></div>
     <div class="detail-body-full" id="detailBodyFull"><div class="detail-loading"><div class="loader-ring"></div><span>Loading…</span></div></div>
 </div>
@@ -228,7 +266,7 @@ const USER_VOTES_KEY = "faizcraftmc_user_votes";
 
 const translations = {
     en: {
-        detailTitle: "Content Details", descTitle: "Description",
+        detailTitle: "Content Details", descTitle: "Description", recTitle: "Recommended Addons", recSub: "More addons picked from this site", recAll: "View all",
         linkAvailable: "Link Available", linkNotAvailable: "Link Not Available", download: "Download Now",
         linkUnavailable: "Link Not Available", rating: "Rate It", translate: "Translate",
         share: "Share", copied: "Link copied to clipboard!", shareFail: "Failed to copy link",
@@ -239,7 +277,7 @@ const translations = {
         noRatings: "No ratings yet"
     },
     id: {
-        detailTitle: "Detail Konten", descTitle: "Deskripsi",
+        detailTitle: "Detail Konten", descTitle: "Deskripsi", recTitle: "Rekomendasi Addon", recSub: "Addon pilihan lainnya dari web ini", recAll: "Lihat semua",
         linkAvailable: "Tautan Tersedia", linkNotAvailable: "Tautan Tidak Tersedia", download: "Unduh Sekarang",
         linkUnavailable: "Tautan Tidak Tersedia", rating: "Beri Rating", translate: "Terjemahkan",
         share: "Bagikan", copied: "Link berhasil di-copy!", shareFail: "Gagal copy link",
@@ -449,6 +487,49 @@ function renderRatingSummary(item) {
 // 🔒 OPEN DETAIL
 // ============================================================
 
+function buildRecommendations(current) {
+    const t = translations[currentLanguage];
+    const list = allItems
+        .filter(i => i.category === 'addon' && i.visible !== false && i.id !== current.id)
+        .map(i => {
+            const r = calculateAverageRating(i);
+            const score = (i.pinned ? 1000 : 0) + (i.isNew ? 200 : 0) + (r.avg || 0) * 20 + Math.log10((i.downloads || 0) + 1) * 10;
+            return { i, r, score };
+        })
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 8);
+    if (!list.length) return '';
+    const cards = list.map(({ i, r }) => {
+        const href = '/shared/' + encodeURIComponent(getItemSlug(i));
+        return `<a class="rec-card" href="${safeEscape(href)}" data-id="${safeEscape(i.id)}">
+            <div class="rec-thumb">
+                <img src="${safeEscape(getValidImageUrl(i.imageUrl))}" alt="${safeEscape(i.title)}" loading="lazy" onerror="this.src='https://picsum.photos/id/20/400/200'">
+                <span class="rec-cat"><i class="fas fa-puzzle-piece"></i> Addon</span>
+                ${i.isNew ? '<span class="rec-new">NEW</span>' : ''}
+            </div>
+            <div class="rec-info">
+                <h4>${safeEscape(i.title)}</h4>
+                <span class="rec-by">${i.creator ? 'by ' + safeEscape(i.creator) : '&nbsp;'}</span>
+                <div class="rec-foot">
+                    <span class="rec-rate"><i class="${r.avg > 0 ? 'fas' : 'far'} fa-star"></i> ${r.avg > 0 ? r.avg.toFixed(1) : '—'}</span>
+                    <span class="rec-dl"><i class="fas fa-download"></i> ${formatNumber(i.downloads || 0)}</span>
+                </div>
+            </div>
+        </a>`;
+    }).join('');
+    return `<section class="rec-section">
+        <div class="rec-head">
+            <div><h3><i class="fas fa-puzzle-piece"></i> ${safeEscape(t.recTitle)}</h3><p>${safeEscape(t.recSub)}</p></div>
+            <div class="rec-controls">
+                <a class="rec-all" href="/">${safeEscape(t.recAll)} <i class="fas fa-arrow-right"></i></a>
+                <button type="button" class="rec-nav rec-prev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+                <button type="button" class="rec-nav rec-next" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+        <div class="rec-track" id="recTrack">${cards}</div>
+    </section>`;
+}
+
 async function openDetailFullscreen(item) {
     currentDetailItem = item;
     const body = document.getElementById("detailBodyFull");
@@ -507,6 +588,8 @@ async function openDetailFullscreen(item) {
             <div class="chip-row">
                 <span class="detail-category-badge">${icon} ${category}</span>
                 ${creatorHtml}
+                ${item.isNew ? '<span class="detail-flag new">NEW</span>' : ''}
+                ${item.pinned ? '<span class="detail-flag pin"><i class="fas fa-thumbtack"></i></span>' : ''}
             </div>
             <h1>${title}</h1>
             ${linkValid ? '<span class="link-status available"><i class="fas fa-link"></i> ' + safeEscape(t.linkAvailable) + '</span>' : '<span class="link-status unavailable"><i class="fas fa-exclamation-triangle"></i> ' + safeEscape(t.linkNotAvailable) + '</span>'}
@@ -574,10 +657,20 @@ async function openDetailFullscreen(item) {
         </div>
         <div class="description-box" id="descriptionBox"><p id="descriptionText">${descText}</p></div>
     </section>
-    </div>`;
+    </div>
+    ${buildRecommendations(item)}`;
 
-    const ambientEl = document.getElementById("detailAmbient");
-    if (ambientEl) ambientEl.style.backgroundImage = 'url("' + mainImg.replace(/\\/g, '%5C').replace(/"/g, '%22') + '")';
+    const recTrack = body.querySelector('#recTrack');
+    if (recTrack) {
+        const step = () => Math.max(recTrack.clientWidth * 0.8, 240);
+        body.querySelector('.rec-prev').addEventListener('click', () => recTrack.scrollBy({ left: -step(), behavior: 'smooth' }));
+        body.querySelector('.rec-next').addEventListener('click', () => recTrack.scrollBy({ left: step(), behavior: 'smooth' }));
+        recTrack.querySelectorAll('.rec-card').forEach(card => card.addEventListener('click', () => {
+            const r = allItems.find(x => x.id === card.dataset.id);
+            sessionStorage.setItem('detailLanguage', currentLanguage);
+            if (r) sessionStorage.setItem('detailItem', JSON.stringify(r));
+        }));
+    }
 
 
     // Load Adsterra Display Banner 320x50 after its container exists.
