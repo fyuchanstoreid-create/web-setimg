@@ -138,25 +138,18 @@
         .rec-nav:hover{background:var(--red)}
         .rec-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.3rem .1rem 1rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
         .rec-track::-webkit-scrollbar{display:none}
-        .rec-card{flex:0 0 clamp(190px,17.5%,230px);display:flex;flex-direction:column;overflow:hidden;border-radius:12px;transition:transform .25s,border-color .25s,opacity .25s}
-        .rec-card:hover{transform:translateY(-3px);border-color:rgba(255,71,87,.55)}
-        .rec-thumb{position:relative;aspect-ratio:16/9;background:#06080f;border-bottom:1px solid var(--line)}
-        .rec-img{width:100%;height:100%;object-fit:contain;display:block}
-        .rec-new{position:absolute;top:.5rem;left:.5rem;padding:.18rem .5rem;border-radius:5px;font-size:.62rem;font-weight:800;letter-spacing:.04em;background:var(--red)}
-        .rec-body{flex:1;display:flex;flex-direction:column;gap:.15rem;padding:.7rem .8rem .8rem}
-        .rec-body h4{font-size:.88rem;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-        .rec-by{font-size:.72rem;font-style:italic;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-height:1.1em}
-        .rec-foot{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-top:auto;padding-top:.55rem;font-size:.75rem}
-        .rec-rate{color:#fff;font-weight:700}
-        .rec-rate i{color:var(--orange)}
-        .rec-rate.none{color:#fff;font-weight:500}
-        .rec-rate.none i{color:var(--muted)}
-        .rec-dl{color:#fff;white-space:nowrap}
-        .rec-progress{height:3px;margin-top:.1rem;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden}
-        .rec-progress span{display:block;height:100%;width:100%;border-radius:3px;background:linear-gradient(90deg,var(--orange),var(--red))}
-        .detail-top{padding-bottom:1.4rem;border-bottom:1px solid var(--line)}
-        @media (hover:hover){.rec-track:hover .rec-card:not(:hover){opacity:.75}}
-        @media (max-width:768px){.rec-card{flex-basis:44%;min-width:150px}}
+        .rec-card{flex:0 0 clamp(210px,23%,285px);scroll-snap-align:start;display:flex;flex-direction:column;overflow:hidden;border-radius:14px;text-decoration:none;color:#fff;background:var(--surface);border:1px solid var(--line);transition:transform .25s,border-color .25s}
+        .rec-card:hover{transform:translateY(-3px);border-color:rgba(255,71,87,.5)}
+        .rec-thumb{position:relative;aspect-ratio:16/10;overflow:hidden;background:#06080f}
+        .rec-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+        .rec-card:hover .rec-thumb img{transform:scale(1.04)}
+        .rec-new{position:absolute;top:.6rem;left:.6rem;padding:.2rem .55rem;border-radius:6px;font-size:.65rem;font-weight:800;background:var(--red)}
+        .rec-info{display:flex;flex-direction:column;gap:.2rem;padding:.85rem .95rem .95rem}
+        .rec-info h4{font-size:.95rem;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+        .rec-by{font-size:.75rem;font-style:italic;color:var(--blue)}
+        .rec-foot{display:flex;justify-content:space-between;align-items:center;margin-top:.5rem;font-size:.8rem}
+        .rec-rate{color:var(--orange);font-weight:700}
+        .rec-dl{color:var(--muted)}
 
         .toast{position:fixed;bottom:110px;right:30px;background:#1e1f2e;padding:.8rem 1.5rem;border-radius:50px;color:#fff;z-index:2500;animation:slideInRight .3s ease;border-left:4px solid var(--green);font-size:.85rem;box-shadow:0 4px 15px rgba(0,0,0,.3)}
         .toast.error{border-left-color:var(--red)}
@@ -175,6 +168,7 @@
             .slide-thumb{width:76px}
             .detail-swiper-container .swiper-button-next,.detail-swiper-container .swiper-button-prev{width:36px;height:36px}
             .rec-section{margin-top:2.2rem}
+            .rec-card{flex-basis:62%}
             .rec-nav{display:none}
             .toast{bottom:110px;right:15px;font-size:.75rem;padding:.6rem 1.2rem}
         }
@@ -215,7 +209,7 @@ const USER_VOTES_KEY = "faizcraftmc_user_votes";
 
 const translations = {
     en: {
-        detailTitle: "Content Details", descTitle: "Description", recTitle: "Recommended Addons", recSub: "More addons picked from this site", recAll: "View all", recOpen: "View details",
+        detailTitle: "Content Details", descTitle: "Description", recTitle: "Recommended Addons", recSub: "More addons picked from this site", recAll: "View all",
         linkAvailable: "Link Available", linkNotAvailable: "Link Not Available", download: "Download Now",
         linkUnavailable: "Link Not Available", rating: "Rate It", translate: "Translate",
         share: "Share", copied: "Link copied to clipboard!", shareFail: "Failed to copy link",
@@ -226,7 +220,7 @@ const translations = {
         noRatings: "No ratings yet"
     },
     id: {
-        detailTitle: "Detail Konten", descTitle: "Deskripsi", recTitle: "Rekomendasi Addon", recSub: "Addon pilihan lainnya dari web ini", recAll: "Lihat semua", recOpen: "Lihat detail",
+        detailTitle: "Detail Konten", descTitle: "Deskripsi", recTitle: "Rekomendasi Addon", recSub: "Addon pilihan lainnya dari web ini", recAll: "Lihat semua",
         linkAvailable: "Tautan Tersedia", linkNotAvailable: "Tautan Tidak Tersedia", download: "Unduh Sekarang",
         linkUnavailable: "Tautan Tidak Tersedia", rating: "Beri Rating", translate: "Terjemahkan",
         share: "Bagikan", copied: "Link berhasil di-copy!", shareFail: "Gagal copy link",
@@ -445,7 +439,7 @@ function buildRecommendations(current) {
     if (!ids) {
         const arr = pool.slice();
         for (let n = arr.length - 1; n > 0; n--) { const k = Math.floor(Math.random() * (n + 1)); [arr[n], arr[k]] = [arr[k], arr[n]]; }
-        ids = recCache[current.id] = arr.slice(0, 10).map(i => i.id);
+        ids = recCache[current.id] = arr.slice(0, 8).map(i => i.id);
     }
     const list = ids.map(id => pool.find(i => i.id === id)).filter(Boolean);
     if (!list.length) return '';
@@ -454,14 +448,14 @@ function buildRecommendations(current) {
         const href = '/shared/' + encodeURIComponent(getItemSlug(i));
         return `<a class="rec-card" href="${safeEscape(href)}" data-id="${safeEscape(i.id)}">
             <div class="rec-thumb">
-                <img class="rec-img" src="${safeEscape(getValidImageUrl(i.imageUrl))}" alt="${safeEscape(i.title)}" loading="lazy" onerror="this.src='https://picsum.photos/id/20/400/200'">
+                <img src="${safeEscape(getValidImageUrl(i.imageUrl))}" alt="${safeEscape(i.title)}" loading="lazy" onerror="this.src='https://picsum.photos/id/20/400/200'">
                 ${i.isNew ? '<span class="rec-new">NEW</span>' : ''}
             </div>
-            <div class="rec-body">
+            <div class="rec-info">
                 <h4>${safeEscape(i.title)}</h4>
-                <span class="rec-by">${i.creator ? 'by ' + safeEscape(i.creator) : ''}</span>
+                <span class="rec-by">${i.creator ? 'by ' + safeEscape(i.creator) : '&nbsp;'}</span>
                 <div class="rec-foot">
-                    <span class="rec-rate${r.avg > 0 ? '' : ' none'}"><i class="${r.avg > 0 ? 'fas' : 'far'} fa-star"></i> ${r.avg > 0 ? r.avg.toFixed(1) : '—'}</span>
+                    <span class="rec-rate"><i class="${r.avg > 0 ? 'fas' : 'far'} fa-star"></i> ${r.avg > 0 ? r.avg.toFixed(1) : '—'}</span>
                     <span class="rec-dl"><i class="fas fa-download"></i> ${formatNumber(i.downloads || 0)}</span>
                 </div>
             </div>
@@ -477,7 +471,6 @@ function buildRecommendations(current) {
             </div>
         </div>
         <div class="rec-track" id="recTrack">${cards}</div>
-        <div class="rec-progress"><span id="recBar"></span></div>
     </section>`;
 }
 
@@ -613,17 +606,6 @@ async function openDetailFullscreen(item) {
         const step = () => Math.max(recTrack.clientWidth * 0.8, 240);
         body.querySelector('.rec-prev').addEventListener('click', () => recTrack.scrollBy({ left: -step(), behavior: 'smooth' }));
         body.querySelector('.rec-next').addEventListener('click', () => recTrack.scrollBy({ left: step(), behavior: 'smooth' }));
-        const recBar = body.querySelector('#recBar');
-        const updateRecBar = () => {
-            if (!recBar) return;
-            const full = recTrack.scrollWidth, view = recTrack.clientWidth;
-            recBar.parentElement.style.visibility = full > view + 2 ? 'visible' : 'hidden';
-            recBar.style.width = Math.min(100, view / full * 100) + '%';
-            recBar.style.marginLeft = (recTrack.scrollLeft / full * 100) + '%';
-        };
-        recTrack.addEventListener('scroll', updateRecBar, { passive: true });
-        window.addEventListener('resize', updateRecBar);
-        updateRecBar();
         recTrack.querySelectorAll('.rec-card').forEach(card => card.addEventListener('click', () => {
             const r = allItems.find(x => x.id === card.dataset.id);
             sessionStorage.setItem('detailLanguage', currentLanguage);
