@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Tambah File Pack - FaizCraftMC Marketplace</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0c15">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{--bg:#0a0c15;--ink:#fff;--dim:rgba(255,255,255,.66);--acc:#ff4757;--acc2:#ffa502;--cy:#00a8ff;--pu:#8e5cff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{min-height:100vh;min-height:100dvh;font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+a{color:inherit}
+.bg{position:fixed;inset:0;z-index:-3;background:radial-gradient(1100px 700px at 12% -10%,#2b0f30 0%,transparent 60%),radial-gradient(900px 600px at 100% 8%,#0b2447 0%,transparent 55%),linear-gradient(160deg,#0a0c15,#14091a 55%,#0a0c15)}
+.blob{position:fixed;z-index:-2;border-radius:50%;filter:blur(70px);opacity:.45;pointer-events:none;will-change:transform;animation:blob 22s ease-in-out infinite alternate}
+.b1{width:44vmax;height:44vmax;left:-14vmax;top:-12vmax;background:var(--acc)}
+.b2{width:38vmax;height:38vmax;right:-14vmax;top:30vh;background:var(--cy);animation-duration:26s}
+.b3{width:34vmax;height:34vmax;left:20vw;bottom:-18vmax;background:var(--pu);animation-duration:30s}
+@keyframes blob{to{transform:translate(4vmax,3vmax) scale(1.12)}}
+.glass{position:relative;border-radius:28px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.035));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.06),0 18px 50px rgba(0,0,0,.3)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,25%) var(--my,0%),rgba(255,255,255,.14),transparent 45%)}
+
+.top{max-width:860px;margin:0 auto;padding:18px 20px 6px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand img{width:40px;height:40px;border-radius:12px;object-fit:cover}
+.brand span{display:flex;flex-direction:column;line-height:1.1}
+.brand b{font-size:1.15rem;font-weight:800;letter-spacing:1.5px;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand small{font-size:.58rem;font-weight:700;letter-spacing:4px}
+.pill{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .95rem;border-radius:50px;font:600 .75rem 'Poppins',sans-serif;color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);transition:background .25s}
+.pill:hover{background:rgba(255,255,255,.16)}
+
+.wrap{max-width:860px;margin:0 auto;padding:10px 20px 60px;display:flex;flex-direction:column;gap:16px}
+.card{padding:22px 20px;animation:rise .6s cubic-bezier(.22,1,.36,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card h2{font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:.6rem;margin-bottom:.3rem}
+.card h2 i{color:var(--acc)}
+.sub{font-size:.8rem;line-height:1.55;color:var(--dim);margin-bottom:1.1rem}
+.hero h1{font-size:1.6rem;font-weight:800;line-height:1.2}
+.hero h1 span{background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.f{display:flex;flex-direction:column;gap:.35rem;min-width:0}
+.f.full{grid-column:1/-1}
+label{font-size:.7rem;font-weight:600;letter-spacing:.4px;color:var(--dim)}
+label em{color:var(--acc);font-style:normal}
+input,select,textarea{width:100%;padding:.72rem .9rem;border-radius:16px;color:#fff;font:500 .85rem 'Poppins',sans-serif;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);outline:none;transition:border-color .25s,background .25s}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.35)}
+input:focus,select:focus,textarea:focus{border-color:rgba(255,71,87,.7);background:rgba(255,255,255,.1)}
+select option{background:#14091a;color:#fff}
+textarea{resize:vertical;min-height:84px;line-height:1.5}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.8rem 1.3rem;border-radius:18px;border:1px solid rgba(255,255,255,.3);cursor:pointer;color:#fff;text-decoration:none;font:700 .85rem 'Poppins',sans-serif;background:linear-gradient(135deg,rgba(255,71,87,.96),rgba(232,65,24,.92));box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 8px 22px rgba(255,71,87,.3);transition:transform .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:rgba(255,255,255,.08);box-shadow:inset 0 1px 1px rgba(255,255,255,.35);border-color:rgba(255,255,255,.2)}
+.btn.sm{padding:.5rem .85rem;border-radius:13px;font-size:.72rem}
+.btn:focus-visible,.pill:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.row-actions{display:flex;flex-wrap:wrap;gap:.6rem}
+
+/* daftar file pack */
+.filehead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;margin:1.2rem 0 .7rem}
+.filehead h3{font-size:.9rem;font-weight:700}
+.rows{display:flex;flex-direction:column;gap:.7rem}
+.frow{padding:.8rem;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.frow .u{grid-column:1/-1}
+.frow .tools{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.hint{font-size:.68rem;line-height:1.4;color:#ffd47a}
+.del{flex:none;width:34px;height:34px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,71,87,.18);color:#fff;cursor:pointer}
+.del:hover{background:rgba(255,71,87,.4)}
+.empty{padding:1rem;text-align:center;font-size:.8rem;color:var(--dim);border:1px dashed rgba(255,255,255,.2);border-radius:18px}
+
+/* hasil */
+.result{display:none}
+.result.show{display:block}
+.linkbox{display:flex;gap:.5rem;align-items:stretch;margin:.4rem 0 .9rem}
+.linkbox input{font-size:.75rem}
+.steps{margin:.2rem 0 0 1.1rem;font-size:.78rem;line-height:1.7;color:var(--dim)}
+.steps b{color:#fff;font-weight:600}
+.err{display:none;margin-top:.9rem;padding:.7rem .9rem;border-radius:16px;font-size:.78rem;color:#ffb3ba;background:rgba(255,71,87,.12);border:1px solid rgba(255,71,87,.4)}
+.err.show{display:block}
+
+/* riwayat */
+.hist{display:flex;flex-direction:column;gap:.6rem}
+.hitem{display:flex;align-items:center;gap:.7rem;padding:.65rem .75rem;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11)}
+.hicon{flex:none;width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(255,71,87,.4),rgba(142,92,255,.35));border:1px solid rgba(255,255,255,.2)}
+.htxt{flex:1;min-width:0}
+.htxt b{display:block;font-size:.82rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.htxt span{font-size:.66rem;color:var(--dim)}
+.hbtns{display:flex;gap:.35rem;flex:none}
+.ib{width:34px;height:34px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.ib:hover{background:rgba(255,255,255,.18)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:50;padding:.7rem 1.2rem;border-radius:50px;font-size:.78rem;font-weight:600;background:rgba(18,20,35,.92);border:1px solid rgba(255,255,255,.2);transition:all .35s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:560px){.grid{grid-template-columns:1fr}.frow{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+<header class="top">
+  <a class="brand" href="/"><img src="icon1.png" alt="" onerror="this.style.display='none'"><span><b>FaizCraftMC</b><small>MARKETPLACE</small></span></a>
+  <a class="pill" href="/"><i class="fas fa-house"></i> Beranda</a>
+</header>
+
+<main class="wrap">
+  <section class="glass card hero">
+    <h1>Tambah <span>File Pack</span></h1>
+    <p class="sub" style="margin:.5rem 0 0">Isi data addon dan file packnya, lalu buat link halaman download. Link itu dipasang di kolom <b>Download Link</b> pada Content Details.</p>
+  </section>
+
+  <section class="glass card">
+    <h2><i class="fas fa-puzzle-piece"></i> Data addon</h2>
+    <p class="sub">Data ini ditampilkan di halaman download. Hanya nama dan satu file yang wajib.</p>
+    <div class="grid">
+      <div class="f full"><label for="n">Nama addon <em>*</em></label><input id="n" maxlength="120" placeholder="Contoh: Physics Pro 1.0 Add-On" autocomplete="off"></div>
+      <div class="f"><label for="t">Jenis</label>
+        <select id="t"><option value="addon">Addon</option><option value="texture">Paket Tekstur</option><option value="world">Dunia</option><option value="skin">Kulit</option><option value="mashup">Mashup</option></select></div>
+      <div class="f"><label for="c">Pembuat</label><input id="c" maxlength="60" placeholder="Contoh: Team Workbench" autocomplete="off"></div>
+      <div class="f"><label for="v">Versi pack</label><input id="v" maxlength="30" placeholder="1.0" autocomplete="off"></div>
+      <div class="f"><label for="mc">Versi Minecraft</label><input id="mc" maxlength="30" placeholder="1.21.x" autocomplete="off"></div>
+      <div class="f full"><label for="img">Link gambar (opsional)</label><input id="img" type="url" placeholder="https://..." autocomplete="off"></div>
+      <div class="f full"><label for="desc">Deskripsi (opsional)</label><textarea id="desc" maxlength="1200" placeholder="Ceritakan singkat isi addon ini..."></textarea></div>
+    </div>
+
+    <div class="filehead">
+      <h3><i class="fas fa-file-zipper" style="color:var(--acc)"></i> File pack</h3>
+      <div class="row-actions">
+        <button class="btn ghost sm" type="button" id="pickBtn"><i class="fas fa-folder-open"></i> Pilih dari perangkat</button>
+        <button class="btn ghost sm" type="button" id="addBtn"><i class="fas fa-link"></i> Tambah link</button>
+      </div>
+    </div>
+    <input id="picker" type="file" multiple accept=".mcaddon,.mcpack,.mcworld,.mctemplate,.zip" hidden>
+    <div class="rows" id="rows"></div>
+
+    <div class="grid" style="margin-top:1.1rem">
+      <div class="f full"><label for="site">Alamat situs kamu</label><input id="site" type="url" placeholder="https://nama-situs.vercel.app" autocomplete="off"></div>
+    </div>
+
+    <div class="err" id="err" role="alert"></div>
+    <div class="row-actions" style="margin-top:1.1rem">
+      <button class="btn" type="button" id="makeBtn"><i class="fas fa-wand-magic-sparkles"></i> Buat link download</button>
+      <button class="btn ghost" type="button" id="resetBtn"><i class="fas fa-rotate-left"></i> Kosongkan</button>
+    </div>
+  </section>
+
+  <section class="glass card result" id="result">
+    <h2><i class="fas fa-circle-check"></i> Link download siap</h2>
+    <p class="sub">Salin link ini, lalu pasang di Content Details.</p>
+    <div class="linkbox">
+      <input id="out" readonly aria-label="Link download">
+      <button class="btn sm" type="button" id="copyBtn"><i class="fas fa-copy"></i> Salin</button>
+    </div>
+    <div class="row-actions">
+      <a class="btn ghost sm" id="openBtn" href="#" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square"></i> Buka pratinjau</a>
+    </div>
+    <h2 style="margin-top:1.3rem;font-size:.9rem"><i class="fas fa-list-check"></i> Cara memasang di Content Details</h2>
+    <ol class="steps">
+      <li>Buka situs, masuk ke <b>panel admin</b>, lalu pilih <b>Edit</b> pada addon yang dimaksud.</li>
+      <li>Tempel link di atas ke kolom <b>Download Link</b>, lalu simpan.</li>
+      <li>Tombol download di halaman detail sekarang membuka halaman download ini.</li>
+    </ol>
+  </section>
+
+  <section class="glass card">
+    <h2><i class="fas fa-clock-rotate-left"></i> Pack tersimpan</h2>
+    <p class="sub">Tersimpan di browser ini saja. Tekan <b>Edit</b> untuk memuat ulang datanya ke formulir.</p>
+    <div class="hist" id="hist"></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+  var DRAFT = 'faizcraft_pack_draft', HIST = 'faizcraft_pack_history';
+  var $ = function (id) { return document.getElementById(id); };
+  var ids = ['n','t','c','v','mc','img','desc','site'];
+  var files = [];
+
+  function load(k, d) { try { var x = JSON.parse(localStorage.getItem(k)); return x == null ? d : x; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  var toastT;
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function fmtBytes(b) { if (b < 1024) return b + ' B'; var u = ['KB','MB','GB'], i = -1; do { b /= 1024; i++; } while (b >= 1024 && i < 2); return (b >= 100 ? b.toFixed(0) : b.toFixed(1)).replace(/\.0$/, '') + ' ' + u[i]; }
+  function isValidFileUrl(u) {
+    u = String(u || '').trim();
+    if (/^\/(?![\/\\])/.test(u)) return true;
+    try { var x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:'; } catch (e) { return false; }
+  }
+
+  /* ---------- baris file ---------- */
+  function renderRows() {
+    var box = $('rows'); box.textContent = '';
+    if (!files.length) { box.appendChild(el('div', 'empty', 'Belum ada file. Pilih file dari perangkat atau tambahkan link.')); return; }
+    files.forEach(function (f, i) {
+      var r = el('div', 'frow');
+      function field(cls, ph, key, type) {
+        var inp = el('input', cls); inp.placeholder = ph; inp.value = f[key] || ''; inp.maxLength = key === 'u' ? 2000 : 80; if (type) inp.type = type;
+        inp.setAttribute('aria-label', ph); inp.autocomplete = 'off';
+        inp.addEventListener('input', function () { f[key] = inp.value; saveDraft(); });
+        return inp;
+      }
+      r.appendChild(field('l', 'Nama file (mis. Behavior Pack)', 'l'));
+      r.appendChild(field('s', 'Ukuran (mis. 12 MB)', 's'));
+      r.appendChild(field('u', 'Link file: https://... atau /files/nama.mcaddon', 'u'));
+      var tools = el('div', 'tools');
+      tools.appendChild(el('span', 'hint', f.h || ''));
+      var del = el('button', 'del'); del.type = 'button'; del.setAttribute('aria-label', 'Hapus file'); del.innerHTML = '<i class="fas fa-trash"></i>';
+      del.addEventListener('click', function () { files.splice(i, 1); renderRows(); saveDraft(); });
+      tools.appendChild(del);
+      r.appendChild(tools);
+      box.appendChild(r);
+    });
+  }
+  function pretty(name) { return name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim(); }
+
+  $('pickBtn').addEventListener('click', function () { $('picker').click(); });
+  $('picker').addEventListener('change', function () {
+    Array.prototype.forEach.call($('picker').files, function (file) {
+      var safe = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+      files.push({ l: pretty(file.name), u: '/files/' + safe, s: fmtBytes(file.size), h: 'Upload file ini ke folder files/ di project dengan nama: ' + safe });
+    });
+    $('picker').value = '';
+    renderRows(); saveDraft();
+    toast('File ditambahkan. Jangan lupa upload ke folder files/');
+  });
+  $('addBtn').addEventListener('click', function () { files.push({ l: '', u: '', s: '', h: '' }); renderRows(); saveDraft(); });
+
+  /* ---------- draft ---------- */
+  function collect() {
+    var d = {}; ids.forEach(function (k) { d[k] = $(k).value.trim(); });
+    d.f = files.map(function (f) { return { l: (f.l || '').trim(), u: (f.u || '').trim(), s: (f.s || '').trim(), h: f.h || '' }; });
+    return d;
+  }
+  function fill(d) {
+    ids.forEach(function (k) { $(k).value = d[k] || (k === 't' ? 'addon' : ''); });
+    files = (d.f || []).map(function (f) { return { l: f.l || '', u: f.u || '', s: f.s || '', h: f.h || '' }; });
+    renderRows();
+  }
+  function saveDraft() { save(DRAFT, collect()); }
+  ids.forEach(function (k) { $(k).addEventListener('input', saveDraft); $(k).addEventListener('change', saveDraft); });
+
+  /* ---------- buat link ---------- */
+  function b64url(s) {
+    var bytes = new TextEncoder().encode(s), bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  function showErr(m) { var e = $('err'); e.textContent = m || ''; e.classList.toggle('show', !!m); }
+
+  function build() {
+    showErr('');
+    var d = collect();
+    if (!d.n) return showErr('Nama addon wajib diisi.');
+    var fl = d.f.filter(function (f) { return f.u; });
+    if (!fl.length) return showErr('Tambahkan minimal satu file pack beserta link-nya.');
+    for (var i = 0; i < fl.length; i++) if (!isValidFileUrl(fl[i].u)) return showErr('Link file ke-' + (i + 1) + ' tidak valid. Pakai https://... atau /files/nama-file.mcaddon');
+    if (d.img && !isValidFileUrl(d.img)) return showErr('Link gambar tidak valid.');
+    var base = (d.site || (/^https?:/.test(location.origin) ? location.origin : '')).replace(/\/+$/, '');
+    if (!/^https?:\/\/[^\s/]+/.test(base)) return showErr('Isi alamat situs kamu, contoh: https://nama-situs.vercel.app');
+
+    var p = { n: d.n, t: d.t };
+    if (d.v) p.v = d.v; if (d.mc) p.mc = d.mc; if (d.c) p.c = d.c; if (d.img) p.img = d.img; if (d.desc) p.desc = d.desc;
+    p.f = fl.map(function (f) { var o = { u: f.u }; if (f.l) o.l = f.l; if (f.s) o.s = f.s; return o; });
+    var link = base + '/download.html?d=' + b64url(JSON.stringify(p));
+
+    $('out').value = link; $('openBtn').href = link;
+    $('result').classList.add('show');
+    $('result').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    var h = load(HIST, []).filter(function (x) { return x.n !== d.n; });
+    h.unshift({ n: d.n, t: d.t, link: link, ts: Date.now(), data: d });
+    save(HIST, h.slice(0, 40));
+    renderHist();
+    toast('Link dibuat dan disimpan');
+  }
+  $('makeBtn').addEventListener('click', build);
+
+  function copy(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function () { toast('Link disalin'); }, fallback);
+    fallback();
+    function fallback() {
+      var ta = el('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('Link disalin'); } catch (e) { toast('Salin manual dari kotak link'); }
+      document.body.removeChild(ta);
+    }
+  }
+  $('copyBtn').addEventListener('click', function () { if ($('out').value) copy($('out').value); });
+  $('out').addEventListener('focus', function () { this.select(); });
+
+  $('resetBtn').addEventListener('click', function () {
+    fill({}); showErr(''); $('result').classList.remove('show'); saveDraft(); $('site').value = defaultSite(); saveDraft();
+  });
+
+  /* ---------- riwayat ---------- */
+  var TYPE_ICON = { addon:'fa-puzzle-piece', texture:'fa-palette', world:'fa-earth-asia', skin:'fa-user', mashup:'fa-bolt' };
+  function renderHist() {
+    var box = $('hist'); box.textContent = '';
+    var h = load(HIST, []);
+    if (!h.length) { box.appendChild(el('div', 'empty', 'Belum ada pack tersimpan.')); return; }
+    h.forEach(function (x, i) {
+      var it = el('div', 'hitem');
+      var ic = el('div', 'hicon'); ic.innerHTML = '<i class="fas ' + (TYPE_ICON[x.t] || 'fa-puzzle-piece') + '"></i>'; it.appendChild(ic);
+      var tx = el('div', 'htxt'); tx.appendChild(el('b', null, x.n));
+      tx.appendChild(el('span', null, new Date(x.ts).toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' }) + '  \u00b7  ' + ((x.data && x.data.f || []).length) + ' file'));
+      it.appendChild(tx);
+      var b = el('div', 'hbtns');
+      function ib(cls, title, onclick) { var n = el('button', 'ib'); n.type = 'button'; n.title = title; n.setAttribute('aria-label', title); n.innerHTML = '<i class="fas ' + cls + '"></i>'; n.addEventListener('click', onclick); return n; }
+      b.appendChild(ib('fa-copy', 'Salin link', function () { copy(x.link); }));
+      var open = el('a', 'ib'); open.href = x.link; open.target = '_blank'; open.rel = 'noopener'; open.title = 'Buka'; open.setAttribute('aria-label', 'Buka'); open.innerHTML = '<i class="fas fa-up-right-from-square"></i>'; b.appendChild(open);
+      b.appendChild(ib('fa-pen', 'Edit', function () { fill(x.data || {}); saveDraft(); window.scrollTo({ top: 0, behavior: 'smooth' }); toast('Data dimuat ke formulir'); }));
+      b.appendChild(ib('fa-trash', 'Hapus', function () { var l = load(HIST, []); l.splice(i, 1); save(HIST, l); renderHist(); }));
+      it.appendChild(b);
+      box.appendChild(it);
+    });
+  }
+
+  function defaultSite() { return /^https?:/.test(location.origin) ? location.origin : ''; }
+
+  /* kilap kaca mengikuti jari/kursor */
+  document.querySelectorAll('.glass').forEach(function (g) {
+    g.addEventListener('pointermove', function (e) {
+      var r = g.getBoundingClientRect();
+      g.style.setProperty('--mx', (e.clientX - r.left) + 'px'); g.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  var draft = load(DRAFT, null);
+  fill(draft || {});
+  if (!$('site').value) $('site').value = defaultSite();
+  renderHist();
+})();
+</script>
+</body>
+</html>
