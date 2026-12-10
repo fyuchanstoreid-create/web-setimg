@@ -132,6 +132,62 @@
             opacity: 0.5;
             margin-top: 0.3rem;
         }
+
+        /* ===== Image picker (Link / Upload) ===== */
+        .img-tabs { display: flex; gap: 0.5rem; margin-bottom: 0.6rem; }
+        .img-tabs button {
+            flex: 1; padding: 0.55rem 0.5rem; border-radius: 14px; cursor: pointer;
+            border: 2px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3);
+            color: rgba(255,255,255,0.6); font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem; font-weight: 600; transition: all 0.2s;
+        }
+        .img-tabs button.active {
+            border-color: #ff4757; color: #fff;
+            background: linear-gradient(135deg, rgba(255,71,87,0.25), rgba(255,165,2,0.15));
+        }
+        .img-upload-box {
+            display: none; align-items: center; gap: 0.7rem; flex-wrap: wrap;
+            padding: 0.8rem 1rem; border: 2px dashed rgba(255,255,255,0.2);
+            border-radius: 18px; background: rgba(0,0,0,0.3);
+        }
+        .img-upload-box.show { display: flex; }
+        .img-pick-btn {
+            padding: 0.5rem 1rem; border-radius: 30px; border: none; cursor: pointer;
+            background: linear-gradient(135deg, #ffa502, #ff7f00); color: #111;
+            font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 0.8rem;
+        }
+        .img-file-name { font-size: 0.75rem; opacity: 0.6; word-break: break-all; flex: 1; min-width: 0; }
+        .img-preview { display: none; margin-top: 0.6rem; position: relative; }
+        .img-preview.show { display: block; }
+        .img-preview img {
+            width: 100%; max-height: 180px; object-fit: cover; display: block;
+            border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3);
+        }
+        .img-preview .img-info { font-size: 0.7rem; opacity: 0.55; margin-top: 0.3rem; }
+        
+        /* ===== Search ===== */
+        .search-box { position: relative; margin-bottom: 0.8rem; }
+        .search-box > i.fa-search {
+            position: absolute; left: 1rem; top: 50%; transform: translateY(-50%);
+            color: #ffa502; pointer-events: none;
+        }
+        .search-box input {
+            width: 100%; padding: 0.75rem 2.6rem 0.75rem 2.6rem;
+            border: 2px solid rgba(255,255,255,0.1); border-radius: 40px;
+            background: rgba(0,0,0,0.3); color: #fff;
+            font-family: 'Poppins', sans-serif; font-size: 0.9rem; transition: all 0.3s;
+        }
+        .search-box input:focus {
+            outline: none; border-color: #ff4757; box-shadow: 0 0 20px rgba(255,71,87,0.2);
+        }
+        .search-box input::placeholder { color: rgba(255,255,255,0.3); }
+        .search-clear {
+            position: absolute; right: 0.6rem; top: 50%; transform: translateY(-50%);
+            width: 28px; height: 28px; border: none; border-radius: 50%; cursor: pointer;
+            background: rgba(255,255,255,0.1); color: #fff; display: none;
+        }
+        .search-clear.show { display: block; }
+        .search-count { font-size: 0.75rem; opacity: 0.6; margin-bottom: 0.6rem; min-height: 1em; }
         .btn-login {
             width: 100%;
             padding: 0.8rem;
@@ -756,9 +812,20 @@
                         <label><i class="fas fa-link"></i> Download Link</label>
                         <input type="url" id="itemUrl" placeholder="https://...">
                     </div>
-                    <div class="form-group">
-                        <label><i class="fas fa-image"></i> Main Image URL</label>
+                    <div class="form-group" id="addImagePicker">
+                        <label><i class="fas fa-image"></i> Main Image</label>
+                        <div class="img-tabs">
+                            <button type="button" data-mode="url" class="active"><i class="fas fa-link"></i> Link</button>
+                            <button type="button" data-mode="upload"><i class="fas fa-upload"></i> Upload</button>
+                        </div>
                         <input type="url" id="itemImage" placeholder="https://...">
+                        <div class="img-upload-box">
+                            <input type="file" id="itemImageFile" accept="image/*" hidden>
+                            <button type="button" class="img-pick-btn"><i class="fas fa-folder-open"></i> Pilih Gambar</button>
+                            <span class="img-file-name">Belum ada gambar dipilih</span>
+                        </div>
+                        <div class="img-preview"><img alt="Preview"><div class="img-info"></div></div>
+                        <p class="optional-hint">Pilih salah satu: tempel link atau upload langsung (otomatis dikompres)</p>
                     </div>
                     <div class="form-group">
                         <label><i class="fab fa-youtube"></i> YouTube Video URL</label>
@@ -781,6 +848,12 @@
                 
                 <!-- Manage Items -->
                 <div class="section-title"><i class="fas fa-list"></i> Manage Items <span style="font-size:0.6rem; opacity:0.5;">(↑↓ order | 📌 pin | ✏️ edit | 🗑️ delete | 👁️ hide/show)</span></div>
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="search" id="itemSearch" placeholder="Cari judul, creator, kategori, deskripsi..." autocomplete="off">
+                    <button type="button" class="search-clear" id="itemSearchClear" title="Clear"><i class="fas fa-times"></i></button>
+                </div>
+                <div class="search-count" id="searchCount"></div>
                 <div id="adminItemList" class="admin-item-list">
                     <div class="empty-state"><i class="fas fa-box-open"></i><p>No items yet, add the first one!</p></div>
                 </div>
@@ -833,10 +906,21 @@
                     <label><i class="fas fa-link"></i> Download Link</label>
                     <input type="url" id="editDownloadUrl" placeholder="https://...">
                 </div>
-                <div class="form-group">
-                    <label><i class="fas fa-image"></i> Main Image URL</label>
-                    <input type="url" id="editImageUrl" placeholder="https://...">
-                </div>
+                <div class="form-group" id="editImagePicker">
+                        <label><i class="fas fa-image"></i> Main Image</label>
+                        <div class="img-tabs">
+                            <button type="button" data-mode="url" class="active"><i class="fas fa-link"></i> Link</button>
+                            <button type="button" data-mode="upload"><i class="fas fa-upload"></i> Upload</button>
+                        </div>
+                        <input type="url" id="editImageUrl" placeholder="https://...">
+                        <div class="img-upload-box">
+                            <input type="file" id="editImageFile" accept="image/*" hidden>
+                            <button type="button" class="img-pick-btn"><i class="fas fa-folder-open"></i> Pilih Gambar</button>
+                            <span class="img-file-name">Belum ada gambar dipilih</span>
+                        </div>
+                        <div class="img-preview"><img alt="Preview"><div class="img-info"></div></div>
+                        <p class="optional-hint">Pilih salah satu: tempel link atau upload langsung (otomatis dikompres)</p>
+                    </div>
                 <div class="form-group">
                     <label><i class="fab fa-youtube"></i> YouTube Video URL</label>
                     <input type="url" id="editVideoUrl" placeholder="https://youtu.be/...">
@@ -1215,6 +1299,159 @@
         }
         
         // ============================================================
+        // 🖼️ IMAGE PICKER (Link / Upload) - yang dipilih itu yang dipakai
+        // ============================================================
+        
+        const MAX_UPLOAD_MB = 10;
+        const MAX_IMAGE_SIDE = 900;      // px, sisi terpanjang setelah resize
+        const MAX_IMAGE_BYTES = 350000;  // target ukuran hasil kompres (~350KB)
+        
+        function loadImageFile(file) {
+            return new Promise((resolve, reject) => {
+                const url = URL.createObjectURL(file);
+                const img = new Image();
+                img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+                img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('File bukan gambar yang valid')); };
+                img.src = url;
+            });
+        }
+        
+        async function compressImage(file) {
+            const img = await loadImageFile(file);
+            let scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(img.width, img.height));
+            let quality = 0.85;
+            let out = '';
+            for (let attempt = 0; attempt < 6; attempt++) {
+                const w = Math.max(1, Math.round(img.width * scale));
+                const h = Math.max(1, Math.round(img.height * scale));
+                const canvas = document.createElement('canvas');
+                canvas.width = w; canvas.height = h;
+                canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                out = canvas.toDataURL('image/webp', quality);
+                if (!out.startsWith('data:image/webp')) {
+                    // browser tanpa dukungan webp -> jpeg dengan latar putih
+                    const c2 = document.createElement('canvas');
+                    c2.width = w; c2.height = h;
+                    const ctx = c2.getContext('2d');
+                    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+                    ctx.drawImage(img, 0, 0, w, h);
+                    out = c2.toDataURL('image/jpeg', quality);
+                }
+                if (out.length * 0.75 <= MAX_IMAGE_BYTES) break;
+                quality = Math.max(0.5, quality - 0.1);
+                scale *= 0.85;
+            }
+            if (out.length * 0.75 > 700000) throw new Error('Gambar terlalu besar setelah dikompres, coba gambar lain');
+            return out;
+        }
+        
+        function createImagePicker(rootId, urlInputId, fileInputId) {
+            const root = document.getElementById(rootId);
+            const urlInput = document.getElementById(urlInputId);
+            const fileInput = document.getElementById(fileInputId);
+            const tabs = root.querySelectorAll('.img-tabs button');
+            const uploadBox = root.querySelector('.img-upload-box');
+            const fileName = root.querySelector('.img-file-name');
+            const pickBtn = root.querySelector('.img-pick-btn');
+            const preview = root.querySelector('.img-preview');
+            const previewImg = preview.querySelector('img');
+            const info = preview.querySelector('.img-info');
+            let mode = 'url';
+            let uploaded = '';   // data URL hasil upload
+            let busy = false;
+            
+            function showPreview(src, text) {
+                if (!src) { preview.classList.remove('show'); previewImg.removeAttribute('src'); info.textContent = ''; return; }
+                previewImg.src = src;
+                info.textContent = text || '';
+                preview.classList.add('show');
+            }
+            function refresh() {
+                if (mode === 'url') {
+                    const v = urlInput.value.trim();
+                    showPreview(/^https?:\/\//i.test(v) ? v : '', 'Preview dari link');
+                } else {
+                    showPreview(uploaded, uploaded ? 'Gambar upload (~' + Math.round(uploaded.length * 0.75 / 1024) + ' KB)' : '');
+                }
+            }
+            function setMode(m) {
+                mode = m;
+                tabs.forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+                urlInput.style.display = m === 'url' ? '' : 'none';
+                uploadBox.classList.toggle('show', m === 'upload');
+                refresh();
+            }
+            
+            tabs.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+            urlInput.addEventListener('input', () => { if (mode === 'url') refresh(); });
+            pickBtn.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', async () => {
+                const file = fileInput.files && fileInput.files[0];
+                if (!file) return;
+                if (!file.type.startsWith('image/')) { showToast('⚠️ File harus berupa gambar!', 'error'); fileInput.value = ''; return; }
+                if (file.size > MAX_UPLOAD_MB * 1024 * 1024) { showToast('⚠️ Maksimal ' + MAX_UPLOAD_MB + ' MB!', 'error'); fileInput.value = ''; return; }
+                busy = true;
+                fileName.textContent = 'Memproses ' + file.name + '...';
+                try {
+                    uploaded = await compressImage(file);
+                    fileName.textContent = file.name;
+                    refresh();
+                } catch (err) {
+                    uploaded = '';
+                    fileName.textContent = 'Belum ada gambar dipilih';
+                    showToast('❌ ' + err.message, 'error');
+                    refresh();
+                } finally {
+                    busy = false;
+                    fileInput.value = '';
+                }
+            });
+            
+            return {
+                isBusy: () => busy,
+                getMode: () => mode,
+                // nilai sesuai tab yang aktif; '' kalau kosong
+                getValue: () => mode === 'upload' ? uploaded : urlInput.value.trim(),
+                reset() {
+                    uploaded = ''; urlInput.value = ''; fileName.textContent = 'Belum ada gambar dipilih';
+                    setMode('url');
+                },
+                setValue(val) {
+                    uploaded = ''; urlInput.value = '';
+                    fileName.textContent = 'Belum ada gambar dipilih';
+                    if (typeof val === 'string' && val.startsWith('data:image/')) {
+                        uploaded = val; fileName.textContent = 'Gambar upload tersimpan';
+                        setMode('upload');
+                    } else {
+                        urlInput.value = val || '';
+                        setMode('url');
+                    }
+                }
+            };
+        }
+        
+        let addImagePicker = null, editImagePicker = null;
+        function initImagePickers() {
+            addImagePicker = createImagePicker('addImagePicker', 'itemImage', 'itemImageFile');
+            editImagePicker = createImagePicker('editImagePicker', 'editImageUrl', 'editImageFile');
+        }
+        
+        // ============================================================
+        // 🔍 SEARCH ITEM
+        // ============================================================
+        
+        function getSearchQuery() {
+            const el = document.getElementById('itemSearch');
+            return el ? el.value.trim().toLowerCase() : '';
+        }
+        
+        function itemMatchesQuery(item, words) {
+            const hay = [item.title, item.creator, item.category, item.description, item.id]
+                .map(v => String(v || '').toLowerCase()).join(' | ');
+            return words.every(w => hay.includes(w));
+        }
+        
+        // ============================================================
         // 🔒 RENDER ADMIN ITEMS
         // ============================================================
         
@@ -1226,7 +1463,26 @@
                 return;
             }
             
-            container.innerHTML = allItems.map((item, idx) => {
+            const query = getSearchQuery();
+            const words = query.split(/\s+/).filter(Boolean);
+            const searching = words.length > 0;
+            const countEl = document.getElementById("searchCount");
+            const clearBtn = document.getElementById("itemSearchClear");
+            if (clearBtn) clearBtn.classList.toggle("show", searching);
+            
+            const visibleList = searching ? allItems.filter(it => itemMatchesQuery(it, words)) : allItems;
+            if (countEl) {
+                countEl.textContent = searching
+                    ? `🔍 ${visibleList.length} dari ${allItems.length} item (tombol ↑↓ disembunyikan saat mencari)`
+                    : '';
+            }
+            if (searching && visibleList.length === 0) {
+                container.innerHTML = `<div class="empty-state"><i class="fas fa-search"></i><p>Tidak ada item yang cocok dengan "${safeEscape(query)}"</p></div>`;
+                return;
+            }
+            
+            container.innerHTML = visibleList.map((item) => {
+                const idx = allItems.indexOf(item);
                 const title = safeEscape(item.title);
                 const category = safeEscape(item.category);
                 const downloads = formatNumber(item.downloads || 0);
@@ -1248,8 +1504,8 @@
                         <br><small>${safeEscape(category)} | ${downloads} downloads | Rating: ${rating}/5${item.creator ? ' | Creator: ' + safeEscape(item.creator) : ''}</small>
                     </div>
                     <div class="admin-item-actions">
-                        <button class="move-up-btn" onclick="moveItemUp('${safeEscape(item.id)}')" title="Move Up"><i class="fas fa-arrow-up"></i></button>
-                        <button class="move-down-btn" onclick="moveItemDown('${safeEscape(item.id)}')" title="Move Down"><i class="fas fa-arrow-down"></i></button>
+                        ${searching ? '' : `<button class="move-up-btn" onclick="moveItemUp('${safeEscape(item.id)}')" title="Move Up"><i class="fas fa-arrow-up"></i></button>
+                        <button class="move-down-btn" onclick="moveItemDown('${safeEscape(item.id)}')" title="Move Down"><i class="fas fa-arrow-down"></i></button>`}
                         <button class="${isPinned ? 'unpin-btn' : 'pin-btn'}" onclick="togglePin('${safeEscape(item.id)}')" title="${isPinned ? 'Unpin' : 'Pin'}">
                             <i class="fas fa-thumbtack" style="${isPinned ? 'color:#ffa502;' : 'opacity:0.5;'}"></i>
                         </button>
@@ -1379,7 +1635,12 @@
             const category = document.getElementById("itemCategory").value;
             const description = document.getElementById("itemDesc").value.trim();
             const downloadUrl = document.getElementById("itemUrl").value.trim() || "#";
-            const imageUrl = document.getElementById("itemImage").value.trim();
+            if (addImagePicker.isBusy()) { showToast("⏳ Gambar masih diproses, tunggu sebentar...", 'warning'); return; }
+            const imageUrl = addImagePicker.getValue();
+            if (addImagePicker.getMode() === 'upload' && !imageUrl) {
+                showToast("⚠️ Kamu memilih Upload tapi belum memilih gambar!", 'error');
+                return;
+            }
             const videoUrl = document.getElementById("itemVideo").value.trim() || "";
             const extraImagesRaw = document.getElementById("itemExtraImages").value.trim();
             const isVisible = document.getElementById("itemVisible").checked;
@@ -1416,6 +1677,7 @@
                 await db.collection("items").doc(newId).set(newItemData);
                 showToast(isVisible ? "✅ Item added successfully!" : "🔒 Item added in hidden mode");
                 document.getElementById("addItemForm").reset();
+                addImagePicker.reset();
                 document.getElementById("itemVisible").checked = true;
                 await loadItems();
                 await loadStats();
@@ -1440,7 +1702,7 @@
             document.getElementById("editCategory").value = item.category;
             document.getElementById("editDescription").value = item.description;
             document.getElementById("editDownloadUrl").value = item.downloadUrl || "";
-            document.getElementById("editImageUrl").value = item.imageUrl || "";
+            editImagePicker.setValue(item.imageUrl || "");
             document.getElementById("editVideoUrl").value = item.videoUrl || "";
             document.getElementById("editExtraImages").value = item.extraImages ? (Array.isArray(item.extraImages) ? item.extraImages.join(', ') : item.extraImages) : "";
             document.getElementById("editVisible").checked = item.visible !== false;
@@ -1460,7 +1722,12 @@
             const category = document.getElementById("editCategory").value;
             const description = document.getElementById("editDescription").value.trim();
             const downloadUrl = document.getElementById("editDownloadUrl").value.trim() || "#";
-            const imageUrl = document.getElementById("editImageUrl").value.trim();
+            if (editImagePicker.isBusy()) { showToast("⏳ Gambar masih diproses, tunggu sebentar...", 'warning'); return; }
+            const imageUrl = editImagePicker.getValue();
+            if (editImagePicker.getMode() === 'upload' && !imageUrl) {
+                showToast("⚠️ Kamu memilih Upload tapi belum memilih gambar!", 'error');
+                return;
+            }
             const videoUrl = document.getElementById("editVideoUrl").value.trim() || "";
             const extraImagesRaw = document.getElementById("editExtraImages").value.trim();
             const isVisible = document.getElementById("editVisible").checked;
@@ -1542,6 +1809,18 @@
         // ============================================================
         // 🔒 START
         // ============================================================
+        
+        initImagePickers();
+        (function setupSearch() {
+            const input = document.getElementById('itemSearch');
+            const clear = document.getElementById('itemSearchClear');
+            let timer = null;
+            input.addEventListener('input', () => {
+                clearTimeout(timer);
+                timer = setTimeout(renderAdminItems, 150);
+            });
+            clear.addEventListener('click', () => { input.value = ''; renderAdminItems(); input.focus(); });
+        })();
         
         loadConfigAndInit();
         
