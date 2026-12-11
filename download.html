@@ -176,6 +176,18 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
 @keyframes pulse{50%{transform:scale(1.07)}}
 .spbtn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .spdots{display:flex;gap:.35rem}
+.btn.locked{background:linear-gradient(135deg,#59606e,#3a3f4b);box-shadow:inset 0 1px 1px rgba(255,255,255,.3);cursor:not-allowed}
+.btn.locked::after{display:none}
+.btn.locked:hover{transform:none;box-shadow:inset 0 1px 1px rgba(255,255,255,.3)}
+.btn.unlock{animation:unlock .9s cubic-bezier(.22,1,.36,1)}
+@keyframes unlock{0%{transform:scale(.94);filter:brightness(1.5)}60%{transform:scale(1.04)}100%{transform:none;filter:none}}
+.sponsor.ok{border-style:solid;border-color:rgba(46,213,115,.45);background:rgba(46,213,115,.08)}
+.sponsor.ok .sp-top i{color:var(--ok)}
+.sponsor{margin-top:0;margin-bottom:1rem}
+.sponsor.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.spbtn[disabled]{opacity:.7;cursor:default;pointer-events:none}
+.getbody .note{margin-top:.7rem}
 .sd{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.25);transition:all .25s}
 .sd.on{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;box-shadow:0 0 10px rgba(255,71,87,.8)}
 @media (max-width:380px){.wrap{padding-left:14px;padding-right:14px}.getcard{padding:18px 14px 20px}}
@@ -199,18 +211,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
   <!-- Iklan banner: tepat di tengah antara info pack dan tombol unduh -->
   <section class="adslot glass" id="adslot" aria-label="Advertisement">
     <span class="adlabel" id="adLabel">Iklan</span>
-    <div class="adbox">
-<script>
-  atOptions = {
-    'key' : '6f4c2319f366af3c381bbbc33127847d',
-    'format' : 'iframe',
-    'height' : 50,
-    'width' : 320,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bicea.org/22/6f4c2319f366af3c381bbbc33127847d"></script>
-    </div>
+    <div class="adbox" id="adbox"></div>
   </section>
 
   <div id="app2"></div>
@@ -231,7 +232,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     id: { dl:'Unduh', starting:'Memulai unduhan...', started:'Unduhan dimulai', pick:'Pilih file pack', size:'Ukuran', ver:'Versi', mc:'Minecraft', by:'oleh',
           local:'Diunduh langsung dari server FaizCraftMC.', trusted:'Sumber dikenal:', unknown:'Link menuju situs luar. Pastikan kamu percaya pada sumbernya:',
           how:'Cara pasang', s1:'Unduh file pack di atas.', s2:'Buka file .mcaddon / .mcpack / .mcworld. Minecraft akan mengimpornya otomatis.', s3:'Aktifkan pack di pengaturan dunia (Behavior Pack atau Resource Pack), lalu masuk ke dunia.',
-          getTitle:'Unduh', adLabel:'Iklan', spT:'Dukung FaizCraftMC', spD:'Opsional: klik tombol ini 5 kali untuk membuka link sponsor (iklan). Unduhan tetap gratis dan tidak bergantung pada ini.', spBtn:'Klik', spThanks:'Terima kasih sudah mendukung!', nfiles:'file',
+          getTitle:'Unduh', adLabel:'Iklan', spT:'Buka kunci unduhan', spD:'Klik tombol sponsor di bawah 5 kali. Setiap klik membuka link sponsor (iklan) di tab baru. Setelah 5 kali, tombol unduh terbuka.', spBtn:'Buka sponsor', spDone:'Terbuka', spOkT:'Unduhan terbuka', spOkD:'Terima kasih sudah mendukung! Silakan unduh pack-nya.', spThanks:'Terima kasih! Tombol unduh terbuka', locked:'Terkunci', needUnlock:'Klik tombol sponsor 5 kali dulu untuk membuka unduhan', nfiles:'file',
           failed:'Gagal mengunduh. Coba lagi.', unavailable:'File belum tersedia', missing:'File tidak ditemukan di server', avail:'Tersedia', checking:'Memeriksa...',
           missingNote:'File pack belum ada di server. Admin: upload file ke folder files/ dengan nama persis:',
           errT:'Link tidak valid', errD:'Halaman unduhan ini tidak punya data pack yang benar. Minta link baru ke admin, atau kembali ke beranda.',
@@ -240,7 +241,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     en: { dl:'Download', starting:'Starting download...', started:'Download started', pick:'Choose a pack file', size:'Size', ver:'Version', mc:'Minecraft', by:'by',
           local:'Downloaded directly from the FaizCraftMC server.', trusted:'Known source:', unknown:'This link goes to an outside site. Make sure you trust the source:',
           how:'How to install', s1:'Download the pack file above.', s2:'Open the .mcaddon / .mcpack / .mcworld file. Minecraft will import it automatically.', s3:'Enable the pack in the world settings (Behavior Pack or Resource Pack), then enter the world.',
-          getTitle:'Download', adLabel:'Advertisement', spT:'Support FaizCraftMC', spD:'Optional: tap this button 5 times to open a sponsor link (ad). Downloads stay free and do not depend on it.', spBtn:'Tap', spThanks:'Thanks for supporting us!', nfiles:'files',
+          getTitle:'Download', adLabel:'Advertisement', spT:'Unlock the download', spD:'Tap the sponsor button below 5 times. Each tap opens a sponsor link (ad) in a new tab. After 5 taps, the download button unlocks.', spBtn:'Open sponsor', spDone:'Unlocked', spOkT:'Download unlocked', spOkD:'Thanks for your support! You can download the pack now.', spThanks:'Thanks! Download unlocked', locked:'Locked', needUnlock:'Tap the sponsor button 5 times first to unlock the download', nfiles:'files',
           failed:'Download failed. Please try again.', unavailable:'File not available yet', missing:'File not found on server', avail:'Available', checking:'Checking...',
           missingNote:'The pack file is not on the server yet. Admin: upload the file to the files/ folder with this exact name:',
           errT:'Invalid link', errD:'This download page has no valid pack data. Ask the admin for a new link, or go back home.',
@@ -380,17 +381,18 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     var st = file.st;
     return getDb().then(function (db) {
       var col = db.collection('packs').doc(st.slug).collection('chunks'), parts = new Array(st.cn), done = 0, next = 0;
+      function getChunk(id, tries) { return col.doc(id).get().catch(function (e) { if (tries > 1) return new Promise(function (r) { setTimeout(r, 600); }).then(function () { return getChunk(id, tries - 1); }); throw e; }); }
       return new Promise(function (resolve, reject) {
         function pump() {
           if (next >= st.cn) return;
           var i = next++;
-          col.doc(st.fid + '_' + i).get().then(function (snap) {
+          getChunk(st.fid + '_' + i, 3).then(function (snap) {
             if (!snap.exists) throw new Error('chunk ' + i);
             parts[i] = b64ToBytes(snap.data().d); done++; onProgress(done / st.cn);
             if (done >= st.cn) resolve(); else pump();
           }).catch(reject);
         }
-        for (var k = 0; k < Math.min(4, st.cn); k++) pump();
+        for (var k = 0; k < Math.min(3, st.cn); k++) pump();
       }).then(function () { saveBlob(new Blob(parts, { type: 'application/octet-stream' }), st.fn); });
     });
   }
@@ -399,13 +401,39 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function icon(cls) { return el('i', 'fas ' + cls); }
   var app = document.getElementById('app'), app2 = document.getElementById('app2'), adslot = document.getElementById('adslot');
-  var SPONSOR_URL = 'https://arwf.org/4/522fbeac79e6dcc40cc557f9e60674e8', SPONSOR_NEED = 5, sponsorCount = 0;
-  function clearAll() { app.textContent = ''; app2.textContent = ''; document.getElementById('foot').textContent = ''; adslot.classList.remove('show'); }
+  // Iklan banner dijalankan di dalam iframe terpisah supaya skrip iklan tidak mengganggu tombol unduh.
+  var AD_SANDBOX = true;   // ubah ke false bila iklan tidak tampil di dalam iframe terkunci
+  var AD_HTML = '<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent;overflow:hidden}</style></head><body>'
+    + '<scr' + 'ipt>atOptions = {\'key\' : \'6f4c2319f366af3c381bbbc33127847d\', \'format\' : \'iframe\', \'height\' : 50, \'width\' : 320, \'params\' : {}};</scr' + 'ipt>'
+    + '<scr' + 'ipt data-cfasync="false" src="https://bicea.org/22/6f4c2319f366af3c381bbbc33127847d"></scr' + 'ipt></body></html>';
+  var adLoaded = false;
+  function loadAd() {
+    if (adLoaded) return; adLoaded = true;
+    var f = document.createElement('iframe');
+    f.title = 'Advertisement'; f.setAttribute('scrolling', 'no'); f.setAttribute('frameborder', '0');
+    if (AD_SANDBOX) f.setAttribute('sandbox', 'allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation');
+    f.style.cssText = 'border:0;width:320px;height:50px;max-width:100%;background:transparent;display:block';
+    f.srcdoc = AD_HTML;
+    document.getElementById('adbox').appendChild(f);
+  }
+  var SPONSOR_URL = 'https://arwf.org/4/522fbeac79e6dcc40cc557f9e60674e8', SPONSOR_NEED = 5, sponsorCount = 0, unlocked = false, lockRefs = [], failRef = null, sponsorRef = null;
+  try { sponsorCount = Math.min(SPONSOR_NEED, parseInt(sessionStorage.getItem('fc_sp') || '0', 10) || 0); unlocked = sponsorCount >= SPONSOR_NEED; } catch (e) {}
+  function saveSp() { try { sessionStorage.setItem('fc_sp', String(sponsorCount)); } catch (e) {} }
+  function clearAll() { lockRefs = []; failRef = null; sponsorRef = null;
+    app.textContent = ''; app2.textContent = ''; document.getElementById('foot').textContent = ''; adslot.classList.remove('show'); }
   var toastT;
   function toast(m) { var t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2000); }
 
   var data = null, state = 'loading', avail = [], slugReq = requestedSlug();
 
+  function paintLock(r) {
+    if (unlocked) { r.a.classList.remove('locked'); r.a.removeAttribute('aria-disabled'); if (!r.a.classList.contains('work') && !r.a.classList.contains('done')) { r.ic.className = 'fas fa-download'; r.tx.textContent = r.t.dl; } }
+    else { r.a.classList.add('locked'); r.a.setAttribute('aria-disabled', 'true'); r.ic.className = 'fas fa-lock'; r.tx.textContent = r.t.locked; }
+  }
+  function nudgeLock(t) {
+    toast(t.needUnlock);
+    if (sponsorRef) { sponsorRef.classList.remove('shake'); void sponsorRef.offsetWidth; sponsorRef.classList.add('shake'); }
+  }
   function dlButton(file, idx, cls, t) {
     if (avail[idx] === 'missing') {
       var off = el('span', 'btn off ' + cls); var l0 = el('span', 'lbl'); l0.appendChild(icon('fa-ban')); l0.appendChild(el('span', null, t.unavailable)); off.appendChild(l0); return off;
@@ -417,6 +445,12 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     var wave = el('span', 'wave'), lbl = el('span', 'lbl'), ic = icon('fa-download'), tx = el('span', null, t.dl);
     lbl.appendChild(ic); lbl.appendChild(tx); a.appendChild(wave); a.appendChild(lbl);
     function reset() { a.classList.remove('busy', 'done', 'work'); wave.style.cssText = ''; ic.className = 'fas fa-download'; tx.textContent = t.dl; }
+    // terkunci sampai tombol sponsor diklik 5 kali
+    lockRefs.push({ a: a, ic: ic, tx: tx, t: t });
+    paintLock({ a: a, ic: ic, tx: tx, t: t });
+    a.addEventListener('click', function (e) {
+      if (!unlocked) { e.preventDefault(); e.stopImmediatePropagation(); nudgeLock(t); }
+    }, true);
     if (file.st) {
       a.addEventListener('click', function (e) {
         e.preventDefault();
@@ -428,7 +462,12 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
             a.classList.remove('work'); a.classList.add('done'); wave.style.cssText = ''; ic.className = 'fas fa-circle-check'; tx.textContent = t.started;
             setTimeout(reset, 4200);
           })
-          .catch(function () { reset(); toast(T[lang].failed); });
+          .catch(function (err) {
+            reset();
+            var why = (err && (err.code || err.message)) || '';
+            toast(T[lang].failed);
+            if (failRef) { failRef.textContent = ''; failRef.appendChild(icon('fa-circle-exclamation')); var d = el('div'); d.appendChild(document.createTextNode(T[lang].failed + ' ')); if (why) d.appendChild(el('code', null, String(why).slice(0, 160))); failRef.appendChild(d); failRef.style.display = 'flex'; }
+          });
       });
       return a;
     }
@@ -440,24 +479,31 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     return a;
   }
 
-  // Tombol dukungan sukarela: 5 kali klik membuka link sponsor. Unduhan TIDAK bergantung pada ini.
+  // Kunci unduhan: tombol sponsor diklik 5 kali (tiap klik membuka link sponsor), lalu tombol unduh terbuka.
   function sponsorBox(t) {
-    var box = el('div', 'sponsor');
-    var top = el('div', 'sp-top'); top.appendChild(icon('fa-heart')); top.appendChild(el('b', null, t.spT)); box.appendChild(top);
-    box.appendChild(el('p', null, t.spD));
+    var box = el('div', 'sponsor' + (unlocked ? ' ok' : '')); sponsorRef = box;
+    var top = el('div', 'sp-top'), tic = icon(unlocked ? 'fa-lock-open' : 'fa-lock'), tt = el('b', null, unlocked ? t.spOkT : t.spT);
+    top.appendChild(tic); top.appendChild(tt); box.appendChild(top);
+    var pd = el('p', null, unlocked ? t.spOkD : t.spD); box.appendChild(pd);
     var btn = el('button', 'spbtn'); btn.type = 'button';
     var dots = el('span', 'spdots'), ds = [];
     for (var i = 0; i < SPONSOR_NEED; i++) { var d = el('i', 'sd'); ds.push(d); dots.appendChild(d); }
     var lab = el('span');
-    function paint() { ds.forEach(function (d, i) { d.className = 'sd' + (i < sponsorCount ? ' on' : ''); }); lab.textContent = t.spBtn + ' ' + sponsorCount + '/' + SPONSOR_NEED; }
+    function paint() {
+      ds.forEach(function (d, i) { d.className = 'sd' + (i < sponsorCount ? ' on' : ''); });
+      lab.textContent = unlocked ? t.spDone : t.spBtn + ' ' + sponsorCount + '/' + SPONSOR_NEED;
+      btn.disabled = unlocked; box.classList.toggle('ok', unlocked);
+      tic.className = 'fas ' + (unlocked ? 'fa-lock-open' : 'fa-lock'); tt.textContent = unlocked ? t.spOkT : t.spT; pd.textContent = unlocked ? t.spOkD : t.spD;
+    }
     btn.appendChild(dots); btn.appendChild(lab); paint();
     btn.addEventListener('click', function () {
-      sponsorCount++;
+      if (unlocked) return;
+      sponsorCount++; saveSp();
+      window.open(SPONSOR_URL, '_blank', 'noopener,noreferrer');      // tiap klik masuk ke iklan
       btn.classList.remove('pulse'); void btn.offsetWidth; btn.classList.add('pulse');
       if (sponsorCount >= SPONSOR_NEED) {
-        sponsorCount = 0;
-        window.open(SPONSOR_URL, '_blank', 'noopener,noreferrer');
-        toast(t.spThanks);
+        unlocked = true; toast(t.spThanks);
+        lockRefs.forEach(function (r) { paintLock(r); r.a.classList.add('unlock'); setTimeout(function () { r.a.classList.remove('unlock'); }, 1200); });
       }
       paint();
     });
@@ -560,6 +606,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     gt.appendChild(el('p', null, data.f.length + ' ' + t.nfiles + (size ? '  \u00b7  ' + size : ''))); gh.appendChild(gt);
     get.appendChild(gh);
     var body = el('div', 'getbody');
+    body.appendChild(sponsorBox(t));
 
     if (single) {
       body.appendChild(dlButton(data.f[0], 0, 'big', t));
@@ -589,7 +636,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     });
     data.f.forEach(function (f, i) { if (avail[i] === 'missing') body.appendChild(note('bad', 'fa-circle-exclamation', t.missingNote, null, fnameOf(f) || f.u.href)); });
 
-    body.appendChild(sponsorBox(t));
+    failRef = el('div', 'note bad'); failRef.style.display = 'none'; body.appendChild(failRef);
 
     var how = el('details', 'how');
     var sm = el('summary'); sm.appendChild(icon('fa-circle-info')); sm.appendChild(document.createTextNode(t.how)); how.appendChild(sm);
@@ -598,7 +645,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
 
     get.appendChild(body); app2.appendChild(get);
     document.getElementById('adLabel').textContent = t.adLabel;
-    adslot.classList.add('show');
+    adslot.classList.add('show'); loadAd();
     document.getElementById('foot').textContent = 'FaizCraftMC Marketplace  \u00b7  ' + t.foot;
     document.title = data.n + ' - Download - FaizCraftMC';
     sheen();
