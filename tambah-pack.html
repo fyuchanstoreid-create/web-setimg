@@ -8,8 +8,10 @@
 <meta name="theme-color" content="#0a0c15">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <style>
-:root{--bg:#0a0c15;--ink:#fff;--dim:rgba(255,255,255,.66);--acc:#ff4757;--acc2:#ffa502;--cy:#00a8ff;--pu:#8e5cff}
+:root{--bg:#0a0c15;--ink:#fff;--dim:rgba(255,255,255,.66);--acc:#ff4757;--acc2:#ffa502;--cy:#00a8ff;--pu:#8e5cff;--ok:#2ed573}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{min-height:100vh;min-height:100dvh;font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -22,7 +24,6 @@ a{color:inherit}
 @keyframes blob{to{transform:translate(4vmax,3vmax) scale(1.12)}}
 .glass{position:relative;border-radius:28px;border:1px solid rgba(255,255,255,.16);background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.035));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -1px 1px rgba(255,255,255,.06),0 18px 50px rgba(0,0,0,.3)}
 .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(420px circle at var(--mx,25%) var(--my,0%),rgba(255,255,255,.14),transparent 45%)}
-
 .top{max-width:860px;margin:0 auto;padding:18px 20px 6px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
 .brand img{width:40px;height:40px;border-radius:12px;object-fit:cover}
@@ -31,16 +32,15 @@ a{color:inherit}
 .brand small{font-size:.58rem;font-weight:700;letter-spacing:4px}
 .pill{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .95rem;border-radius:50px;font:600 .75rem 'Poppins',sans-serif;color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);transition:background .25s}
 .pill:hover{background:rgba(255,255,255,.16)}
-
 .wrap{max-width:860px;margin:0 auto;padding:10px 20px 60px;display:flex;flex-direction:column;gap:16px}
 .card{padding:22px 20px;animation:rise .6s cubic-bezier(.22,1,.36,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .card h2{font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:.6rem;margin-bottom:.3rem}
 .card h2 i{color:var(--acc)}
 .sub{font-size:.8rem;line-height:1.55;color:var(--dim);margin-bottom:1.1rem}
+.sub b{color:#fff;font-weight:600}
 .hero h1{font-size:1.6rem;font-weight:800;line-height:1.2}
 .hero h1 span{background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
-
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
 .f{display:flex;flex-direction:column;gap:.35rem;min-width:0}
 .f.full{grid-column:1/-1}
@@ -51,27 +51,33 @@ input::placeholder,textarea::placeholder{color:rgba(255,255,255,.35)}
 input:focus,select:focus,textarea:focus{border-color:rgba(255,71,87,.7);background:rgba(255,255,255,.1)}
 select option{background:#14091a;color:#fff}
 textarea{resize:vertical;min-height:84px;line-height:1.5}
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.8rem 1.3rem;border-radius:18px;border:1px solid rgba(255,255,255,.3);cursor:pointer;color:#fff;text-decoration:none;font:700 .85rem 'Poppins',sans-serif;background:linear-gradient(135deg,rgba(255,71,87,.96),rgba(232,65,24,.92));box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 8px 22px rgba(255,71,87,.3);transition:transform .25s,box-shadow .25s;-webkit-tap-highlight-color:transparent}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;padding:.8rem 1.3rem;border-radius:18px;border:1px solid rgba(255,255,255,.3);cursor:pointer;color:#fff;text-decoration:none;font:700 .85rem 'Poppins',sans-serif;background:linear-gradient(135deg,rgba(255,71,87,.96),rgba(232,65,24,.92));box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 8px 22px rgba(255,71,87,.3);transition:transform .25s,box-shadow .25s,opacity .25s;-webkit-tap-highlight-color:transparent}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.55;pointer-events:none}
 .btn.ghost{background:rgba(255,255,255,.08);box-shadow:inset 0 1px 1px rgba(255,255,255,.35);border-color:rgba(255,255,255,.2)}
 .btn.sm{padding:.5rem .85rem;border-radius:13px;font-size:.72rem}
 .btn:focus-visible,.pill:focus-visible,input:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .row-actions{display:flex;flex-wrap:wrap;gap:.6rem}
-
-/* daftar file pack */
 .filehead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;margin:1.2rem 0 .7rem}
 .filehead h3{font-size:.9rem;font-weight:700}
 .rows{display:flex;flex-direction:column;gap:.7rem}
 .frow{padding:.8rem;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
 .frow .u{grid-column:1/-1}
 .frow .tools{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:.6rem}
-.hint{font-size:.68rem;line-height:1.4;color:#ffd47a}
+.src{grid-column:1/-1;display:flex;align-items:center;gap:.6rem;padding:.6rem .8rem;border-radius:14px;font-size:.74rem;line-height:1.35;background:rgba(46,213,115,.1);border:1px solid rgba(46,213,115,.3);color:#8ff0b3;min-width:0}
+.src.dev{background:rgba(0,168,255,.1);border-color:rgba(0,168,255,.35);color:#8ed8ff}
+.src span{min-width:0;overflow-wrap:anywhere}
+.src b{color:#fff;font-weight:600}
+.hint{font-size:.68rem;line-height:1.4;color:var(--dim)}
 .del{flex:none;width:34px;height:34px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,71,87,.18);color:#fff;cursor:pointer}
 .del:hover{background:rgba(255,71,87,.4)}
 .empty{padding:1rem;text-align:center;font-size:.8rem;color:var(--dim);border:1px dashed rgba(255,255,255,.2);border-radius:18px}
-
-/* hasil */
+.prog{display:none;margin-top:1rem}
+.prog.show{display:block}
+.pbar{height:12px;border-radius:50px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);overflow:hidden}
+.pbar i{display:block;height:100%;width:0;border-radius:50px;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 14px rgba(255,71,87,.6);transition:width .25s}
+.ptxt{margin-top:.45rem;font-size:.74rem;color:var(--dim);display:flex;justify-content:space-between;gap:.5rem}
 .result{display:none}
 .result.show{display:block}
 .linkbox{display:flex;gap:.5rem;align-items:stretch;margin:.4rem 0 .9rem}
@@ -80,10 +86,12 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
 .steps b{color:#fff;font-weight:600}
 .more{margin-top:1rem;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:.2rem .9rem .5rem}
 .more summary{cursor:pointer;padding:.6rem 0;font-size:.78rem;font-weight:600;color:var(--dim)}
-.err{display:none;margin-top:.9rem;padding:.7rem .9rem;border-radius:16px;font-size:.78rem;color:#ffb3ba;background:rgba(255,71,87,.12);border:1px solid rgba(255,71,87,.4)}
+.err{display:none;margin-top:.9rem;padding:.7rem .9rem;border-radius:16px;font-size:.78rem;line-height:1.5;color:#ffb3ba;background:rgba(255,71,87,.12);border:1px solid rgba(255,71,87,.4)}
 .err.show{display:block}
-
-/* riwayat */
+.rules{display:none;margin-top:.9rem;padding:.9rem;border-radius:18px;background:rgba(255,165,2,.08);border:1px solid rgba(255,165,2,.35)}
+.rules.show{display:block}
+.rules p{font-size:.76rem;line-height:1.55;color:#ffd47a;margin-bottom:.6rem}
+.rules textarea{font:500 .68rem/1.5 ui-monospace,Menlo,Consolas,monospace;min-height:210px;white-space:pre}
 .hist{display:flex;flex-direction:column;gap:.6rem}
 .hitem{display:flex;align-items:center;gap:.7rem;padding:.65rem .75rem;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11)}
 .hicon{flex:none;width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(255,71,87,.4),rgba(142,92,255,.35));border:1px solid rgba(255,255,255,.2)}
@@ -93,7 +101,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
 .hbtns{display:flex;gap:.35rem;flex:none}
 .ib{width:34px;height:34px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;font-size:.8rem}
 .ib:hover{background:rgba(255,255,255,.18)}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:50;padding:.7rem 1.2rem;border-radius:50px;font-size:.78rem;font-weight:600;background:rgba(18,20,35,.92);border:1px solid rgba(255,255,255,.2);transition:all .35s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;z-index:50;padding:.7rem 1.2rem;border-radius:50px;font-size:.78rem;font-weight:600;background:rgba(18,20,35,.92);border:1px solid rgba(255,255,255,.2);transition:all .35s cubic-bezier(.22,1,.36,1);pointer-events:none;max-width:92vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (max-width:560px){.grid{grid-template-columns:1fr}.frow{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -111,7 +119,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
 <main class="wrap">
   <section class="glass card hero">
     <h1>Tambah <span>File Pack</span></h1>
-    <p class="sub" style="margin:.5rem 0 0">Isi data addon dan file packnya, lalu buat link halaman download. Link itu dipasang di kolom <b>Download Link</b> pada Content Details.</p>
+    <p class="sub" style="margin:.5rem 0 0">Pilih file pack dari perangkat, isi datanya, lalu tekan satu tombol. File langsung diupload ke server dan link download siap dipakai. Tidak perlu upload apa pun ke project.</p>
   </section>
 
   <section class="glass card">
@@ -132,9 +140,10 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
       <h3><i class="fas fa-file-zipper" style="color:var(--acc)"></i> File pack</h3>
       <div class="row-actions">
         <button class="btn ghost sm" type="button" id="pickBtn"><i class="fas fa-folder-open"></i> Pilih dari perangkat</button>
-        <button class="btn ghost sm" type="button" id="addBtn"><i class="fas fa-link"></i> Tambah link</button>
+        <button class="btn ghost sm" type="button" id="addBtn"><i class="fas fa-link"></i> Pakai link</button>
       </div>
     </div>
+    <p class="hint" style="margin-bottom:.7rem">File dari perangkat diupload otomatis ke server (maksimal <span id="maxMb">30</span> MB per file). Untuk file lebih besar, upload ke MediaFire/Drive lalu pakai tombol <b>Pakai link</b>.</p>
     <input id="picker" type="file" multiple accept=".mcaddon,.mcpack,.mcworld,.mctemplate,.zip" hidden>
     <div class="rows" id="rows"></div>
 
@@ -143,39 +152,42 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
     </div>
 
     <div class="err" id="err" role="alert"></div>
+    <div class="rules" id="rules">
+      <p><i class="fas fa-triangle-exclamation"></i> Server menolak penyimpanan. Buka <b>Firebase Console &rarr; Firestore Database &rarr; Rules</b>, tambahkan blok di bawah ini di dalam <code>match /databases/{database}/documents</code> (jangan hapus aturan lama), lalu tekan Publish dan coba lagi.</p>
+      <textarea id="rulesTxt" readonly aria-label="Aturan Firestore"></textarea>
+      <div class="row-actions" style="margin-top:.6rem"><button class="btn ghost sm" type="button" id="copyRules"><i class="fas fa-copy"></i> Salin aturan</button></div>
+    </div>
+    <div class="prog" id="prog"><div class="pbar"><i id="pfill"></i></div><div class="ptxt"><span id="ptxt">Menyiapkan...</span><span id="ppct">0%</span></div></div>
     <div class="row-actions" style="margin-top:1.1rem">
-      <button class="btn" type="button" id="makeBtn"><i class="fas fa-wand-magic-sparkles"></i> Buat link download</button>
+      <button class="btn" type="button" id="makeBtn"><i class="fas fa-cloud-arrow-up"></i> Upload &amp; buat link</button>
       <button class="btn ghost" type="button" id="resetBtn"><i class="fas fa-rotate-left"></i> Kosongkan</button>
     </div>
   </section>
 
   <section class="glass card result" id="result">
     <h2><i class="fas fa-circle-check"></i> Link download siap</h2>
-    <p class="sub">Link pendek ini yang dipasang di Content Details.</p>
+    <p class="sub">Langsung bisa dipakai. Salin link ini lalu tempel di Content Details.</p>
     <div class="linkbox">
       <input id="out" readonly aria-label="Link download">
       <button class="btn sm" type="button" id="copyBtn"><i class="fas fa-copy"></i> Salin</button>
     </div>
     <div class="row-actions">
-      <a class="btn ghost sm" id="openBtn" href="#" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square"></i> Buka pratinjau</a>
-      <button class="btn ghost sm" type="button" id="jsonBtn"><i class="fas fa-file-arrow-down"></i> Unduh <span id="jsonName">data.json</span></button>
+      <a class="btn ghost sm" id="openBtn" href="#" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square"></i> Buka halaman download</a>
     </div>
-    <h2 style="margin-top:1.3rem;font-size:.9rem"><i class="fas fa-list-check"></i> Agar link pendek berfungsi</h2>
+    <h2 style="margin-top:1.3rem;font-size:.9rem"><i class="fas fa-list-check"></i> Pasang di Content Details</h2>
     <ol class="steps">
-      <li>Upload file pack ke folder <b>files/</b> di project, dengan nama persis seperti di daftar file di atas.</li>
-      <li>Upload <b id="jsonPath">packs/data.json</b> (tombol Unduh di atas) ke folder <b>packs/</b> di project, lalu redeploy.</li>
-      <li>Tempel link pendek ke kolom <b>Download Link</b> di panel admin (Edit addon), lalu simpan.</li>
+      <li>Buka panel admin, pilih <b>Edit</b> pada addon yang dimaksud.</li>
+      <li>Tempel link di atas ke kolom <b>Download Link</b>, lalu simpan.</li>
     </ol>
-    <p class="sub" style="margin:.8rem 0 0">Tip: kalau nama file pack sama dengan <b id="slugTip">nama-pack</b>.mcaddon, link pendek tetap jalan walau file json belum diupload (info versi dan pembuat tidak tampil).</p>
-    <details class="more">
-      <summary>Link cadangan (panjang, tanpa upload json)</summary>
+    <details class="more" id="moreLong">
+      <summary>Link cadangan (panjang, tidak butuh server)</summary>
       <div class="linkbox"><input id="outLong" readonly aria-label="Link cadangan"><button class="btn sm" type="button" id="copyLong"><i class="fas fa-copy"></i> Salin</button></div>
     </details>
   </section>
 
   <section class="glass card">
     <h2><i class="fas fa-clock-rotate-left"></i> Pack tersimpan</h2>
-    <p class="sub">Tersimpan di browser ini saja. Tekan <b>Edit</b> untuk memuat ulang datanya ke formulir.</p>
+    <p class="sub">Daftar ini tersimpan di browser ini. Tekan <b>Edit</b> untuk memuat ulang datanya ke formulir.</p>
     <div class="hist" id="hist"></div>
   </section>
 </main>
@@ -184,141 +196,242 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
 <script>
 (function () {
   'use strict';
-  var DRAFT = 'faizcraft_pack_draft', HIST = 'faizcraft_pack_history';
+  var DRAFT = 'faizcraft_pack_draft2', HIST = 'faizcraft_pack_history2';
+  var CHUNK = 600 * 1024;           // ukuran potongan file (aman di bawah batas 1 MB dokumen Firestore)
+  var MAX_MB = 30;
   var $ = function (id) { return document.getElementById(id); };
   var ids = ['n','t','c','v','mc','img','desc','site'];
-  var files = [];
+  var files = [];                   // {l,s,u,file,fn,z,fid,cn}
+  var busy = false;
+  $('maxMb').textContent = MAX_MB;
+
+  var RULES = "match /packs/{slug} {\n  allow read: if true;\n  allow create, update: if request.resource.data.keys().hasOnly(['n','t','v','mc','c','img','desc','f','ts']) && request.resource.data.n is string;\n  allow delete: if true;\n  match /chunks/{chunk} {\n    allow read: if true;\n    allow create, update: if request.resource.data.keys().hasOnly(['i','d']) && request.resource.data.d is string && request.resource.data.d.size() < 1000000;\n    allow delete: if true;\n  }\n}";
+  $('rulesTxt').value = RULES;
 
   function load(k, d) { try { var x = JSON.parse(localStorage.getItem(k)); return x == null ? d : x; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   var toastT;
-  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  function toast(msg) { var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { t.classList.remove('show'); }, 2600); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function fmtBytes(b) { if (b < 1024) return b + ' B'; var u = ['KB','MB','GB'], i = -1; do { b /= 1024; i++; } while (b >= 1024 && i < 2); return (b >= 100 ? b.toFixed(0) : b.toFixed(1)).replace(/\.0$/, '') + ' ' + u[i]; }
   function slugify(t) { return String(t || '').toLowerCase().trim().replace(/\s+/g, '-').replace(/[^\w\-]+/g, '').replace(/\-\-+/g, '-').replace(/^-+/, '').replace(/-+$/, ''); }
-  var lastJson = '', lastSlug = '';
-  function downloadJson(text, slug) {
-    var blob = new Blob([text], { type: 'application/json' }), a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = slug + '.json'; document.body.appendChild(a); a.click();
-    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 600);
-  }
+  function pretty(name) { return name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim(); }
   function isValidFileUrl(u) {
     u = String(u || '').trim();
     if (/^\/(?![\/\\])/.test(u)) return true;
     try { var x = new URL(u); return x.protocol === 'https:' || x.protocol === 'http:'; } catch (e) { return false; }
   }
+  function rand() { var s = ''; var c = 'abcdefghijklmnopqrstuvwxyz0123456789'; for (var i = 0; i < 10; i++) s += c[Math.floor(Math.random() * c.length)]; return s; }
+  function bytesToB64(u8) { var s = '', STEP = 0x8000; for (var i = 0; i < u8.length; i += STEP) s += String.fromCharCode.apply(null, u8.subarray(i, i + STEP)); return btoa(s); }
+  function safeName(n) { return n.replace(/[\\\/:*?"<>|]+/g, '-').replace(/\s+/g, '-'); }
+
+  /* ---------- Firebase ---------- */
+  var dbP = null;
+  function getDb() {
+    if (dbP) return dbP;
+    if (typeof firebase === 'undefined') return Promise.reject(new Error('Firebase tidak termuat. Periksa koneksi internet.'));
+    dbP = fetch('/api/config', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('Gagal membaca /api/config'); return r.json(); })
+      .then(function (c) { if (!firebase.apps.length) firebase.initializeApp(c.firebase); return firebase.firestore(); });
+    dbP.catch(function () { dbP = null; });
+    return dbP;
+  }
 
   /* ---------- baris file ---------- */
   function renderRows() {
     var box = $('rows'); box.textContent = '';
-    if (!files.length) { box.appendChild(el('div', 'empty', 'Belum ada file. Pilih file dari perangkat atau tambahkan link.')); return; }
+    if (!files.length) { box.appendChild(el('div', 'empty', 'Belum ada file. Pilih file dari perangkat atau pakai link.')); return; }
     files.forEach(function (f, i) {
       var r = el('div', 'frow');
-      function field(cls, ph, key, type) {
-        var inp = el('input', cls); inp.placeholder = ph; inp.value = f[key] || ''; inp.maxLength = key === 'u' ? 2000 : 80; if (type) inp.type = type;
+      function field(cls, ph, key, max) {
+        var inp = el('input', cls); inp.placeholder = ph; inp.value = f[key] || ''; inp.maxLength = max || 80;
         inp.setAttribute('aria-label', ph); inp.autocomplete = 'off';
         inp.addEventListener('input', function () { f[key] = inp.value; saveDraft(); });
         return inp;
       }
       r.appendChild(field('l', 'Nama file (mis. Behavior Pack)', 'l'));
-      r.appendChild(field('s', 'Ukuran (mis. 12 MB)', 's'));
-      r.appendChild(field('u', 'Link file: https://... atau /files/nama.mcaddon', 'u'));
+      r.appendChild(field('s', 'Ukuran (mis. 12 MB)', 's', 30));
+      if (f.file || f.fid) {
+        var src = el('div', 'src' + (f.file ? ' dev' : ''));
+        var ic = el('i', 'fas ' + (f.file ? 'fa-mobile-screen' : 'fa-cloud-check')); src.appendChild(ic);
+        var tx = el('span');
+        tx.appendChild(el('b', null, f.fn || 'file'));
+        tx.appendChild(document.createTextNode(f.file ? '  (' + fmtBytes(f.z) + ')  \u00b7  akan diupload otomatis' : '  (' + fmtBytes(f.z || 0) + ')  \u00b7  sudah tersimpan di server'));
+        src.appendChild(tx); r.appendChild(src);
+      } else {
+        var u = field('u', 'Link file: https://...', 'u', 2000); u.type = 'text'; r.appendChild(u);
+      }
       var tools = el('div', 'tools');
-      tools.appendChild(el('span', 'hint', f.h || ''));
+      tools.appendChild(el('span', 'hint', ''));
       var del = el('button', 'del'); del.type = 'button'; del.setAttribute('aria-label', 'Hapus file'); del.innerHTML = '<i class="fas fa-trash"></i>';
       del.addEventListener('click', function () { files.splice(i, 1); renderRows(); saveDraft(); });
-      tools.appendChild(del);
-      r.appendChild(tools);
+      tools.appendChild(del); r.appendChild(tools);
       box.appendChild(r);
     });
   }
-  function pretty(name) { return name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim(); }
 
   $('pickBtn').addEventListener('click', function () { $('picker').click(); });
   $('picker').addEventListener('change', function () {
     Array.prototype.forEach.call($('picker').files, function (file) {
+      if (file.size > MAX_MB * 1024 * 1024) { toast(file.name + ' lebih dari ' + MAX_MB + ' MB. Pakai link MediaFire/Drive.'); return; }
       if (!$('n').value.trim()) { $('n').value = pretty(file.name); }
-      var safe = file.name.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
-      files.push({ l: pretty(file.name), u: '/files/' + safe, s: fmtBytes(file.size), h: 'Upload file ini ke folder files/ di project dengan nama: ' + safe });
+      files.push({ l: pretty(file.name), s: fmtBytes(file.size), u: '', file: file, fn: safeName(file.name), z: file.size });
     });
     $('picker').value = '';
     renderRows(); saveDraft();
-    toast('File ditambahkan. Jangan lupa upload ke folder files/');
   });
-  $('addBtn').addEventListener('click', function () { files.push({ l: '', u: '', s: '', h: '' }); renderRows(); saveDraft(); });
+  $('addBtn').addEventListener('click', function () { files.push({ l: '', u: '', s: '' }); renderRows(); saveDraft(); });
 
   /* ---------- draft ---------- */
+  function rowMeta(f) {
+    var o = { l: (f.l || '').trim(), s: (f.s || '').trim() };
+    if (f.fid) { o.fid = f.fid; o.fn = f.fn; o.z = f.z; o.cn = f.cn; } else if (!f.file) o.u = (f.u || '').trim();
+    return o;
+  }
   function collect() {
     var d = {}; ids.forEach(function (k) { d[k] = $(k).value.trim(); });
-    d.f = files.map(function (f) { return { l: (f.l || '').trim(), u: (f.u || '').trim(), s: (f.s || '').trim(), h: f.h || '' }; });
+    d.f = files.filter(function (f) { return !f.file; }).map(rowMeta);
     return d;
   }
   function fill(d) {
     ids.forEach(function (k) { $(k).value = d[k] || (k === 't' ? 'addon' : ''); });
-    files = (d.f || []).map(function (f) { return { l: f.l || '', u: f.u || '', s: f.s || '', h: f.h || '' }; });
+    files = (d.f || []).map(function (f) { return { l: f.l || '', s: f.s || '', u: f.u || '', fid: f.fid || '', fn: f.fn || '', z: f.z || 0, cn: f.cn || 0 }; });
     renderRows();
   }
   function saveDraft() { save(DRAFT, collect()); }
   ids.forEach(function (k) { $(k).addEventListener('input', saveDraft); $(k).addEventListener('change', saveDraft); });
 
-  /* ---------- buat link ---------- */
+  /* ---------- UI bantu ---------- */
+  function showErr(m) { var e = $('err'); e.textContent = m || ''; e.classList.toggle('show', !!m); }
+  function showRules(v) { $('rules').classList.toggle('show', !!v); }
+  function setBusy(v) { busy = v; $('makeBtn').disabled = v; $('prog').classList.toggle('show', v); if (!v) setProg(0, ''); }
+  function setProg(p, text) { $('pfill').style.width = Math.round(p * 100) + '%'; $('ppct').textContent = Math.round(p * 100) + '%'; if (text != null) $('ptxt').textContent = text; }
+
+  /* ---------- upload potongan ke Firestore ---------- */
+  function uploadFile(db, slug, row, onBytes) {
+    return row.file.arrayBuffer().then(function (ab) {
+      var buf = new Uint8Array(ab), cn = Math.max(1, Math.ceil(buf.length / CHUNK)), fid = rand();
+      var col = db.collection('packs').doc(slug).collection('chunks'), next = 0, done = 0, sent = 0;
+      return new Promise(function (resolve, reject) {
+        var failed = false;
+        function pump() {
+          if (failed || next >= cn) return;
+          var i = next++, part = buf.subarray(i * CHUNK, Math.min(buf.length, (i + 1) * CHUNK));
+          col.doc(fid + '_' + i).set({ i: i, d: bytesToB64(part) }).then(function () {
+            done++; sent += part.length; onBytes(sent);
+            if (done >= cn) resolve(); else pump();
+          }).catch(function (e) { failed = true; reject(e); });
+        }
+        for (var k = 0; k < Math.min(3, cn); k++) pump();
+      }).then(function () { return { fid: fid, cn: cn, z: buf.length }; });
+    });
+  }
+  function deleteChunks(db, slug, fl) {
+    var col = db.collection('packs').doc(slug).collection('chunks'), tasks = [];
+    (fl || []).forEach(function (f) { if (f && f.fid && f.cn) for (var i = 0; i < f.cn; i++) tasks.push(col.doc(f.fid + '_' + i).delete().catch(function () {})); });
+    return Promise.all(tasks);
+  }
+  function deleteRemote(slug) {
+    return getDb().then(function (db) {
+      return db.collection('packs').doc(slug).get().then(function (snap) {
+        var fl = snap.exists ? (snap.data().f || []) : [];
+        return deleteChunks(db, slug, fl).then(function () { return db.collection('packs').doc(slug).delete(); });
+      });
+    });
+  }
+
   function b64url(s) {
     var bytes = new TextEncoder().encode(s), bin = '';
     for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
     return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
   }
-  function showErr(m) { var e = $('err'); e.textContent = m || ''; e.classList.toggle('show', !!m); }
 
+  /* ---------- buat link ---------- */
   function build() {
-    showErr('');
+    if (busy) return;
+    showErr(''); showRules(false);
     var d = collect();
     if (!d.n) return showErr('Nama addon wajib diisi.');
-    var fl = d.f.filter(function (f) { return f.u; });
-    if (!fl.length) return showErr('Tambahkan minimal satu file pack beserta link-nya.');
-    for (var i = 0; i < fl.length; i++) if (!isValidFileUrl(fl[i].u)) return showErr('Link file ke-' + (i + 1) + ' tidak valid. Pakai https://... atau /files/nama-file.mcaddon');
+    var slug = slugify(d.n);
+    if (!slug) return showErr('Nama addon harus berisi huruf atau angka.');
+    if (!files.length) return showErr('Tambahkan minimal satu file pack.');
+    for (var i = 0; i < files.length; i++) {
+      var f = files[i];
+      if (!f.file && !f.fid && !isValidFileUrl(f.u)) return showErr('File ke-' + (i + 1) + ': pilih file dari perangkat atau isi link yang valid (https://...).');
+    }
     if (d.img && !isValidFileUrl(d.img)) return showErr('Link gambar tidak valid.');
     var base = (d.site || (/^https?:/.test(location.origin) ? location.origin : '')).replace(/\/+$/, '');
     if (!/^https?:\/\/[^\s/]+/.test(base)) return showErr('Isi alamat situs kamu, contoh: https://nama-situs.vercel.app');
 
-    var p = { n: d.n, t: d.t };
-    if (d.v) p.v = d.v; if (d.mc) p.mc = d.mc; if (d.c) p.c = d.c; if (d.img) p.img = d.img; if (d.desc) p.desc = d.desc;
-    p.f = fl.map(function (f) { var o = { u: f.u }; if (f.l) o.l = f.l; if (f.s) o.s = f.s; return o; });
-    var slug = slugify(d.n);
-    if (!slug) return showErr('Nama addon harus berisi huruf atau angka.');
-    var longLink = base + '/download.html?d=' + b64url(JSON.stringify(p));
-    var link = base + '/download.html?' + slug;
-    lastJson = JSON.stringify(p, null, 2); lastSlug = slug;
+    var toUpload = files.filter(function (f) { return f.file; });
+    var totalBytes = toUpload.reduce(function (a, f) { return a + f.z; }, 0) || 1, doneBytes = 0;
+    setBusy(true); setProg(0, 'Menghubungkan ke server...');
 
-    $('out').value = link; $('outLong').value = longLink; $('openBtn').href = longLink;
-    $('jsonName').textContent = slug + '.json'; $('jsonPath').textContent = 'packs/' + slug + '.json'; $('slugTip').textContent = slug;
-    $('result').classList.add('show');
-    $('result').scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-    var h = load(HIST, []).filter(function (x) { return x.n !== d.n; });
-    h.unshift({ n: d.n, t: d.t, link: link, long: longLink, json: lastJson, slug: slug, ts: Date.now(), data: d });
-    save(HIST, h.slice(0, 40));
-    renderHist();
-    toast('Link dibuat dan disimpan');
+    var db, oldFiles = [];
+    getDb().then(function (x) {
+      db = x;
+      return db.collection('packs').doc(slug).get().then(function (s) { if (s.exists) oldFiles = s.data().f || []; }).catch(function () {});
+    }).then(function () {
+      var chain = Promise.resolve();
+      toUpload.forEach(function (row) {
+        chain = chain.then(function () {
+          setProg(doneBytes / totalBytes, 'Mengupload ' + row.fn + '...');
+          return uploadFile(db, slug, row, function (sent) { setProg((doneBytes + sent) / totalBytes, 'Mengupload ' + row.fn + '...'); }).then(function (info) {
+            row.fid = info.fid; row.cn = info.cn; row.z = info.z; row.file = null; doneBytes += info.z;
+          });
+        });
+      });
+      return chain;
+    }).then(function () {
+      setProg(1, 'Menyimpan data pack...');
+      var meta = { n: d.n, t: d.t, ts: Date.now() };
+      if (d.v) meta.v = d.v; if (d.mc) meta.mc = d.mc; if (d.c) meta.c = d.c; if (d.img) meta.img = d.img; if (d.desc) meta.desc = d.desc;
+      meta.f = files.map(rowMeta);
+      return db.collection('packs').doc(slug).set(meta).then(function () {
+        var keep = {}; meta.f.forEach(function (f) { if (f.fid) keep[f.fid] = 1; });
+        return deleteChunks(db, slug, oldFiles.filter(function (f) { return f && f.fid && !keep[f.fid]; })).then(function () { return meta; });
+      });
+    }).then(function (meta) {
+      var link = base + '/download.html?' + slug;
+      $('out').value = link; $('openBtn').href = link;
+      var hasStored = meta.f.some(function (f) { return f.fid; });
+      $('moreLong').style.display = hasStored ? 'none' : '';
+      if (!hasStored) {
+        var p = { n: meta.n, t: meta.t, f: meta.f.map(function (f) { var o = { u: f.u }; if (f.l) o.l = f.l; if (f.s) o.s = f.s; return o; }) };
+        ['v','mc','c','img','desc'].forEach(function (k) { if (meta[k]) p[k] = meta[k]; });
+        $('outLong').value = base + '/download.html?d=' + b64url(JSON.stringify(p));
+      }
+      $('result').classList.add('show'); renderRows(); saveDraft();
+      $('result').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var h = load(HIST, []).filter(function (x) { return x.slug !== slug; });
+      h.unshift({ n: d.n, t: d.t, slug: slug, link: link, ts: Date.now(), data: collect() });
+      save(HIST, h.slice(0, 40)); renderHist();
+      toast('Selesai! Link siap dipakai');
+    }).catch(function (e) {
+      var denied = e && (e.code === 'permission-denied' || /permission|insufficient/i.test(String(e.message || '')));
+      if (denied) { showErr('Server menolak penyimpanan (aturan Firestore belum mengizinkan).'); showRules(true); $('rules').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      else showErr('Gagal: ' + ((e && e.message) || 'terjadi kesalahan') + '. Coba lagi.');
+    }).then(function () { setBusy(false); renderRows(); });
   }
   $('makeBtn').addEventListener('click', build);
 
   function copy(text) {
-    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function () { toast('Link disalin'); }, fallback);
-    fallback();
     function fallback() {
       var ta = el('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); toast('Link disalin'); } catch (e) { toast('Salin manual dari kotak link'); }
+      try { document.execCommand('copy'); toast('Disalin'); } catch (e) { toast('Salin manual dari kotak'); }
       document.body.removeChild(ta);
     }
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).then(function () { toast('Disalin'); }, fallback);
+    fallback();
   }
   $('copyBtn').addEventListener('click', function () { if ($('out').value) copy($('out').value); });
   $('copyLong').addEventListener('click', function () { if ($('outLong').value) copy($('outLong').value); });
-  $('jsonBtn').addEventListener('click', function () { if (lastJson) downloadJson(lastJson, lastSlug); });
-  $('outLong').addEventListener('focus', function () { this.select(); });
+  $('copyRules').addEventListener('click', function () { copy(RULES); });
   $('out').addEventListener('focus', function () { this.select(); });
+  $('outLong').addEventListener('focus', function () { this.select(); });
 
   $('resetBtn').addEventListener('click', function () {
-    fill({}); showErr(''); $('result').classList.remove('show'); saveDraft(); $('site').value = defaultSite(); saveDraft();
+    if (busy) return;
+    fill({}); showErr(''); showRules(false); $('result').classList.remove('show'); $('site').value = defaultSite(); saveDraft();
   });
 
   /* ---------- riwayat ---------- */
@@ -336,10 +449,14 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
       var b = el('div', 'hbtns');
       function ib(cls, title, onclick) { var n = el('button', 'ib'); n.type = 'button'; n.title = title; n.setAttribute('aria-label', title); n.innerHTML = '<i class="fas ' + cls + '"></i>'; n.addEventListener('click', onclick); return n; }
       b.appendChild(ib('fa-copy', 'Salin link', function () { copy(x.link); }));
-      if (x.json) b.appendChild(ib('fa-file-code', 'Unduh ' + x.slug + '.json', function () { downloadJson(x.json, x.slug); }));
-      var open = el('a', 'ib'); open.href = x.long || x.link; open.target = '_blank'; open.rel = 'noopener'; open.title = 'Buka'; open.setAttribute('aria-label', 'Buka'); open.innerHTML = '<i class="fas fa-up-right-from-square"></i>'; b.appendChild(open);
+      var open = el('a', 'ib'); open.href = x.link; open.target = '_blank'; open.rel = 'noopener'; open.title = 'Buka'; open.setAttribute('aria-label', 'Buka'); open.innerHTML = '<i class="fas fa-up-right-from-square"></i>'; b.appendChild(open);
       b.appendChild(ib('fa-pen', 'Edit', function () { fill(x.data || {}); saveDraft(); window.scrollTo({ top: 0, behavior: 'smooth' }); toast('Data dimuat ke formulir'); }));
-      b.appendChild(ib('fa-trash', 'Hapus', function () { var l = load(HIST, []); l.splice(i, 1); save(HIST, l); renderHist(); }));
+      b.appendChild(ib('fa-trash', 'Hapus', function () {
+        var alsoServer = x.slug && window.confirm('Hapus "' + x.n + '" dari server juga? File dan link download-nya tidak akan berfungsi lagi.\n\nOK = hapus dari server, Batal = hanya dari daftar ini.');
+        function drop() { var l = load(HIST, []); l.splice(i, 1); save(HIST, l); renderHist(); }
+        if (alsoServer) deleteRemote(x.slug).then(function () { toast('Dihapus dari server'); drop(); }, function () { toast('Gagal menghapus dari server'); });
+        else drop();
+      }));
       it.appendChild(b);
       box.appendChild(it);
     });
@@ -347,7 +464,6 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
 
   function defaultSite() { return /^https?:/.test(location.origin) ? location.origin : ''; }
 
-  /* kilap kaca mengikuti jari/kursor */
   document.querySelectorAll('.glass').forEach(function (g) {
     g.addEventListener('pointermove', function (e) {
       var r = g.getBoundingClientRect();

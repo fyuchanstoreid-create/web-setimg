@@ -96,7 +96,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
 @keyframes sway{to{transform:translateX(6%) scaleY(1.15)}}
 .btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -8px 16px rgba(0,0,0,.12),0 14px 32px rgba(255,71,87,.45)}
 .btn:active{transform:scale(.97)}
-.btn.busy{pointer-events:none}
+.btn.busy,.btn.work{pointer-events:none}
 .btn.busy .wave{bottom:-5%}
 .btn.done{pointer-events:none;background:linear-gradient(135deg,rgba(46,213,115,.95),rgba(0,168,255,.85));box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 10px 26px rgba(46,213,115,.35)}
 .btn.done .wave{bottom:-130%;transition:none}
@@ -177,7 +177,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     id: { dl:'Unduh', starting:'Memulai unduhan...', started:'Unduhan dimulai', pick:'Pilih file pack', size:'Ukuran', ver:'Versi', mc:'Minecraft', by:'oleh',
           local:'Diunduh langsung dari server FaizCraftMC.', trusted:'Sumber dikenal:', unknown:'Link menuju situs luar. Pastikan kamu percaya pada sumbernya:',
           how:'Cara pasang', s1:'Unduh file pack di atas.', s2:'Buka file .mcaddon / .mcpack / .mcworld. Minecraft akan mengimpornya otomatis.', s3:'Aktifkan pack di pengaturan dunia (Behavior Pack atau Resource Pack), lalu masuk ke dunia.',
-          unavailable:'File belum tersedia', missing:'File tidak ditemukan di server', avail:'Tersedia', checking:'Memeriksa...',
+          failed:'Gagal mengunduh. Coba lagi.', unavailable:'File belum tersedia', missing:'File tidak ditemukan di server', avail:'Tersedia', checking:'Memeriksa...',
           missingNote:'File pack belum ada di server. Admin: upload file ke folder files/ dengan nama persis:',
           errT:'Link tidak valid', errD:'Halaman unduhan ini tidak punya data pack yang benar. Minta link baru ke admin, atau kembali ke beranda.',
           nfT:'Pack tidak ditemukan', nfD:'Tidak ada pack dengan nama ini. Periksa lagi link-nya, atau minta link baru ke admin.', home:'Ke beranda', foot:'Marketplace addon Minecraft', copied:'Link disalin', copy:'Salin link',
@@ -185,7 +185,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     en: { dl:'Download', starting:'Starting download...', started:'Download started', pick:'Choose a pack file', size:'Size', ver:'Version', mc:'Minecraft', by:'by',
           local:'Downloaded directly from the FaizCraftMC server.', trusted:'Known source:', unknown:'This link goes to an outside site. Make sure you trust the source:',
           how:'How to install', s1:'Download the pack file above.', s2:'Open the .mcaddon / .mcpack / .mcworld file. Minecraft will import it automatically.', s3:'Enable the pack in the world settings (Behavior Pack or Resource Pack), then enter the world.',
-          unavailable:'File not available yet', missing:'File not found on server', avail:'Available', checking:'Checking...',
+          failed:'Download failed. Please try again.', unavailable:'File not available yet', missing:'File not found on server', avail:'Available', checking:'Checking...',
           missingNote:'The pack file is not on the server yet. Admin: upload the file to the files/ folder with this exact name:',
           errT:'Invalid link', errD:'This download page has no valid pack data. Ask the admin for a new link, or go back home.',
           nfT:'Pack not found', nfD:'There is no pack with this name. Check the link again, or ask the admin for a new one.', home:'Go home', foot:'Minecraft addon marketplace', copied:'Link copied', copy:'Copy link',
@@ -223,14 +223,22 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     if (host === location.hostname) return true;
     return KNOWN_HOSTS.some(function (h) { return host === h || host.slice(-h.length - 1) === '.' + h; });
   }
+  function fnameOf(f) { return f.st ? f.st.fn : fileName(f.u); }
   function fileName(url) { try { return decodeURIComponent(url.href.split(/[?#]/)[0].split('/').pop() || ''); } catch (e) { return ''; } }
   function extIcon(url) { return /\.(mcaddon|mcpack|mcworld|mctemplate|zip|rar|7z)$/.test(url.href.split(/[?#]/)[0].toLowerCase()) ? 'fa-file-zipper' : 'fa-file-arrow-down'; }
 
   // ubah data mentah (dari link panjang atau berkas json) menjadi data bersih
-  function normalize(raw) {
+  function normalize(raw, slug) {
     if (!raw || typeof raw !== 'object') return null;
     var files = (Array.isArray(raw.f) ? raw.f : []).slice(0, 20).map(function (f) {
-      var u = safeUrl(f && f.u);
+      if (!f) return null;
+      if (f.fid && slug && /^[A-Za-z0-9]{4,40}$/.test(String(f.fid))) {
+        var cn = parseInt(f.cn, 10), z = parseInt(f.z, 10) || 0;
+        if (!(cn >= 1 && cn <= 400)) return null;
+        var fn = str(f.fn, 120).replace(/[\\\/:*?"<>|]+/g, '-') || 'pack.mcaddon';
+        return { l: str(f.l, 80), s: str(f.s, 30) || (z ? fmtBytes(z) : ''), u: { href: '#', host: 'FaizCraftMC', local: true, stored: true }, st: { fid: String(f.fid), fn: fn, z: z, cn: cn, slug: slug } };
+      }
+      var u = safeUrl(f.u);
       return u ? { l: str(f.l, 80), s: str(f.s, 30), u: u } : null;
     }).filter(Boolean);
     if (!files.length) return null;
@@ -260,6 +268,12 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
 
   // 1) berkas data packs/<nama>.json  2) tebak file files/<nama>.mcaddon dst.
   function loadBySlug(slug) {
+    return getDb().then(function (db) { return db.collection('packs').doc(slug).get(); })
+      .then(function (snap) { return snap.exists ? normalize(snap.data(), slug) : null; })
+      .catch(function () { return null; })
+      .then(function (d) { return d || loadFromRepo(slug); });
+  }
+  function loadFromRepo(slug) {
     return fetch('/packs/' + encodeURIComponent(slug) + '.json', { cache: 'no-store' }).then(function (r) {
       var ct = (r.headers.get('content-type') || '').toLowerCase();
       if (r.ok && ct.indexOf('text/html') === -1) return r.json().then(normalize);
@@ -277,6 +291,51 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
         }).catch(next);
       }
       return next();
+    });
+  }
+
+  /* ---------- Firebase (dimuat saat dibutuhkan) ---------- */
+  var dbP = null;
+  function loadScript(src) {
+    return new Promise(function (ok, fail) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = function () { fail(new Error('script')); }; document.head.appendChild(s); });
+  }
+  function getDb() {
+    if (dbP) return dbP;
+    dbP = loadScript('https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js')
+      .then(function () { return loadScript('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js'); })
+      .then(function () { return fetch('/api/config', { cache: 'no-store' }); })
+      .then(function (r) { return r.json(); })
+      .then(function (c) { if (!firebase.apps.length) firebase.initializeApp(c.firebase); return firebase.firestore(); });
+    dbP.catch(function () { dbP = null; });
+    return dbP;
+  }
+  function b64ToBytes(b64) {
+    var bin = atob(b64), out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+  function saveBlob(blob, name) {
+    var url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = name; a.style.display = 'none'; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 60000);
+  }
+  // ambil semua potongan file dari Firestore (4 sekaligus), lalu rakit menjadi satu file
+  function downloadStored(file, onProgress) {
+    var st = file.st;
+    return getDb().then(function (db) {
+      var col = db.collection('packs').doc(st.slug).collection('chunks'), parts = new Array(st.cn), done = 0, next = 0;
+      return new Promise(function (resolve, reject) {
+        function pump() {
+          if (next >= st.cn) return;
+          var i = next++;
+          col.doc(st.fid + '_' + i).get().then(function (snap) {
+            if (!snap.exists) throw new Error('chunk ' + i);
+            parts[i] = b64ToBytes(snap.data().d); done++; onProgress(done / st.cn);
+            if (done >= st.cn) resolve(); else pump();
+          }).catch(reject);
+        }
+        for (var k = 0; k < Math.min(4, st.cn); k++) pump();
+      }).then(function () { saveBlob(new Blob(parts, { type: 'application/octet-stream' }), st.fn); });
     });
   }
 
@@ -299,6 +358,22 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     if (!file.u.local) a.target = '_blank';
     var wave = el('span', 'wave'), lbl = el('span', 'lbl'), ic = icon('fa-download'), tx = el('span', null, t.dl);
     lbl.appendChild(ic); lbl.appendChild(tx); a.appendChild(wave); a.appendChild(lbl);
+    function reset() { a.classList.remove('busy', 'done', 'work'); wave.style.cssText = ''; ic.className = 'fas fa-download'; tx.textContent = t.dl; }
+    if (file.st) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (a.classList.contains('work') || a.classList.contains('done')) return;
+        a.classList.add('work'); ic.className = 'fas fa-circle-notch spin'; tx.textContent = t.starting;
+        wave.style.transition = 'bottom .25s linear'; wave.style.bottom = '-130%';
+        downloadStored(file, function (p) { var pc = Math.round(p * 100); tx.textContent = pc + '%'; wave.style.bottom = (-130 + 125 * p) + '%'; })
+          .then(function () {
+            a.classList.remove('work'); a.classList.add('done'); wave.style.cssText = ''; ic.className = 'fas fa-circle-check'; tx.textContent = t.started;
+            setTimeout(reset, 4200);
+          })
+          .catch(function () { reset(); toast(T[lang].failed); });
+      });
+      return a;
+    }
     a.addEventListener('click', function () {
       a.classList.add('busy'); ic.className = 'fas fa-circle-notch spin'; tx.textContent = t.starting;
       setTimeout(function () { a.classList.remove('busy'); a.classList.add('done'); ic.className = 'fas fa-circle-check'; tx.textContent = t.started; }, 1900);
@@ -397,9 +472,9 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
       var files = el('div', 'files'); files.appendChild(el('h2', null, t.pick));
       data.f.forEach(function (f, i) {
         var row = el('div', 'frow');
-        var fi = el('div', 'ficon'); fi.appendChild(icon(extIcon(f.u))); row.appendChild(fi);
+        var fi = el('div', 'ficon'); fi.appendChild(icon(f.st ? 'fa-file-zipper' : extIcon(f.u))); row.appendChild(fi);
         var tx = el('div', 'ftxt');
-        tx.appendChild(el('b', null, f.l || fileName(f.u) || ('File ' + (i + 1))));
+        tx.appendChild(el('b', null, f.l || fnameOf(f) || ('File ' + (i + 1))));
         var meta = el('span');
         if (f.u.local) { var dot = el('i', 'dot' + (avail[i] === 'ok' ? ' ok' : avail[i] === 'missing' ? ' bad' : '')); meta.appendChild(dot); }
         meta.appendChild(document.createTextNode([f.s, f.u.host].filter(Boolean).join('  \u00b7  '))); tx.appendChild(meta);
@@ -416,7 +491,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
       else if (isKnown(f.u.host)) info.appendChild(note('ok', 'fa-circle-check', t.trusted, f.u.host));
       else info.appendChild(note('warn', 'fa-triangle-exclamation', t.unknown, f.u.host));
     });
-    data.f.forEach(function (f, i) { if (avail[i] === 'missing') info.appendChild(note('bad', 'fa-circle-exclamation', t.missingNote, null, fileName(f.u) || f.u.href)); });
+    data.f.forEach(function (f, i) { if (avail[i] === 'missing') info.appendChild(note('bad', 'fa-circle-exclamation', t.missingNote, null, fnameOf(f) || f.u.href)); });
 
     var how = el('details', 'how');
     var sm = el('summary'); sm.appendChild(icon('fa-circle-info')); sm.appendChild(document.createTextNode(t.how)); how.appendChild(sm);
@@ -460,7 +535,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
   function checkFiles() {
     avail = data.f.map(function () { return 'unknown'; });
     return Promise.all(data.f.map(function (f, i) {
-      if (!f.u.local) return null;
+      if (!f.u.local || f.st) { if (f.st) avail[i] = 'ok'; return null; }
       return fetchOk(f.u.href).then(function (r) {
         avail[i] = r.ok ? 'ok' : 'missing';
         if (r.ok && r.size && !f.s) f.s = fmtBytes(r.size);
