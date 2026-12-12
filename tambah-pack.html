@@ -84,6 +84,12 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
 .linkbox input{font-size:.75rem}
 .steps{margin:.2rem 0 0 1.1rem;font-size:.78rem;line-height:1.7;color:var(--dim)}
 .steps b{color:#fff;font-weight:600}
+.vnote{display:none;align-items:flex-start;gap:.6rem;margin:.2rem 0 .9rem;padding:.65rem .8rem;border-radius:16px;font-size:.76rem;line-height:1.5;border:1px solid}
+.vnote i{margin-top:.15rem}
+.vnote.ok,.vnote.bad,.vnote.wait{display:flex}
+.vnote.ok{color:#8ff0b3;background:rgba(46,213,115,.1);border-color:rgba(46,213,115,.3)}
+.vnote.bad{color:#ffb3ba;background:rgba(255,71,87,.12);border-color:rgba(255,71,87,.4)}
+.vnote.wait{color:var(--dim);background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.15)}
 .more{margin-top:1rem;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);padding:.2rem .9rem .5rem}
 .more summary{cursor:pointer;padding:.6rem 0;font-size:.78rem;font-weight:600;color:var(--dim)}
 .err{display:none;margin-top:.9rem;padding:.7rem .9rem;border-radius:16px;font-size:.78rem;line-height:1.5;color:#ffb3ba;background:rgba(255,71,87,.12);border:1px solid rgba(255,71,87,.4)}
@@ -171,6 +177,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
       <input id="out" readonly aria-label="Link download">
       <button class="btn sm" type="button" id="copyBtn"><i class="fas fa-copy"></i> Salin</button>
     </div>
+    <div class="vnote" id="verify"></div>
     <div class="row-actions">
       <a class="btn ghost sm" id="openBtn" href="#" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square"></i> Buka halaman download</a>
     </div>
@@ -226,14 +233,53 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
   function safeName(n) { return n.replace(/[\\\/:*?"<>|]+/g, '-').replace(/\s+/g, '-'); }
 
   /* ---------- Firebase ---------- */
-  var dbP = null;
+  var dbP = null, cfg = null;
   function getDb() {
     if (dbP) return dbP;
     if (typeof firebase === 'undefined') return Promise.reject(new Error('Firebase tidak termuat. Periksa koneksi internet.'));
     dbP = fetch('/api/config', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('Gagal membaca /api/config'); return r.json(); })
-      .then(function (c) { if (!firebase.apps.length) firebase.initializeApp(c.firebase); return firebase.firestore(); });
+      .then(function (c) { cfg = c.firebase; if (!firebase.apps.length) firebase.initializeApp(c.firebase); return firebase.firestore(); });
     dbP.catch(function () { dbP = null; });
     return dbP;
+  }
+
+  /* ---------- tes baca publik: membaca data persis seperti pengunjung (tanpa login) ---------- */
+  function fromFs(v) {
+    if (!v) return null;
+    if ('stringValue' in v) return v.stringValue;
+    if ('integerValue' in v) return parseInt(v.integerValue, 10);
+    if ('doubleValue' in v) return v.doubleValue;
+    if ('booleanValue' in v) return v.booleanValue;
+    if (v.mapValue) return fieldsToObj(v.mapValue.fields || {});
+    if (v.arrayValue) return (v.arrayValue.values || []).map(fromFs);
+    return null;
+  }
+  function fieldsToObj(f) { var o = {}; Object.keys(f).forEach(function (k) { o[k] = fromFs(f[k]); }); return o; }
+  function restGet(path) {
+    var url = 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(cfg.projectId) + '/databases/(default)/documents/' + path + '?key=' + encodeURIComponent(cfg.apiKey);
+    return fetch(url).then(function (r) {
+      if (r.status === 404) return null;
+      if (!r.ok) { var e = new Error('HTTP ' + r.status); e.code = (r.status === 401 || r.status === 403) ? 'permission-denied' : 'http-' + r.status; throw e; }
+      return r.json().then(function (j) { return fieldsToObj(j.fields || {}); });
+    });
+  }
+  function setVerify(kind, html) { var v = $('verify'); v.className = 'vnote ' + kind; v.textContent = ''; v.appendChild(el('i', 'fas ' + (kind === 'ok' ? 'fa-circle-check' : kind === 'bad' ? 'fa-circle-exclamation' : 'fa-circle-notch fa-spin'))); v.appendChild(el('span', null, html)); }
+  function runVerify(slug, meta) {
+    var stored = meta.f.filter(function (f) { return f.fid; });
+    if (!stored.length) { setVerify('ok', 'Pack memakai link eksternal: file dibuka langsung dari link itu saat pengunjung menekan Unduh.'); return; }
+    setVerify('wait', 'Menguji unduhan seperti pengunjung...');
+    var reads = [];
+    stored.forEach(function (f) { var ix = {}; ix[0] = 1; ix[f.cn - 1] = 1; Object.keys(ix).forEach(function (i) { var rp = restGet('packs/' + slug + '/chunks/' + f.fid + '_' + i); rp.catch(function () {}); reads.push(rp); }); });
+    restGet('packs/' + slug).then(function (d) {
+      if (!d) throw new Error('data pack tidak terbaca');
+      return Promise.all(reads);
+    }).then(function (rs) {
+      if (rs.some(function (r) { return !r || typeof r.d !== 'string'; })) throw new Error('potongan file tidak terbaca');
+      setVerify('ok', 'Tes unduhan berhasil: data dan potongan file terbaca publik. Link siap dibagikan.');
+    }).catch(function (e) {
+      if (e && e.code === 'permission-denied') { setVerify('bad', 'Tes GAGAL: pengunjung tidak diizinkan membaca file. Pasang aturan Firestore di kotak kuning di atas lalu tekan Upload & buat link lagi.'); showRules(true); }
+      else setVerify('bad', 'Tes unduhan gagal: ' + ((e && e.message) || 'tidak diketahui') + '. Coba tekan Upload & buat link sekali lagi.');
+    });
   }
 
   /* ---------- baris file ---------- */
@@ -400,7 +446,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
         ['v','mc','c','img','desc'].forEach(function (k) { if (meta[k]) p[k] = meta[k]; });
         $('outLong').value = base + '/download.html?d=' + b64url(JSON.stringify(p));
       }
-      $('result').classList.add('show'); renderRows(); saveDraft();
+      $('result').classList.add('show'); renderRows(); saveDraft(); runVerify(slug, meta);
       $('result').scrollIntoView({ behavior: 'smooth', block: 'center' });
       var h = load(HIST, []).filter(function (x) { return x.slug !== slug; });
       h.unshift({ n: d.n, t: d.t, slug: slug, link: link, ts: Date.now(), data: collect() });
