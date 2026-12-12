@@ -238,7 +238,12 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
     if (dbP) return dbP;
     if (typeof firebase === 'undefined') return Promise.reject(new Error('Firebase tidak termuat. Periksa koneksi internet.'));
     dbP = fetch('/api/config', { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('Gagal membaca /api/config'); return r.json(); })
-      .then(function (c) { cfg = c.firebase; if (!firebase.apps.length) firebase.initializeApp(c.firebase); return firebase.firestore(); });
+      .then(function (c) {
+        cfg = c.firebase; if (!firebase.apps.length) firebase.initializeApp(c.firebase);
+        var db = firebase.firestore();
+        try { db.settings({ experimentalAutoDetectLongPolling: true, merge: true }); } catch (e) {}
+        return db;
+      });
     dbP.catch(function () { dbP = null; });
     return dbP;
   }

@@ -188,6 +188,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .spbtn[disabled]{opacity:.7;cursor:default;pointer-events:none}
 .getbody .note{margin-top:.7rem}
+.diag{display:none;margin-top:.6rem;padding:.6rem .7rem;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.15);color:#fff;font:500 .62rem/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}
 .savelink{color:#fff;font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
 .sd{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.25);transition:all .25s}
 .sd.on{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent;box-shadow:0 0 10px rgba(255,71,87,.8)}
@@ -234,7 +235,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
           local:'Diunduh langsung dari server FaizCraftMC.', trusted:'Sumber dikenal:', unknown:'Link menuju situs luar. Pastikan kamu percaya pada sumbernya:',
           how:'Cara pasang', s1:'Unduh file pack di atas.', s2:'Buka file .mcaddon / .mcpack / .mcworld. Minecraft akan mengimpornya otomatis.', s3:'Aktifkan pack di pengaturan dunia (Behavior Pack atau Resource Pack), lalu masuk ke dunia.',
           getTitle:'Unduh', adLabel:'Iklan', spT:'Buka kunci unduhan', spD:'Klik tombol sponsor di bawah 5 kali. Setiap klik membuka link sponsor (iklan) di tab baru. Setelah 5 kali, tombol unduh terbuka.', spBtn:'Buka sponsor', spDone:'Terbuka', spOkT:'Unduhan terbuka', spOkD:'Terima kasih sudah mendukung! Silakan unduh pack-nya.', spThanks:'Terima kasih! Tombol unduh terbuka', locked:'Terkunci', needUnlock:'Klik tombol sponsor 5 kali dulu untuk membuka unduhan', nfiles:'file',
-          failed:'Gagal mengunduh. Coba lagi.', saveHint:'Unduhan selesai. Jika file belum tersimpan, ketuk:', saveBtn:'Simpan', inapp:'Kamu membuka halaman ini dari dalam aplikasi (TikTok/Instagram/dll). Unduhan sering diblokir di sini. Jika gagal, buka link ini di Chrome atau Safari.', copyLinkBtn:'Salin link', unavailable:'File belum tersedia', missing:'File tidak ditemukan di server', avail:'Tersedia', checking:'Memeriksa...',
+          diagBtn:'Diagnosa', failed:'Gagal mengunduh. Coba lagi.', saveHint:'Unduhan selesai. Jika file belum tersimpan, ketuk:', saveBtn:'Simpan', inapp:'Kamu membuka halaman ini dari dalam aplikasi (TikTok/Instagram/dll). Unduhan sering diblokir di sini. Jika gagal, buka link ini di Chrome atau Safari.', copyLinkBtn:'Salin link', unavailable:'File belum tersedia', missing:'File tidak ditemukan di server', avail:'Tersedia', checking:'Memeriksa...',
           missingNote:'File pack belum ada di server. Admin: upload file ke folder files/ dengan nama persis:',
           denyT:'Pack tidak bisa dibuka', denyD:'Server menolak membaca data pack ini. Admin: periksa aturan Firestore (koleksi packs harus boleh dibaca publik), lalu coba lagi.', errT:'Link tidak valid', errD:'Halaman unduhan ini tidak punya data pack yang benar. Minta link baru ke admin, atau kembali ke beranda.',
           nfT:'Pack tidak ditemukan', nfD:'Tidak ada pack dengan nama ini. Periksa lagi link-nya, atau minta link baru ke admin.', home:'Ke beranda', foot:'Marketplace addon Minecraft', copied:'Link disalin', copy:'Salin link',
@@ -243,7 +244,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
           local:'Downloaded directly from the FaizCraftMC server.', trusted:'Known source:', unknown:'This link goes to an outside site. Make sure you trust the source:',
           how:'How to install', s1:'Download the pack file above.', s2:'Open the .mcaddon / .mcpack / .mcworld file. Minecraft will import it automatically.', s3:'Enable the pack in the world settings (Behavior Pack or Resource Pack), then enter the world.',
           getTitle:'Download', adLabel:'Advertisement', spT:'Unlock the download', spD:'Tap the sponsor button below 5 times. Each tap opens a sponsor link (ad) in a new tab. After 5 taps, the download button unlocks.', spBtn:'Open sponsor', spDone:'Unlocked', spOkT:'Download unlocked', spOkD:'Thanks for your support! You can download the pack now.', spThanks:'Thanks! Download unlocked', locked:'Locked', needUnlock:'Tap the sponsor button 5 times first to unlock the download', nfiles:'files',
-          failed:'Download failed. Please try again.', saveHint:'Download finished. If the file was not saved, tap:', saveBtn:'Save', inapp:'You are viewing this page inside an app (TikTok/Instagram/etc). Downloads are often blocked here. If it fails, open this link in Chrome or Safari.', copyLinkBtn:'Copy link', unavailable:'File not available yet', missing:'File not found on server', avail:'Available', checking:'Checking...',
+          diagBtn:'Diagnose', failed:'Download failed. Please try again.', saveHint:'Download finished. If the file was not saved, tap:', saveBtn:'Save', inapp:'You are viewing this page inside an app (TikTok/Instagram/etc). Downloads are often blocked here. If it fails, open this link in Chrome or Safari.', copyLinkBtn:'Copy link', unavailable:'File not available yet', missing:'File not found on server', avail:'Available', checking:'Checking...',
           missingNote:'The pack file is not on the server yet. Admin: upload the file to the files/ folder with this exact name:',
           denyT:'This pack cannot be opened', denyD:'The server refused to read this pack. Admin: check the Firestore rules (the packs collection must be publicly readable), then try again.', errT:'Invalid link', errD:'This download page has no valid pack data. Ask the admin for a new link, or go back home.',
           nfT:'Pack not found', nfD:'There is no pack with this name. Check the link again, or ask the admin for a new one.', home:'Go home', foot:'Minecraft addon marketplace', copied:'Link copied', copy:'Copy link',
@@ -312,7 +313,7 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     if (p) return slugify(p);
     var m = location.pathname.match(/\/download\/([^\/]+)\/?$/);
     if (m) { try { return slugify(decodeURIComponent(m[1])); } catch (e) {} }
-    var raw = location.search.slice(1);
+    var raw = location.search.slice(1).split('&')[0];
     if (raw && raw.indexOf('=') === -1) { try { return slugify(decodeURIComponent(raw)); } catch (e) {} }
     return '';
   }
@@ -363,7 +364,12 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
       .then(function () { return loadScript('https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js'); })
       .then(function () { return fetch('/api/config', { cache: 'no-store' }); })
       .then(function (r) { return r.json(); })
-      .then(function (c) { if (!firebase.apps.length) firebase.initializeApp(c.firebase); return firebase.firestore(); });
+      .then(function (c) {
+        if (!firebase.apps.length) firebase.initializeApp(c.firebase);
+        var db = firebase.firestore();
+        try { db.settings({ experimentalAutoDetectLongPolling: true, merge: true }); } catch (e) {}
+        return db;
+      });
     dbP.catch(function () { dbP = null; });
     return dbP;
   }
@@ -396,11 +402,20 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
       });
     });
   }
-  // baca satu dokumen: REST dulu, kalau jaringan bermasalah baru SDK. Mengembalikan null bila dokumen tidak ada.
+  // baca satu dokumen: SDK Firebase dulu (cara yang sama dengan index.html), kalau gagal baru REST. null = dokumen tidak ada.
+  function withTimeout(p, ms) { return new Promise(function (res, rej) { var t = setTimeout(function () { var e = new Error('timeout'); e.code = 'timeout'; rej(e); }, ms); p.then(function (v) { clearTimeout(t); res(v); }, function (e) { clearTimeout(t); rej(e); }); }); }
+  function sdkGet(path) {
+    return withTimeout(getDb().then(function (db) { return db.doc(path).get(); }), 25000).then(function (snap) { return snap.exists ? snap.data() : null; });
+  }
   function readDoc(path) {
-    return restGet(path).catch(function (e) {
-      if (e && e.code === 'permission-denied') throw e;
-      return getDb().then(function (db) { return db.doc(path).get(); }).then(function (snap) { return snap.exists ? snap.data() : null; });
+    return sdkGet(path).catch(function (e1) {
+      if (e1 && e1.code === 'permission-denied') throw e1;
+      return restGet(path).catch(function (e2) {
+        if (e2 && e2.code === 'permission-denied') throw e2;
+        var e = new Error(((e2 && e2.message) || 'gagal') + ' | sdk: ' + ((e1 && (e1.code || e1.message)) || '?'));
+        e.code = (e2 && e2.code) || (e1 && e1.code) || 'read-failed';
+        throw e;
+      });
     });
   }
   function b64ToBytes(b64) {
@@ -441,6 +456,26 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
       var blob = new Blob(parts, { type: 'application/octet-stream' });
       return saveBlob(blob, st.fn);
     });
+  }
+
+  /* ---------- diagnosa koneksi (muncul saat unduhan gagal, atau buka dengan &debug=1) ---------- */
+  function runDiag(slug, fid, out) {
+    var lines = [];
+    function log(x) { lines.push(x); out.textContent = lines.join('\n'); }
+    function tryStep(label, fn) {
+      var t0 = Date.now();
+      return fn().then(function (r) { log('[OK]    ' + label + (r ? ' - ' + r : '') + ' (' + (Date.now() - t0) + ' ms)'); }, function (e) { log('[GAGAL] ' + label + ' - ' + ((e && (e.code ? e.code + ': ' : '') + e.message) || e)); });
+    }
+    log('Halaman : ' + location.origin + (slug ? '  pack=' + slug : ''));
+    log('Browser : ' + (navigator.userAgent || '').slice(0, 110));
+    log('Blob/URL: ' + (typeof Blob !== 'undefined' && !!URL.createObjectURL ? 'ada' : 'TIDAK ADA') + ', aman(https): ' + window.isSecureContext);
+    return tryStep('/api/config', function () { return getCfg().then(function (c) { return 'project ' + c.projectId + ', domain ' + c.authDomain; }); })
+      .then(function () { return tryStep('SDK Firebase dimuat', function () { return getDb().then(function () { return 'siap'; }); }); })
+      .then(function () { return tryStep('SDK baca packs/' + slug, function () { return sdkGet('packs/' + slug).then(function (d) { return d ? 'ada, ' + (d.f || []).length + ' file' : 'TIDAK ADA'; }); }); })
+      .then(function () { return tryStep('REST baca packs/' + slug, function () { return restGet('packs/' + slug).then(function (d) { return d ? 'ada' : 'TIDAK ADA'; }); }); })
+      .then(function () { if (!fid) return; return tryStep('SDK baca potongan 0', function () { return sdkGet('packs/' + slug + '/chunks/' + fid + '_0').then(function (d) { return d && d.d ? Math.round(d.d.length / 1024) + ' KB' : 'TIDAK ADA'; }); }); })
+      .then(function () { if (!fid) return; return tryStep('REST baca potongan 0', function () { return restGet('packs/' + slug + '/chunks/' + fid + '_0').then(function (d) { return d && d.d ? Math.round(d.d.length / 1024) + ' KB' : 'TIDAK ADA'; }); }); })
+      .then(function () { log('Selesai. Salin atau foto hasil ini lalu kirim ke admin.'); });
   }
 
   /* ---------- DOM ---------- */
@@ -520,7 +555,11 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
             reset();
             var why = (err && (err.code || err.message)) || '';
             toast(T[lang].failed);
-            if (failRef) { failRef.textContent = ''; failRef.appendChild(icon('fa-circle-exclamation')); var d = el('div'); d.appendChild(document.createTextNode(T[lang].failed + ' ')); if (why) d.appendChild(el('code', null, String(why).slice(0, 160))); failRef.appendChild(d); failRef.style.display = 'flex'; }
+            if (failRef) { failRef.textContent = ''; failRef.appendChild(icon('fa-circle-exclamation')); var d = el('div'); d.appendChild(document.createTextNode(T[lang].failed + ' ')); if (why) d.appendChild(el('code', null, String(why).slice(0, 160))); failRef.appendChild(d);
+              var db2 = el('button', 'savelink', T[lang].diagBtn); db2.type = 'button'; db2.style.cssText = 'background:none;border:0;cursor:pointer;font:inherit;margin-left:.5rem';
+              var pre = el('pre', 'diag');
+              db2.addEventListener('click', function () { db2.disabled = true; pre.style.display = 'block'; pre.textContent = '...'; runDiag(file.st.slug, file.st.fid, pre); });
+              d.appendChild(db2); d.appendChild(pre); failRef.style.display = 'flex'; }
           });
       });
       return a;
@@ -589,7 +628,14 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     box.appendChild(el('h1', null, notFound ? (loadErr === 'permission-denied' ? t.denyT : t.nfT) : t.errT));
     box.appendChild(el('p', null, notFound ? (loadErr === 'permission-denied' ? t.denyD : t.nfD) : t.errD));
     var a = el('a', 'btn'); a.href = '/'; var l = el('span', 'lbl'); l.appendChild(icon('fa-house')); l.appendChild(el('span', null, t.home)); a.appendChild(l);
-    box.appendChild(a); app.appendChild(box);
+    box.appendChild(a);
+    if (notFound && slugReq) {
+      var dg = el('button', 'savelink', t.diagBtn); dg.type = 'button'; dg.style.cssText = 'display:block;margin:1rem auto 0;background:none;border:0;cursor:pointer;font:inherit;font-size:.8rem';
+      var pre = el('pre', 'diag');
+      dg.addEventListener('click', function () { dg.disabled = true; pre.style.display = 'block'; pre.textContent = '...'; runDiag(slugReq, '', pre); });
+      box.appendChild(dg); box.appendChild(pre);
+    }
+    app.appendChild(box);
     document.title = (notFound ? t.nfT : t.errT) + ' - FaizCraftMC Marketplace'; sheen();
   }
 
@@ -764,7 +810,13 @@ h1{font-size:1.7rem;line-height:1.18;font-weight:800;letter-spacing:.2px;word-br
     start = loadBySlug(slugReq).then(function (d) { data = d; state = d ? 'ok' : 'notfound'; return d ? checkFiles() : null; });
   } else { state = 'invalid'; start = Promise.resolve(); }
 
-  start.then(function () { if (state === 'loading') state = data ? 'ok' : 'invalid'; render(); });
+  start.then(function () {
+    if (state === 'loading') state = data ? 'ok' : 'invalid'; render();
+    if (q.get('debug') && (data || slugReq)) {
+      var st0 = data ? (data.f.filter(function (f) { return f.st; })[0] || {}).st : null, pre = el('pre', 'diag'); pre.style.display = 'block'; pre.style.margin = '12px 20px';
+      app2.appendChild(pre); runDiag(st0 ? st0.slug : slugReq, st0 ? st0.fid : '', pre);
+    }
+  });
 })();
 </script>
 </body>
