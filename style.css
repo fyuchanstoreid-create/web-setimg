@@ -386,7 +386,7 @@ body.detail-open { overflow: hidden; position: fixed; width: 100%; height: 100%;
    🔥 GRADIENT TEXT - STATIS (DIAM) TIDAK BERGERAK
    ============================================================ */
 .gradient-text { 
-    background: linear-gradient(135deg, #fe5e6b 0%, #ffb3b8 50%, #ff8a93 100%);
+    background: linear-gradient(135deg,#ffd6dc 0%,#fbaab5 50%,#f26d80 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -1601,4 +1601,4 @@ html:has(#feedbackModal.show) body, html:has(#tutorialModal.show) body { overflo
 body{background:#000}
 .bg-animation{background:linear-gradient(135deg,#000 0%,#0d0506 30%,#050505 55%,#120708 80%,#000 100%);background-size:400% 400%;animation:gradientBG 15s ease infinite}
 .bg-animation::before{background:radial-gradient(circle at 20% 40%,rgba(254,94,107,.08),transparent 60%)}
-.gradient-text{background:linear-gradient(135deg,#fe5e6b 0%,#ffb3b8 55%,#e8180f 100%);-webkit-background-clip:text;background-clip:text}
+.gradient-text{background:linear-gradient(135deg,#ffd6dc 0%,#fbaab5 50%,#f26d80 100%);-webkit-background-clip:text;background-clip:text}
