@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <meta name="theme-color" content="#fee5e6">
+    <meta name="theme-color" content="#000000">
     <meta name="author" content="FaizCraftMC">
     <meta name="copyright" content="FaizCraftMC 2026">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
@@ -1172,7 +1172,7 @@ function renderItems() {
             ? `<span class="creator-display">by ${safeEscape(item.creator)}</span>` 
             : '';
         
-        const pinnedBadge = item.pinned ? '<span style="background:#6c090f;color:#fff;font-size:0.5rem;padding:0.1rem 0.5rem;border-radius:30px;font-weight:700;margin-left:0.5rem;">📌</span>' : '';
+        const pinnedBadge = item.pinned ? '<span style="background:#ff8a93;color:#050505;font-size:0.5rem;padding:0.1rem 0.5rem;border-radius:30px;font-weight:700;margin-left:0.5rem;">📌</span>' : '';
         const newBadge = item.isNew ? '<span style="background:#e8180f;color:white;font-size:0.5rem;padding:0.1rem 0.5rem;border-radius:30px;font-weight:700;margin-left:0.5rem;">NEW</span>' : '';
         
         return `<div class="card" data-id="${safeEscape(item.id)}">
