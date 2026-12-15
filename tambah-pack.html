@@ -11,7 +11,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <style>
-:root{--bg:#0a0c15;--ink:#fff;--dim:rgba(255,255,255,.66);--acc:#ff4757;--acc2:#ffa502;--cy:#00a8ff;--pu:#8e5cff;--ok:#2ed573}
+:root{--bg:#0a0c15;--ink:#fff;--dim:rgba(255,255,255,.66);--acc:#ff4757;--acc2:#fbaab5;--cy:#00a8ff;--pu:#8e5cff;--ok:#2ed573}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{min-height:100vh;min-height:100dvh;font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
@@ -28,7 +28,7 @@ a{color:inherit}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
 .brand img{width:40px;height:40px;border-radius:12px;object-fit:cover}
 .brand span{display:flex;flex-direction:column;line-height:1.1}
-.brand b{font-size:1.15rem;font-weight:800;letter-spacing:1.5px;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand b{font-size:1.15rem;font-weight:800;letter-spacing:1.5px;background:linear-gradient(135deg,#ffd6dc 0%,#fbaab5 50%,#f26d80 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .brand small{font-size:.58rem;font-weight:700;letter-spacing:4px}
 .pill{display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .95rem;border-radius:50px;font:600 .75rem 'Poppins',sans-serif;color:#fff;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);transition:background .25s}
 .pill:hover{background:rgba(255,255,255,.16)}
@@ -40,7 +40,7 @@ a{color:inherit}
 .sub{font-size:.8rem;line-height:1.55;color:var(--dim);margin-bottom:1.1rem}
 .sub b{color:#fff;font-weight:600}
 .hero h1{font-size:1.6rem;font-weight:800;line-height:1.2}
-.hero h1 span{background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{background:linear-gradient(135deg,#ffd6dc 0%,#fbaab5 50%,#f26d80 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
 .f{display:flex;flex-direction:column;gap:.35rem;min-width:0}
 .f.full{grid-column:1/-1}
@@ -76,7 +76,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
 .prog{display:none;margin-top:1rem}
 .prog.show{display:block}
 .pbar{height:12px;border-radius:50px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);overflow:hidden}
-.pbar i{display:block;height:100%;width:0;border-radius:50px;background:linear-gradient(90deg,var(--acc),var(--acc2));box-shadow:0 0 14px rgba(255,71,87,.6);transition:width .25s}
+.pbar i{display:block;height:100%;width:0;border-radius:50px;background:linear-gradient(90deg,#fbaab5,#f26d80);box-shadow:0 0 14px rgba(242,109,128,.6);transition:width .25s}
 .ptxt{margin-top:.45rem;font-size:.74rem;color:var(--dim);display:flex;justify-content:space-between;gap:.5rem}
 .result{display:none}
 .result.show{display:block}
@@ -84,6 +84,12 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
 .linkbox input{font-size:.75rem}
 .steps{margin:.2rem 0 0 1.1rem;font-size:.78rem;line-height:1.7;color:var(--dim)}
 .steps b{color:#fff;font-weight:600}
+.imgbox{display:flex;gap:.8rem;align-items:center;padding:.7rem;border-radius:20px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.imgprev{flex:none;width:92px;height:92px;border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:var(--dim);background:rgba(255,255,255,.07);border:1px dashed rgba(255,255,255,.25)}
+.imgprev img{width:100%;height:100%;object-fit:contain;display:block}
+.imgprev.stored{color:#8ff0b3;border-style:solid;border-color:rgba(46,213,115,.4);background:rgba(46,213,115,.08)}
+.imgside{flex:1;min-width:0;display:flex;flex-direction:column;gap:.5rem}
+@media (max-width:560px){.imgbox{flex-direction:column;align-items:stretch}.imgprev{width:100%;height:150px}}
 .vnote{display:none;align-items:flex-start;gap:.6rem;margin:.2rem 0 .9rem;padding:.65rem .8rem;border-radius:16px;font-size:.76rem;line-height:1.5;border:1px solid}
 .vnote i{margin-top:.15rem}
 .vnote.ok,.vnote.bad,.vnote.wait{display:flex}
@@ -94,9 +100,9 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
 .more summary{cursor:pointer;padding:.6rem 0;font-size:.78rem;font-weight:600;color:var(--dim)}
 .err{display:none;margin-top:.9rem;padding:.7rem .9rem;border-radius:16px;font-size:.78rem;line-height:1.5;color:#ffb3ba;background:rgba(255,71,87,.12);border:1px solid rgba(255,71,87,.4)}
 .err.show{display:block}
-.rules{display:none;margin-top:.9rem;padding:.9rem;border-radius:18px;background:rgba(255,165,2,.08);border:1px solid rgba(255,165,2,.35)}
+.rules{display:none;margin-top:.9rem;padding:.9rem;border-radius:18px;background:rgba(251,170,181,.1);border:1px solid rgba(251,170,181,.4)}
 .rules.show{display:block}
-.rules p{font-size:.76rem;line-height:1.55;color:#ffd47a;margin-bottom:.6rem}
+.rules p{font-size:.76rem;line-height:1.55;color:#ffc2ca;margin-bottom:.6rem}
 .rules textarea{font:500 .68rem/1.5 ui-monospace,Menlo,Consolas,monospace;min-height:210px;white-space:pre}
 .hist{display:flex;flex-direction:column;gap:.6rem}
 .hitem{display:flex;align-items:center;gap:.7rem;padding:.65rem .75rem;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11)}
@@ -138,7 +144,20 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
       <div class="f"><label for="c">Pembuat</label><input id="c" maxlength="60" placeholder="Contoh: Team Workbench" autocomplete="off"></div>
       <div class="f"><label for="v">Versi pack</label><input id="v" maxlength="30" placeholder="1.0" autocomplete="off"></div>
       <div class="f"><label for="mc">Versi Minecraft</label><input id="mc" maxlength="30" placeholder="1.21.x" autocomplete="off"></div>
-      <div class="f full"><label for="img">Link gambar (opsional)</label><input id="img" type="url" placeholder="https://..." autocomplete="off"></div>
+      <div class="f full"><label>Gambar addon (opsional)</label>
+        <div class="imgbox">
+          <div class="imgprev" id="imgprev"><i class="fas fa-image"></i></div>
+          <div class="imgside">
+            <div class="row-actions">
+              <button class="btn ghost sm" type="button" id="imgPick"><i class="fas fa-image"></i> Pilih gambar dari perangkat</button>
+              <button class="btn ghost sm" type="button" id="imgClear" hidden><i class="fas fa-xmark"></i> Hapus gambar</button>
+            </div>
+            <div class="hint" id="imgInfo">Gambar dikecilkan otomatis lalu diupload bersama pack dan tampil di halaman download.</div>
+          </div>
+        </div>
+        <input id="img" type="url" placeholder="atau tempel link gambar: https://..." autocomplete="off" style="margin-top:.5rem">
+        <input id="imgPicker" type="file" accept="image/*" hidden>
+      </div>
       <div class="f full"><label for="desc">Deskripsi (opsional)</label><textarea id="desc" maxlength="1200" placeholder="Ceritakan singkat isi addon ini..."></textarea></div>
     </div>
 
@@ -210,6 +229,8 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
   var ids = ['n','t','c','v','mc','img','desc','site'];
   var files = [];                   // {l,s,u,file,fn,z,fid,cn}
   var busy = false;
+  var imgBlob = null, imgPrev = '', imgRef = '';   // gambar baru (belum diupload), pratinjau, dan rujukan gambar yang sudah di server
+  var MAX_IMG = 560 * 1024;
   $('maxMb').textContent = MAX_MB;
 
   var RULES = "match /packs/{slug} {\n  allow read: if true;\n  allow create, update: if request.resource.data.keys().hasOnly(['n','t','v','mc','c','img','desc','f','ts']) && request.resource.data.n is string;\n  allow delete: if true;\n  match /chunks/{chunk} {\n    allow read: if true;\n    allow create, update: if request.resource.data.keys().hasOnly(['i','d']) && request.resource.data.d is string && request.resource.data.d.size() < 1000000;\n    allow delete: if true;\n  }\n}";
@@ -271,6 +292,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
   function setVerify(kind, html) { var v = $('verify'); v.className = 'vnote ' + kind; v.textContent = ''; v.appendChild(el('i', 'fas ' + (kind === 'ok' ? 'fa-circle-check' : kind === 'bad' ? 'fa-circle-exclamation' : 'fa-circle-notch fa-spin'))); v.appendChild(el('span', null, html)); }
   function runVerify(slug, meta) {
     var stored = meta.f.filter(function (f) { return f.fid; });
+    var ir = parseRef(meta.img); if (ir) stored = stored.concat([{ fid: ir.fid, cn: ir.cn }]);
     if (!stored.length) { setVerify('ok', 'Pack memakai link eksternal: file dibuka langsung dari link itu saat pengunjung menekan Unduh.'); return; }
     setVerify('wait', 'Menguji unduhan seperti pengunjung...');
     var reads = [];
@@ -286,6 +308,74 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
       else setVerify('bad', 'Tes unduhan gagal: ' + ((e && e.message) || 'tidak diketahui') + '. Coba tekan Upload & buat link sekali lagi.');
     });
   }
+
+  /* ---------- gambar addon: dikecilkan di browser lalu diupload sebagai potongan data ---------- */
+  function parseRef(sx) { var m = /^fs:([A-Za-z0-9]{4,40}):(\d{1,3}):(image\/(?:webp|jpeg|png))$/.exec(sx || ''); return m ? { fid: m[1], cn: parseInt(m[2], 10), mime: m[3] } : null; }
+  function toBlob(canvas, type, q) { return new Promise(function (res) { canvas.toBlob(res, type, q); }); }
+  function compressImage(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onerror = function () { URL.revokeObjectURL(url); reject(new Error('File bukan gambar yang valid')); };
+      im.onload = function () {
+        URL.revokeObjectURL(url);
+        var w = im.naturalWidth, h = im.naturalHeight;
+        if (!w || !h) return reject(new Error('Gambar tidak valid'));
+        var qs = [0.86, 0.78, 0.68, 0.58], tries = 0;
+        function attempt(sc, qi) {
+          var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * sc)); c.height = Math.max(1, Math.round(h * sc));
+          var ctx = c.getContext('2d'); ctx.drawImage(im, 0, 0, c.width, c.height);
+          return toBlob(c, 'image/webp', qs[qi]).then(function (b) {
+            if (b && b.type === 'image/webp') return b;
+            var c2 = document.createElement('canvas'); c2.width = c.width; c2.height = c.height;      // peramban tanpa WebP: pakai JPEG dengan latar putih
+            var x2 = c2.getContext('2d'); x2.fillStyle = '#fff'; x2.fillRect(0, 0, c2.width, c2.height); x2.drawImage(im, 0, 0, c2.width, c2.height);
+            return toBlob(c2, 'image/jpeg', qs[qi]);
+          }).then(function (b) {
+            if (!b) throw new Error('Gagal memproses gambar');
+            if (b.size <= MAX_IMG || tries++ > 9) return b;
+            return qi + 1 < qs.length ? attempt(sc, qi + 1) : attempt(sc * 0.85, 0);
+          });
+        }
+        attempt(Math.min(1, 1280 / Math.max(w, h)), 0).then(resolve, reject);
+      };
+      im.src = url;
+    });
+  }
+  function renderImg() {
+    var box = $('imgprev'), info = $('imgInfo'), url = $('img').value.trim();
+    box.textContent = ''; box.classList.remove('stored');
+    if (imgPrev) {
+      var i = document.createElement('img'); i.alt = 'Pratinjau gambar'; i.src = imgPrev; box.appendChild(i);
+      info.textContent = 'Gambar siap diupload (' + fmtBytes(imgBlob.size) + ' setelah dikecilkan).';
+    } else if (imgRef && !url) {
+      box.classList.add('stored'); box.innerHTML = '<i class="fas fa-cloud-check"></i>';
+      info.textContent = 'Gambar sudah tersimpan di server.';
+    } else if (url && isValidFileUrl(url)) {
+      var j = document.createElement('img'); j.alt = 'Pratinjau gambar'; j.src = url; j.referrerPolicy = 'no-referrer'; j.onerror = function () { box.textContent = ''; box.innerHTML = '<i class="fas fa-image"></i>'; }; box.appendChild(j);
+      info.textContent = 'Memakai gambar dari link.';
+    } else {
+      box.innerHTML = '<i class="fas fa-image"></i>'; info.textContent = 'Gambar dikecilkan otomatis lalu diupload bersama pack dan tampil di halaman download.';
+    }
+    $('imgClear').hidden = !(imgPrev || imgRef || url);
+  }
+  function clearImage(keepUrl) {
+    if (imgPrev) URL.revokeObjectURL(imgPrev);
+    imgBlob = null; imgPrev = ''; imgRef = '';
+    if (!keepUrl) $('img').value = '';
+    renderImg(); saveDraft();
+  }
+  $('imgPick').addEventListener('click', function () { $('imgPicker').click(); });
+  $('imgPicker').addEventListener('change', function () {
+    var file = $('imgPicker').files[0]; $('imgPicker').value = '';
+    if (!file) return;
+    $('imgInfo').textContent = 'Memproses gambar...';
+    compressImage(file).then(function (b) {
+      if (imgPrev) URL.revokeObjectURL(imgPrev);
+      imgBlob = b; imgPrev = URL.createObjectURL(b); imgRef = ''; $('img').value = '';
+      renderImg(); saveDraft();
+    }, function (e) { renderImg(); toast(e.message || 'Gagal memproses gambar'); });
+  });
+  $('imgClear').addEventListener('click', function () { clearImage(false); });
+  $('img').addEventListener('input', function () { if (imgPrev) URL.revokeObjectURL(imgPrev); imgBlob = null; imgPrev = ''; imgRef = ''; renderImg(); });
 
   /* ---------- baris file ---------- */
   function renderRows() {
@@ -341,10 +431,15 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
   function collect() {
     var d = {}; ids.forEach(function (k) { d[k] = $(k).value.trim(); });
     d.f = files.filter(function (f) { return !f.file; }).map(rowMeta);
+    if (!d.img && imgRef) d.img = imgRef;      // gambar yang sudah tersimpan di server
     return d;
   }
   function fill(d) {
     ids.forEach(function (k) { $(k).value = d[k] || (k === 't' ? 'addon' : ''); });
+    if (imgPrev) URL.revokeObjectURL(imgPrev);
+    imgBlob = null; imgPrev = ''; imgRef = '';
+    if (parseRef(d.img)) { imgRef = d.img; $('img').value = ''; }
+    renderImg();
     files = (d.f || []).map(function (f) { return { l: f.l || '', s: f.s || '', u: f.u || '', fid: f.fid || '', fn: f.fn || '', z: f.z || 0, cn: f.cn || 0 }; });
     renderRows();
   }
@@ -385,6 +480,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
     return getDb().then(function (db) {
       return db.collection('packs').doc(slug).get().then(function (snap) {
         var fl = snap.exists ? (snap.data().f || []) : [];
+        var ir = snap.exists ? parseRef(snap.data().img) : null; if (ir) fl = fl.concat([ir]);
         return deleteChunks(db, slug, fl).then(function () { return db.collection('packs').doc(slug).delete(); });
       });
     });
@@ -409,18 +505,18 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
       var f = files[i];
       if (!f.file && !f.fid && !isValidFileUrl(f.u)) return showErr('File ke-' + (i + 1) + ': pilih file dari perangkat atau isi link yang valid (https://...).');
     }
-    if (d.img && !isValidFileUrl(d.img)) return showErr('Link gambar tidak valid.');
+    if (d.img && !parseRef(d.img) && !isValidFileUrl(d.img)) return showErr('Link gambar tidak valid.');
     var base = (d.site || (/^https?:/.test(location.origin) ? location.origin : '')).replace(/\/+$/, '');
     if (!/^https?:\/\/[^\s/]+/.test(base)) return showErr('Isi alamat situs kamu, contoh: https://nama-situs.vercel.app');
 
     var toUpload = files.filter(function (f) { return f.file; });
-    var totalBytes = toUpload.reduce(function (a, f) { return a + f.z; }, 0) || 1, doneBytes = 0;
+    var totalBytes = (toUpload.reduce(function (a, f) { return a + f.z; }, 0) + (imgBlob ? imgBlob.size : 0)) || 1, doneBytes = 0;
     setBusy(true); setProg(0, 'Menghubungkan ke server...');
 
-    var db, oldFiles = [];
+    var db, oldFiles = [], oldImg = null;
     getDb().then(function (x) {
       db = x;
-      return db.collection('packs').doc(slug).get().then(function (s) { if (s.exists) oldFiles = s.data().f || []; }).catch(function () {});
+      return db.collection('packs').doc(slug).get().then(function (s) { if (s.exists) { oldFiles = s.data().f || []; oldImg = parseRef(s.data().img); } }).catch(function () {});
     }).then(function () {
       var chain = Promise.resolve();
       toUpload.forEach(function (row) {
@@ -431,27 +527,39 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
           });
         });
       });
+      if (imgBlob) {
+        chain = chain.then(function () {
+          setProg(doneBytes / totalBytes, 'Mengupload gambar...');
+          return uploadFile(db, slug, { file: imgBlob }, function (sent) { setProg((doneBytes + sent) / totalBytes, 'Mengupload gambar...'); }).then(function (info) {
+            imgRef = 'fs:' + info.fid + ':' + info.cn + ':' + (imgBlob.type === 'image/jpeg' ? 'image/jpeg' : imgBlob.type === 'image/png' ? 'image/png' : 'image/webp');
+            if (imgPrev) URL.revokeObjectURL(imgPrev); imgBlob = null; imgPrev = ''; $('img').value = ''; doneBytes += info.z;
+          });
+        });
+      }
       return chain;
     }).then(function () {
       setProg(1, 'Menyimpan data pack...');
+      d.img = $('img').value.trim() || imgRef || '';
       var meta = { n: d.n, t: d.t, ts: Date.now() };
       if (d.v) meta.v = d.v; if (d.mc) meta.mc = d.mc; if (d.c) meta.c = d.c; if (d.img) meta.img = d.img; if (d.desc) meta.desc = d.desc;
       meta.f = files.map(rowMeta);
       return db.collection('packs').doc(slug).set(meta).then(function () {
         var keep = {}; meta.f.forEach(function (f) { if (f.fid) keep[f.fid] = 1; });
-        return deleteChunks(db, slug, oldFiles.filter(function (f) { return f && f.fid && !keep[f.fid]; })).then(function () { return meta; });
+        var drop = oldFiles.filter(function (f) { return f && f.fid && !keep[f.fid]; });
+        var ni = parseRef(meta.img); if (oldImg && !(ni && ni.fid === oldImg.fid)) drop.push(oldImg);
+        return deleteChunks(db, slug, drop).then(function () { return meta; });
       });
     }).then(function (meta) {
       var link = base + '/download.html?' + slug;
       $('out').value = link; $('openBtn').href = link;
       var hasStored = meta.f.some(function (f) { return f.fid; });
-      $('moreLong').style.display = hasStored ? 'none' : '';
-      if (!hasStored) {
+      $('moreLong').style.display = (hasStored || parseRef(meta.img)) ? 'none' : '';
+      if (!hasStored && !parseRef(meta.img)) {
         var p = { n: meta.n, t: meta.t, f: meta.f.map(function (f) { var o = { u: f.u }; if (f.l) o.l = f.l; if (f.s) o.s = f.s; return o; }) };
         ['v','mc','c','img','desc'].forEach(function (k) { if (meta[k]) p[k] = meta[k]; });
         $('outLong').value = base + '/download.html?d=' + b64url(JSON.stringify(p));
       }
-      $('result').classList.add('show'); renderRows(); saveDraft(); runVerify(slug, meta);
+      $('result').classList.add('show'); renderRows(); renderImg(); saveDraft(); runVerify(slug, meta);
       $('result').scrollIntoView({ behavior: 'smooth', block: 'center' });
       var h = load(HIST, []).filter(function (x) { return x.slug !== slug; });
       h.unshift({ n: d.n, t: d.t, slug: slug, link: link, ts: Date.now(), data: collect() });
@@ -524,6 +632,7 @@ textarea{resize:vertical;min-height:84px;line-height:1.5}
 
   var draft = load(DRAFT, null);
   fill(draft || {});
+  renderImg();
   if (!$('site').value) $('site').value = defaultSite();
   renderHist();
 })();
