@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="theme-color" content="#fee5e6">
     <meta name="author" content="FaizCraftMC">
     <meta name="copyright" content="FaizCraftMC 2026">
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
@@ -10,7 +11,7 @@
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
     <meta property="og:title" content="FaizCraftMC Marketplace">
     <meta property="og:description" content="Download addon Minecraft gratis & terbaru.">
-    <meta property="og:image" content="https://faizcraftmc.vercel.app/thumbnail.png">
+    <meta property="og:image" content="https://www.faizcraftmc.my.id/thumbnail.png">
     <meta property="og:site_name" content="FaizCraftMC Marketplace">
     <title>FaizCraftMC Marketplace</title>
     <meta name="description" content="Download addon, texture pack, world, skin, dan mashups terbaru di FaizCraftMC Marketplace.">
@@ -18,9 +19,11 @@
     <link rel="icon" href="/favicon.png">
     <link rel="shortcut icon" href="/favicon.png">
     <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="/manifest.webmanifest">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="canonical" href="https://www.faizcraftmc.my.id/">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-0XY6DZNWBK"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -138,6 +141,12 @@
                     </select>
                 </label>
             </div>
+            <div class="settings-option">
+                <label for="notifToggle"><span><i class="fas fa-bell"></i> <span id="notifLabel">Update notifications</span></span>
+                    <input type="checkbox" role="switch" id="notifToggle" class="switch">
+                </label>
+                <div class="notif-status" id="notifStatus" aria-live="polite"></div>
+            </div>
             <div class="settings-note"><i class="fas fa-info-circle"></i> <span id="settingsNote">Language will change immediately</span></div>
         </div>
     </div>
@@ -230,6 +239,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-messaging-compat.js"></script>
 
 <script>
 
@@ -310,6 +320,13 @@ const translations = {
         feedbackLimit: "You can send {remaining} more feedback in this minute",
         feedbackLimitReached: "Limit reached! Please wait {seconds} seconds",
         newItemAdded: "+{count} New Item Added",
+        sectionUpdated: "Recently Updated", catUpdated: "Updates",
+        notifLabel: "Update notifications", notifOff: "Get a phone notification when a pack is added or updated.",
+        notifOn: "Notifications are on.", notifWait: "Please wait...",
+        notifDenied: "Notifications are blocked. Allow them in your browser's site settings.",
+        notifUnsupported: "This browser doesn't support notifications. Open in Chrome (iPhone: Add to Home Screen first).",
+        notifAllowed: "Notifications allowed ✅", notifTurnedOff: "Notifications turned off",
+        notifLocalOnly: "Allowed, but new pack notifications aren't connected to the server yet.",
         byCreator: "by"
     },
     id: {
@@ -328,6 +345,13 @@ const translations = {
         feedbackLimit: "Anda bisa kirim {remaining} lagi dalam menit ini",
         feedbackLimitReached: "Batas tercapai! Tunggu {seconds} detik",
         newItemAdded: "+{count} Item Baru Ditambahkan",
+        sectionUpdated: "Baru Diupdate", catUpdated: "Update",
+        notifLabel: "Notifikasi update", notifOff: "Dapatkan notif di HP kalau ada pack baru atau pembaruan.",
+        notifOn: "Notifikasi aktif.", notifWait: "Sebentar...",
+        notifDenied: "Notifikasi diblokir. Izinkan lewat pengaturan situs di browser.",
+        notifUnsupported: "Browser ini belum mendukung notifikasi. Buka di Chrome (iPhone: Tambahkan ke Layar Utama dulu).",
+        notifAllowed: "Notifikasi diizinkan ✅", notifTurnedOff: "Notifikasi dimatikan",
+        notifLocalOnly: "Sudah diizinkan, tapi notif pack baru belum tersambung ke server.",
         byCreator: "oleh"
     }
 };
@@ -362,11 +386,35 @@ function getItemSlug(item) {
 }
 
 function showToast(msg, isErr = false, isNewItem = false) {
+    let stack = document.getElementById("toastStack");
+    if (!stack) {
+        stack = document.createElement("div");
+        stack.id = "toastStack";
+        stack.className = "toast-stack";
+        stack.setAttribute("aria-live", "polite");
+        document.body.appendChild(stack);
+    }
+    const type = isErr ? "error" : (isNewItem ? "new-item" : "success");
+    const icon = { error: "fa-triangle-exclamation", "new-item": "fa-gift", success: "fa-check" }[type];
+    const title = { error: ["Oops", "Gagal"], "new-item": ["New pack", "Pack baru"], success: ["Success", "Berhasil"] }[type][currentLanguage === "id" ? 1 : 0];
+    // Ikon sudah ada di kartu, jadi emoji di teks dibuang
+    const text = String(msg).replace(/^(?:⚠️|✅|⏳)\s*|\s*✅$/g, "");
+
     const toast = document.createElement("div");
-    toast.className = `toast ${isErr ? "error" : ""} ${isNewItem ? "new-item" : ""}`;
-    toast.innerHTML = `<i class="fas ${isErr ? 'fa-circle-exclamation' : (isNewItem ? 'fa-plus-circle' : 'fa-circle-check')}"></i> ${safeEscape(msg)}`;
-    document.body.appendChild(toast);
-    setTimeout(() => toast.remove(), 4000);
+    toast.className = `toast ${type}`;
+    toast.innerHTML = `
+        <span class="toast-icon"><i class="fas ${icon}"></i></span>
+        <span class="toast-body"><strong>${title}</strong><span>${safeEscape(text)}</span></span>
+        <button type="button" class="toast-close" aria-label="Close"><i class="fas fa-xmark"></i></button>
+        <span class="toast-bar"></span>`;
+    const close = () => {
+        toast.classList.add("leaving");
+        setTimeout(() => toast.remove(), 250);
+    };
+    toast.querySelector(".toast-close").addEventListener("click", close);
+    stack.appendChild(toast);
+    if (stack.children.length > 3) stack.firstElementChild.remove();
+    setTimeout(close, 4500);
 }
 
 // ============================================================
@@ -875,6 +923,7 @@ function applyLanguage() {
     if (document.getElementById("followChannelText")) document.getElementById("followChannelText").innerText = t.socialChannel;
     document.getElementById("socialAllLinkText").innerText = t.socialAllLink;
     updateFeedbackUI();
+    updateNotifUI();
     renderTutorialList();
     restartTypingAnimation();
     renderCategories();
@@ -970,17 +1019,35 @@ const CATEGORIES = [
     { id: "mashup", name: { en: "Mashups", id: "Mashup" }, icon: "fas fa-code-branch" }
 ];
 
+// Item yang dicentang "Masukkan ke kategori Update" di admin panel tampil di "Update"
+const UPDATE_SHOW_DAYS = 7;
+function getUpdatedTime(item) {
+    const u = item.updatedAt;
+    if (!u) return 0;
+    if (typeof u.toMillis === 'function') return u.toMillis();
+    return typeof u === 'number' ? u : (Date.parse(u) || 0);
+}
+function isRecentlyUpdated(item) {
+    // Masuk "Update" hanya kalau dicentang di admin panel, dan berhenti setelah 7 hari
+    return item.inUpdate === true && Date.now() - getUpdatedTime(item) < UPDATE_SHOW_DAYS * 24 * 60 * 60 * 1000;
+}
+
 function renderCategories() {
     const visibleItems = allItems.filter(i => i.visible !== false);
     const counts = {};
     visibleItems.forEach(i => counts[i.category] = (counts[i.category] || 0) + 1);
     counts["all"] = visibleItems.length;
-    const activeCat = CATEGORIES.find(c => c.id === activeCategory);
+    counts["updated"] = visibleItems.filter(isRecentlyUpdated).length;
+    // Chip "Update" hanya ada kalau memang ada yang diupdate
+    if (activeCategory === "updated" && !counts["updated"]) activeCategory = "all";
+    const chips = CATEGORIES.slice();
+    if (counts["updated"]) chips.splice(1, 0, { id: "updated", name: { en: translations.en.catUpdated, id: translations.id.catUpdated }, icon: "fas fa-rotate" });
+    const activeCat = chips.find(c => c.id === activeCategory);
     const toggleLabel = document.getElementById("categoryToggleLabel");
     if (activeCat && toggleLabel) toggleLabel.textContent = activeCat.name[currentLanguage];
     const toggleBtn = document.getElementById("categoryToggle");
     if (toggleBtn) toggleBtn.setAttribute("aria-label", currentLanguage === "id" ? "Kategori" : "Categories");
-    document.getElementById("categoryGrid").innerHTML = CATEGORIES.map(cat => `
+    document.getElementById("categoryGrid").innerHTML = chips.map(cat => `
         <div class="category-chip ${activeCategory === cat.id ? 'active' : ''}" data-category="${cat.id}">
             <i class="${cat.icon}"></i>
             <span class="category-name">${safeEscape(cat.name[currentLanguage])}</span>
@@ -1023,6 +1090,8 @@ function renderSections(items, t) {
     const sections = [];
     const popular = items.slice().sort((a, b) => ((b.downloads || 0) - (a.downloads || 0)) || byNewest(a, b)).slice(0, 12);
     if (popular.length) sections.push({ key: "popular", icon: "fas fa-fire", title: t.sectionPopular, items: popular });
+    const updated = items.filter(isRecentlyUpdated).sort((a, b) => (getUpdatedTime(b) - getUpdatedTime(a)) || byNewest(a, b)).slice(0, 12);
+    if (updated.length) sections.push({ key: "updated", cat: "updated", icon: "fas fa-rotate", title: t.sectionUpdated, items: updated });
     CATEGORIES.filter(c => c.id !== "all").forEach(cat => {
         const list = items.filter(i => i.category === cat.id).sort(byNewest).slice(0, 12);
         if (list.length) sections.push({ key: cat.id, cat: cat.id, icon: cat.icon, title: t.sectionNewest.replace("{cat}", cat.name[currentLanguage]), items: list });
@@ -1047,7 +1116,7 @@ function renderSections(items, t) {
 function renderItems() {
     let filtered = allItems.filter(i => { 
         const isVisible = i.visible !== false; 
-        return (activeCategory === "all" || i.category === activeCategory) && 
+        return (activeCategory === "all" || (activeCategory === "updated" ? isRecentlyUpdated(i) : i.category === activeCategory)) && 
                (!searchKeyword.trim() || 
                 i.title.toLowerCase().includes(searchKeyword.toLowerCase()) || 
                 i.description.toLowerCase().includes(searchKeyword.toLowerCase())) && 
@@ -1055,6 +1124,7 @@ function renderItems() {
     });
     
     filtered.sort((a, b) => {
+        if (activeCategory === "updated") return getUpdatedTime(b) - getUpdatedTime(a);
         if (a.pinned && !b.pinned) return -1;
         if (!a.pinned && b.pinned) return 1;
         return (b.order || 0) - (a.order || 0);
@@ -1102,8 +1172,8 @@ function renderItems() {
             ? `<span class="creator-display">by ${safeEscape(item.creator)}</span>` 
             : '';
         
-        const pinnedBadge = item.pinned ? '<span style="background:#ffa502;color:#0a0c15;font-size:0.5rem;padding:0.1rem 0.5rem;border-radius:30px;font-weight:700;margin-left:0.5rem;">📌</span>' : '';
-        const newBadge = item.isNew ? '<span style="background:#ff4757;color:white;font-size:0.5rem;padding:0.1rem 0.5rem;border-radius:30px;font-weight:700;margin-left:0.5rem;">NEW</span>' : '';
+        const pinnedBadge = item.pinned ? '<span style="background:#6c090f;color:#fff;font-size:0.5rem;padding:0.1rem 0.5rem;border-radius:30px;font-weight:700;margin-left:0.5rem;">📌</span>' : '';
+        const newBadge = item.isNew ? '<span style="background:#e8180f;color:white;font-size:0.5rem;padding:0.1rem 0.5rem;border-radius:30px;font-weight:700;margin-left:0.5rem;">NEW</span>' : '';
         
         return `<div class="card" data-id="${safeEscape(item.id)}">
             <div class="card-image-wrapper">
@@ -1228,6 +1298,144 @@ function showTutorialList() {
 // 🔒 START APP
 // ============================================================
 
+// ============================================================
+// 🔔 NOTIFIKASI HP (PUSH)
+// ============================================================
+// Isi dengan key dari Firebase Console > Project settings > Cloud Messaging > Web Push certificates
+const VAPID_KEY = "BGJWA4Yv4muqoAGI74FFCPBKWkRGpAEXSmhV6eysnr1KPaH_MjzJ6rFpYeWEI2hc7DbihUvhmRYr3c9YjzxPRrw";
+const NOTIF_KEY = "faizcraftmc_push_on";
+
+const TOKEN_KEY = "faizcraftmc_push_token";
+let notifBusy = false;
+let notifError = "";  // alasan gagal tersambung, ditampilkan di Settings
+
+function notifSupported() {
+    return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+}
+
+function isNotifOn() {
+    return notifSupported() && Notification.permission === 'granted' && localStorage.getItem(NOTIF_KEY) === '1';
+}
+
+async function getPushRegistration() {
+    const reg = await navigator.serviceWorker.register('/push-sw.js', { scope: '/push/' });
+    if (!reg.active) {
+        await new Promise((resolve, reject) => {
+            const sw = reg.installing || reg.waiting;
+            const timer = setTimeout(() => reject(new Error('service worker timeout')), 10000);
+            const check = () => { if (sw.state === 'activated') { clearTimeout(timer); resolve(); } };
+            sw.addEventListener('statechange', check);
+            check();
+        });
+    }
+    return reg;
+}
+
+async function saveSubscription(token, on) {
+    const res = await fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token, on, lang: currentLanguage })
+    });
+    const info = res.ok ? null : await res.json().catch(() => null);
+    if (info && info.error) throw new Error(info.error);
+    if (!res.ok) throw new Error(res.status === 404 ? '/api/subscribe belum ada (404)' : '/api/subscribe error ' + res.status + ', cek FIREBASE_SERVICE_ACCOUNT dan log Vercel');
+}
+
+// Daftarkan HP ini ke server supaya dapat notif pack baru
+async function registerPush(reg) {
+    notifError = "";
+    if (VAPID_KEY === "ISI_VAPID_KEY_DI_SINI") throw new Error('VAPID_KEY belum diisi di index.html');
+    if (!firebase.messaging.isSupported()) throw new Error('browser tidak mendukung push');
+    const token = await firebase.messaging().getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+    await saveSubscription(token, true);
+    localStorage.setItem(TOKEN_KEY, token);
+}
+
+function updateNotifUI(statusKey) {
+    const toggle = document.getElementById('notifToggle');
+    const status = document.getElementById('notifStatus');
+    if (!toggle || !status) return;
+    const t = translations[currentLanguage];
+    document.getElementById('notifLabel').innerText = t.notifLabel;
+    const supported = notifSupported();
+    const denied = supported && Notification.permission === 'denied';
+    const on = isNotifOn();
+    toggle.checked = on;
+    let key = statusKey;
+    if (!key) {
+        if (!supported) key = 'notifUnsupported';
+        else if (denied) key = 'notifDenied';
+        else if (!on) key = 'notifOff';
+        else key = localStorage.getItem(TOKEN_KEY) ? 'notifOn' : 'notifLocalOnly';
+    }
+    status.textContent = t[key] + (key === 'notifLocalOnly' && notifError ? ' (' + notifError + ')' : '');
+}
+
+async function setNotifications(on) {
+    const toggle = document.getElementById('notifToggle');
+    if (notifBusy) { toggle.checked = !on; return; }
+    const t = translations[currentLanguage];
+
+    if (!notifSupported()) {
+        updateNotifUI();
+        showToast(t.notifUnsupported, true);
+        return;
+    }
+
+    notifBusy = true;
+    try {
+        if (on) {
+            const permission = await Notification.requestPermission();
+            if (permission !== 'granted') {
+                updateNotifUI();
+                if (permission === 'denied') showToast(t.notifDenied, true);
+                return;
+            }
+            localStorage.setItem(NOTIF_KEY, '1');
+            updateNotifUI('notifWait');
+            toggle.checked = true;
+            showToast(t.notifAllowed);
+            const reg = await getPushRegistration();
+            await reg.showNotification('FaizCraftMC', { body: t.notifAllowed, icon: '/favicon.png' });
+            await registerPush(reg);
+        } else {
+            localStorage.removeItem(NOTIF_KEY);
+            updateNotifUI();
+            showToast(t.notifTurnedOff);
+            const token = localStorage.getItem(TOKEN_KEY);
+            localStorage.removeItem(TOKEN_KEY);
+            const reg = await getPushRegistration();
+            const sub = await reg.pushManager.getSubscription();
+            if (sub) await sub.unsubscribe();
+            if (token) await saveSubscription(token, false);
+        }
+    } catch (e) {
+        console.error('Push error:', e);
+        notifError = e.message;
+    } finally {
+        notifBusy = false;
+    }
+    updateNotifUI();
+}
+
+function initNotifications() {
+    const toggle = document.getElementById('notifToggle');
+    toggle.addEventListener('change', () => setNotifications(toggle.checked));
+    updateNotifUI();
+    // Token bisa berganti, jadi disegarkan tiap buka web
+    if (isNotifOn()) getPushRegistration().then(registerPush).then(() => updateNotifUI()).catch(e => { console.error('Push error:', e); notifError = e.message; updateNotifUI(); });
+}
+
+// Minta server cek pack baru / yang diedit, lalu muat ulang kalau ada perubahan
+async function syncUpdates() {
+    try {
+        const res = await fetch('/api/notify', { method: 'POST' });
+        const r = await res.json();
+        if (r.added || r.updated) await loadItems();
+    } catch (e) {}
+}
+
 async function startApp() {
     try {
         console.log('🔄 Loading config from server...');
@@ -1249,6 +1457,8 @@ async function startApp() {
         startTypingAnimation();
         switchTab("home");
         restoreMainState();
+        initNotifications();
+        syncUpdates();
         
         setInterval(async () => { 
             if (db && !isMaintenanceMode) {
