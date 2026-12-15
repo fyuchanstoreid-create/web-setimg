@@ -323,8 +323,8 @@ body.detail-open { overflow: hidden; position: fixed; width: 100%; height: 100%;
     overflow: hidden;
 }
 .social-item:hover {
-    border-color: rgba(255, 165, 2, 0.4);
-    background: rgba(255, 165, 2, 0.08);
+    border-color: rgba(242, 109, 128, 0.45);
+    background: rgba(242, 109, 128, 0.08);
     transform: translateX(5px);
 }
 .social-link {
@@ -343,7 +343,11 @@ body.detail-open { overflow: hidden; position: fixed; width: 100%; height: 100%;
     font-size: 1.6rem;
     width: 2rem;
     text-align: center;
-    color: #ffa502;
+    background: linear-gradient(135deg, #ffd6dc, #fbaab5 50%, #f26d80);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
 }
 .social-link .fa-whatsapp {
     color: #25D366;
@@ -374,7 +378,7 @@ body.detail-open { overflow: hidden; position: fixed; width: 100%; height: 100%;
 .social-link:hover .social-arrow {
     opacity: 1;
     transform: translateX(4px);
-    color: #ffa502;
+    color: #fbaab5;
 }
 
 .hero { padding: 0.5rem 2rem 0.8rem; text-align: center; }
@@ -548,7 +552,7 @@ body.detail-open { overflow: hidden; position: fixed; width: 100%; height: 100%;
     gap: 0.5rem;
 }
 .settings-note i {
-    color: #ffa502;
+    color: #fbaab5;
 }
 
 .footer {
@@ -1595,3 +1599,20 @@ html:has(#feedbackModal.show) body, html:has(#tutorialModal.show) body { overflo
 
 /* ===== Latar: web utama tetap kelihatan, diblur ===== */
 #feedbackModal, #tutorialModal { background: rgba(8,9,16,.35); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); }
+
+/* ===== DROPDOWN BAHASA (bendera gambar, bukan emoji) ===== */
+.flag { display: inline-block; flex: none; width: 24px; height: 16px; border-radius: 3px; background-size: 100% 100%; background-repeat: no-repeat; box-shadow: 0 0 0 1px rgba(255,255,255,0.2); }
+.flag-gb { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3CclipPath id='s'%3E%3Cpath d='M0%2C0 v40 h60 v-40 z'/%3E%3C/clipPath%3E%3CclipPath id='t'%3E%3Cpath d='M30%2C20 h30 v20 z v20 h-30 z h-30 v-20 z v-20 h30 z'/%3E%3C/clipPath%3E%3Cg clip-path='url%28%23s%29'%3E%3Cpath d='M0%2C0 v40 h60 v-40 z' fill='%23012169'/%3E%3Cpath d='M0%2C0 L60%2C40 M60%2C0 L0%2C40' stroke='%23fff' stroke-width='8'/%3E%3Cpath d='M0%2C0 L60%2C40 M60%2C0 L0%2C40' clip-path='url%28%23t%29' stroke='%23C8102E' stroke-width='3'/%3E%3Cpath d='M30%2C0 v40 M0%2C20 h60' stroke='%23fff' stroke-width='13'/%3E%3Cpath d='M30%2C0 v40 M0%2C20 h60' stroke='%23C8102E' stroke-width='8'/%3E%3C/g%3E%3C/svg%3E"); }
+.flag-id { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Crect width='60' height='20' fill='%23E70011'/%3E%3Crect y='20' width='60' height='20' fill='%23fff'/%3E%3C/svg%3E"); }
+.settings-option.lang-open { position: relative; z-index: 30; }
+.lang-dropdown { position: relative; }
+.lang-btn { display: flex; align-items: center; gap: 0.6rem; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); padding: 0.6rem 1.1rem; border-radius: 50px; color: #fff; font-family: 'Poppins', sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.3s; }
+.lang-btn:hover, .lang-dropdown.open .lang-btn { border-color: #f26d80; background: rgba(242,109,128,0.2); }
+.lang-btn:focus-visible { outline: none; border-color: #f26d80; box-shadow: 0 0 10px rgba(242,109,128,0.35); }
+.lang-caret { font-size: 0.7rem; color: #fbaab5; transition: transform 0.25s; }
+.lang-dropdown.open .lang-caret { transform: rotate(180deg); }
+.lang-menu { position: absolute; right: 0; top: calc(100% + 8px); min-width: 100%; padding: 0.35rem; background: rgba(18,10,12,0.98); border: 1px solid rgba(242,109,128,0.35); border-radius: 18px; box-shadow: 0 14px 30px rgba(0,0,0,0.5); display: none; flex-direction: column; gap: 0.2rem; }
+.lang-dropdown.open .lang-menu { display: flex; }
+.lang-opt { display: flex; align-items: center; gap: 0.6rem; width: 100%; background: transparent; border: 0; padding: 0.55rem 0.9rem; border-radius: 14px; color: #fff; font-family: 'Poppins', sans-serif; font-size: 0.9rem; font-weight: 500; text-align: left; white-space: nowrap; cursor: pointer; transition: background 0.2s; }
+.lang-opt:hover, .lang-opt:focus-visible { outline: none; background: rgba(242,109,128,0.2); }
+.lang-opt[aria-selected="true"] { background: rgba(242,109,128,0.28); }
