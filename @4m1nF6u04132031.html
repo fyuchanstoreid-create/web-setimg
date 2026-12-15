@@ -164,6 +164,18 @@
             border-radius: 14px; border: 1px solid rgba(255,255,255,0.1); background: rgba(0,0,0,0.3);
         }
         .img-preview .img-info { font-size: 0.7rem; opacity: 0.55; margin-top: 0.3rem; }
+
+        /* ===== Extra images multi upload ===== */
+        .multi-img-actions { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; margin-top: 0.6rem; }
+        .multi-img-count { font-size: 0.75rem; opacity: 0.6; flex: 1; min-width: 0; }
+        .multi-img-grid { display: none; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 0.5rem; margin-top: 0.6rem; }
+        .multi-img-grid.show { display: grid; }
+        .multi-img-item { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.15); background: rgba(0,0,0,0.3); }
+        .multi-img-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .multi-img-item button {
+            position: absolute; top: 4px; right: 4px; width: 22px; height: 22px; border: none; border-radius: 50%;
+            background: rgba(255,71,87,0.9); color: #fff; cursor: pointer; font-size: 0.7rem; line-height: 1;
+        }
         
         /* ===== Search ===== */
         .search-box { position: relative; margin-bottom: 0.8rem; }
@@ -587,24 +599,6 @@
             gap: 0.5rem;
         }
         
-        .toast {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: #1e1f2e;
-            padding: 0.8rem 1.5rem;
-            border-radius: 50px;
-            color: white;
-            z-index: 9999;
-            animation: slideIn 0.3s ease;
-            border-left: 4px solid #2ed573;
-            font-size: 0.85rem;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-            backdrop-filter: blur(10px);
-            max-width: 90%;
-        }
-        .toast.error { border-left-color: #ff4757; }
-        .toast.warning { border-left-color: #ffa502; }
         
         .back-link {
             text-align: center;
@@ -709,7 +703,32 @@
             .admin-item { flex-direction: column; align-items: stretch; }
             .admin-item-actions { justify-content: center; }
         }
-    </style>
+    /* ===== Notifikasi di web (toast) ===== */
+.toast-stack {
+    position: fixed; z-index: 3000; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+    width: min(360px, calc(100vw - 24px)); display: flex; flex-direction: column; gap: 10px; pointer-events: none;
+}
+.toast {
+    --tone: #2ed573; position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px;
+    padding: 12px 12px 15px; border-radius: 20px; color: #fff; pointer-events: auto;
+    background: rgba(24, 26, 42, 0.92); border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); animation: toastIn 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+.toast.error { --tone: #ff4757; }
+.toast.new-item { --tone: #ffa502; }
+.toast-icon { flex-shrink: 0; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: var(--tone); color: #12141f; font-size: 1.05rem; }
+.toast-body { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 0.78rem; line-height: 1.4; overflow-wrap: anywhere; }
+.toast-body strong { font-size: 0.86rem; }
+.toast-body span { opacity: 0.75; }
+.toast-close { flex-shrink: 0; width: 30px; height: 30px; border: none; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: #fff; cursor: pointer; }
+.toast-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--tone); transform-origin: left; animation: toastBar 4.5s linear forwards; }
+.toast.leaving { opacity: 0; transform: translateY(-12px); transition: opacity 0.25s, transform 0.25s; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(-18px) scale(0.95); } to { opacity: 1; transform: none; } }
+@keyframes toastBar { to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } .toast-bar { display: none; } }
+
+</style>
 </head>
 <body>
     <div class="admin-wrapper">
@@ -726,7 +745,7 @@
                     <i class="fas fa-ban"></i>
                     <h2>Access Denied</h2>
                     <p>You are not authorized to access this admin panel from this domain.</p>
-                    <p style="font-size:0.8rem; margin-top:1rem; opacity:0.4;">Only <strong>faizcraftmc.vercel.app</strong> is allowed.</p>
+                    <p style="font-size:0.8rem; margin-top:1rem; opacity:0.4;">Only <strong>www.faizcraftmc.my.id</strong> is allowed.</p>
                     <span class="domain-badge denied" id="domainBadge">❌ Unauthorized</span>
                 </div>
             </div>
@@ -782,6 +801,29 @@
                 
                 <hr style="margin: 1rem 0; border-color: rgba(255,255,255,0.05);">
                 
+                <!-- Pengumuman -->
+                <div class="section-title"><i class="fas fa-bullhorn"></i> Pengumuman</div>
+                <form id="announceForm">
+                    <div class="form-group">
+                        <label><i class="fas fa-heading"></i> Judul</label>
+                        <input type="text" id="annTitle" required maxlength="120" placeholder="Ex: Addon baru minggu ini!">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-align-left"></i> Pesan</label>
+                        <textarea id="annMessage" rows="4" required maxlength="2000" placeholder="Tulis pengumuman... (link https:// otomatis jadi bisa diklik)"></textarea>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="annPinned">
+                        <label for="annPinned">Sematkan di paling atas</label>
+                    </div>
+                    <button type="submit" class="btn-submit"><i class="fas fa-paper-plane"></i> Kirim Pengumuman</button>
+                </form>
+                <div id="announceAdminList" class="admin-item-list" style="margin-top:1rem;">
+                    <div class="empty-state"><i class="fas fa-bullhorn"></i><p>Belum ada pengumuman</p></div>
+                </div>
+                
+                <hr style="margin: 1.5rem 0; border-color: rgba(255,255,255,0.05);">
+                
                 <!-- Add Item Form -->
                 <div class="section-title"><i class="fas fa-plus-circle"></i> Add New Item</div>
                 <form id="addItemForm">
@@ -835,11 +877,21 @@
                     <div class="form-group">
                         <label><i class="fas fa-images"></i> Extra Images (comma separated)</label>
                         <input type="text" id="itemExtraImages" placeholder="https://image1.jpg, https://image2.jpg">
+                        <div class="multi-img-actions" id="addExtraPicker">
+                            <input type="file" id="itemExtraFiles" accept="image/*" multiple hidden>
+                            <button type="button" class="img-pick-btn"><i class="fas fa-folder-open"></i> Ambil dari Perangkat (bisa banyak)</button>
+                            <span class="multi-img-count">Belum ada gambar dipilih</span>
+                        </div>
+                        <div class="multi-img-grid" id="addExtraPickerGrid"></div>
                         <p class="optional-hint">Optional</p>
                     </div>
                     <div class="checkbox-group">
                         <input type="checkbox" id="itemVisible" checked>
                         <label for="itemVisible">Show on Marketplace</label>
+                    </div>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="itemInUpdate">
+                        <label for="itemInUpdate">Masukkan ke kategori Update</label>
                     </div>
                     <button type="submit" class="btn-submit"><i class="fas fa-save"></i> Add Item</button>
                 </form>
@@ -928,10 +980,20 @@
                 <div class="form-group">
                     <label><i class="fas fa-images"></i> Extra Images (comma separated)</label>
                     <input type="text" id="editExtraImages" placeholder="https://image1.jpg, https://image2.jpg">
+                        <div class="multi-img-actions" id="editExtraPicker">
+                            <input type="file" id="editExtraFiles" accept="image/*" multiple hidden>
+                            <button type="button" class="img-pick-btn"><i class="fas fa-folder-open"></i> Ambil dari Perangkat (bisa banyak)</button>
+                            <span class="multi-img-count">Belum ada gambar dipilih</span>
+                        </div>
+                        <div class="multi-img-grid" id="editExtraPickerGrid"></div>
                 </div>
                 <div class="checkbox-group">
                     <input type="checkbox" id="editVisible">
                     <label for="editVisible">Show on Marketplace</label>
+                </div>
+                <div class="checkbox-group">
+                    <input type="checkbox" id="editInUpdate">
+                    <label for="editInUpdate">Masukkan ke kategori Update</label>
                 </div>
                 <button type="submit" class="btn-submit"><i class="fas fa-save"></i> Save Changes</button>
             </form>
@@ -961,8 +1023,9 @@
         const LOCKOUT_TIME = 300000;
         const DEFAULT_IMAGE = "https://picsum.photos/id/20/400/200";
         
+        // Domain produksi resmi. Host lokal tetap diizinkan untuk pengembangan.
         const ALLOWED_DOMAINS = [
-            'faizcraftmc.vercel.app',
+            'www.faizcraftmc.my.id',
             'localhost',
             '127.0.0.1'
         ];
@@ -981,12 +1044,49 @@
         function safeEscape(str) { return sanitizeHTML(str); }
         
         function showToast(msg, type = 'success') {
+            let stack = document.getElementById("toastStack");
+            if (!stack) {
+                stack = document.createElement("div");
+                stack.id = "toastStack";
+                stack.className = "toast-stack";
+                stack.setAttribute("aria-live", "polite");
+                document.body.appendChild(stack);
+            }
+            const tone = type === "error" ? "error" : type === "warning" ? "new-item" : "success";
+            const icon = { success: "fa-check", error: "fa-triangle-exclamation", "new-item": "fa-circle-info" }[tone];
+            const title = { success: ["Success", "Berhasil"], error: ["Oops", "Gagal"], "new-item": ["Note", "Perhatian"] }[tone][1];
+            // Ikon sudah ada di kartu, jadi emoji di depan/belakang teks dibuang
+            const text = String(msg).replace(/^(?:⚠️|✅|⏳|❌|🔒|👋|🔧|📌|⬆️|⬇️|🔄)\s*|\s*✅$/gu, "");
+
             const toast = document.createElement("div");
-            toast.className = `toast ${type === 'error' ? 'error' : type === 'warning' ? 'warning' : ''}`;
-            const icon = type === 'error' ? 'fa-exclamation-circle' : type === 'warning' ? 'fa-triangle-exclamation' : 'fa-check-circle';
-            toast.innerHTML = `<i class="fas ${icon}"></i> ${safeEscape(msg)}`;
-            document.body.appendChild(toast);
-            setTimeout(() => toast.remove(), 4000);
+            toast.className = `toast ${tone}`;
+            toast.innerHTML = `
+                <span class="toast-icon"><i class="fas ${icon}"></i></span>
+                <span class="toast-body"><strong>${title}</strong><span>${safeEscape(text)}</span></span>
+                <button type="button" class="toast-close" aria-label="Close"><i class="fas fa-xmark"></i></button>
+                <span class="toast-bar"></span>`;
+            const close = () => {
+                toast.classList.add("leaving");
+                setTimeout(() => toast.remove(), 250);
+            };
+            toast.querySelector(".toast-close").addEventListener("click", close);
+            stack.appendChild(toast);
+            if (stack.children.length > 3) stack.firstElementChild.remove();
+            setTimeout(close, 4500);
+        }
+        
+        // Kirim notif ke HP pelanggan setelah pack ditambah / diedit
+        async function notifySubscribers() {
+            try {
+                const res = await fetch('/api/notify', { method: 'POST' });
+                const r = await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(r.error || res.status);
+                if (!r.added && !r.updated) return;
+                if (r.devices) showToast(`Notif terkirim ke ${r.delivered} dari ${r.devices * ((r.added ? 1 : 0) + (r.updated ? 1 : 0))} kiriman`);
+                else showToast("Belum ada HP yang mengaktifkan notifikasi", 'warning');
+            } catch (e) {
+                showToast("Notif HP gagal dikirim: " + e.message, 'error');
+            }
         }
         
         function formatNumber(n) { return n?.toLocaleString() || "0"; }
@@ -1001,7 +1101,7 @@
         
         function checkDomain() {
             const host = window.location.hostname;
-            isDomainAllowed = ALLOWED_DOMAINS.some(domain => host.includes(domain));
+            isDomainAllowed = ALLOWED_DOMAINS.includes(host);
             console.log(`🔍 Domain: ${host} → ${isDomainAllowed ? '✅ ALLOWED' : '❌ DENIED'}`);
             if (!isDomainAllowed) {
                 document.getElementById('accessDenied').style.display = 'block';
@@ -1100,6 +1200,7 @@
             await loadStats();
             await loadMaintenanceStatus();
             await loadItems();
+            await loadAnnouncementsAdmin();
         }
         
         async function checkSession() {
@@ -1316,12 +1417,12 @@
             });
         }
         
-        async function compressImage(file) {
+        async function compressImage(file, maxSide = MAX_IMAGE_SIDE, maxBytes = MAX_IMAGE_BYTES, hardLimit = 700000) {
             const img = await loadImageFile(file);
-            let scale = Math.min(1, MAX_IMAGE_SIDE / Math.max(img.width, img.height));
+            let scale = Math.min(1, maxSide / Math.max(img.width, img.height));
             let quality = 0.85;
             let out = '';
-            for (let attempt = 0; attempt < 6; attempt++) {
+            for (let attempt = 0; attempt < 8; attempt++) {
                 const w = Math.max(1, Math.round(img.width * scale));
                 const h = Math.max(1, Math.round(img.height * scale));
                 const canvas = document.createElement('canvas');
@@ -1337,11 +1438,11 @@
                     ctx.drawImage(img, 0, 0, w, h);
                     out = c2.toDataURL('image/jpeg', quality);
                 }
-                if (out.length * 0.75 <= MAX_IMAGE_BYTES) break;
+                if (out.length * 0.75 <= maxBytes) break;
                 quality = Math.max(0.5, quality - 0.1);
                 scale *= 0.85;
             }
-            if (out.length * 0.75 > 700000) throw new Error('Gambar terlalu besar setelah dikompres, coba gambar lain');
+            if (out.length * 0.75 > hardLimit) throw new Error('Gambar terlalu besar setelah dikompres, coba gambar lain');
             return out;
         }
         
@@ -1430,10 +1531,81 @@
             };
         }
         
+        // ---- Extra images: ambil banyak gambar sekaligus dari perangkat ----
+        const MAX_EXTRA_SIDE = 700;
+        const MAX_EXTRA_BYTES = 60000;        // ~60KB per gambar setelah kompres
+        const MAX_EXTRA_UPLOADS = 8;          // maksimal gambar upload per item
+        const MAX_EXTRA_TOTAL_CHARS = 450000; // batas total agar dokumen tidak melebihi limit database
+        
+        function createExtraImagesPicker(rootId, fileInputId) {
+            const root = document.getElementById(rootId);
+            const grid = document.getElementById(rootId + 'Grid');
+            const fileInput = document.getElementById(fileInputId);
+            const pickBtn = root.querySelector('.img-pick-btn');
+            const countEl = root.querySelector('.multi-img-count');
+            let list = [];   // data URL
+            let busy = false;
+            
+            const totalChars = () => list.reduce((n, u) => n + u.length, 0);
+            function render() {
+                grid.innerHTML = '';
+                list.forEach((src, i) => {
+                    const box = document.createElement('div');
+                    box.className = 'multi-img-item';
+                    const im = document.createElement('img'); im.src = src; im.alt = 'Extra ' + (i + 1);
+                    const del = document.createElement('button'); del.type = 'button'; del.innerHTML = '&times;'; del.title = 'Hapus';
+                    del.addEventListener('click', () => { list.splice(i, 1); render(); });
+                    box.appendChild(im); box.appendChild(del); grid.appendChild(box);
+                });
+                grid.classList.toggle('show', list.length > 0);
+                countEl.textContent = list.length ? list.length + ' gambar dari perangkat (~' + Math.round(totalChars() * 0.75 / 1024) + ' KB)' : 'Belum ada gambar dipilih';
+            }
+            pickBtn.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', async () => {
+                const files = Array.from(fileInput.files || []);
+                fileInput.value = '';
+                if (!files.length) return;
+                busy = true;
+                let added = 0, skipped = 0;
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    countEl.textContent = 'Memproses ' + (i + 1) + '/' + files.length + '...';
+                    if (!file.type.startsWith('image/') || file.size > MAX_UPLOAD_MB * 1024 * 1024 || list.length >= MAX_EXTRA_UPLOADS) { skipped++; continue; }
+                    try {
+                        const data = await compressImage(file, MAX_EXTRA_SIDE, MAX_EXTRA_BYTES, 120000);
+                        if (totalChars() + data.length > MAX_EXTRA_TOTAL_CHARS) { skipped++; continue; }
+                        list.push(data); added++;
+                    } catch (err) { skipped++; }
+                }
+                busy = false;
+                render();
+                if (added) showToast('✅ ' + added + ' gambar ditambahkan' + (skipped ? ', ' + skipped + ' dilewati (bukan gambar / terlalu besar / melebihi batas ' + MAX_EXTRA_UPLOADS + ')' : ''));
+                else if (skipped) showToast('⚠️ Gambar tidak ditambahkan (bukan gambar / terlalu besar / melebihi batas)', 'error');
+            });
+            render();
+            return {
+                isBusy: () => busy,
+                getValues: () => list.slice(),
+                reset() { list = []; render(); },
+                setValues(arr) { list = (arr || []).filter(u => typeof u === 'string' && u.startsWith('data:image/')); render(); }
+            };
+        }
+        
+        function splitExtraImages(raw) {
+            // pisahkan link (http) dan gambar upload (data:) dari data tersimpan
+            const arr = Array.isArray(raw) ? raw : (raw ? String(raw).split(',') : []);
+            const links = [], data = [];
+            arr.map(v => String(v).trim()).filter(Boolean).forEach(v => (v.startsWith('data:image/') ? data : links).push(v));
+            return { links, data };
+        }
+        
+        let addExtraPicker = null, editExtraPicker = null;
         let addImagePicker = null, editImagePicker = null;
         function initImagePickers() {
             addImagePicker = createImagePicker('addImagePicker', 'itemImage', 'itemImageFile');
             editImagePicker = createImagePicker('editImagePicker', 'editImageUrl', 'editImageFile');
+            addExtraPicker = createExtraImagesPicker('addExtraPicker', 'itemExtraFiles');
+            editExtraPicker = createExtraImagesPicker('editExtraPicker', 'editExtraFiles');
         }
         
         // ============================================================
@@ -1499,6 +1671,7 @@
                         <strong>${icon} ${title}</strong>
                         ${pinnedBadge}
                         ${creatorBadge}
+                        ${isUpdateActive(item) ? '<span class="pinned-badge">🔄 UPDATE</span>' : ''}
                         ${!visibility ? `<span style="color:#ffa502; font-size:0.7rem;"><i class="fas fa-eye-slash"></i> Hidden</span>` : 
                                        `<span style="color:#2ed573; font-size:0.7rem;"><i class="fas fa-eye"></i> Public</span>`}
                         <br><small>${safeEscape(category)} | ${downloads} downloads | Rating: ${rating}/5${item.creator ? ' | Creator: ' + safeEscape(item.creator) : ''}</small>
@@ -1635,6 +1808,7 @@
             const category = document.getElementById("itemCategory").value;
             const description = document.getElementById("itemDesc").value.trim();
             const downloadUrl = document.getElementById("itemUrl").value.trim() || "#";
+            if (addExtraPicker.isBusy()) { showToast("⏳ Gambar tambahan masih diproses, tunggu sebentar...", 'warning'); return; }
             if (addImagePicker.isBusy()) { showToast("⏳ Gambar masih diproses, tunggu sebentar...", 'warning'); return; }
             const imageUrl = addImagePicker.getValue();
             if (addImagePicker.getMode() === 'upload' && !imageUrl) {
@@ -1644,6 +1818,7 @@
             const videoUrl = document.getElementById("itemVideo").value.trim() || "";
             const extraImagesRaw = document.getElementById("itemExtraImages").value.trim();
             const isVisible = document.getElementById("itemVisible").checked;
+            const inUpdate = document.getElementById("itemInUpdate").checked;
             
             if (!title || !description) {
                 showToast("⚠️ Title and description are required!", 'error');
@@ -1653,6 +1828,7 @@
             const newId = Date.now().toString();
             let extraImages = [];
             if (extraImagesRaw) extraImages = extraImagesRaw.split(',').map(url => url.trim()).filter(url => url);
+            extraImages = extraImages.concat(addExtraPicker.getValues());
             
             const maxOrder = allItems.reduce((max, i) => Math.max(max, (i.order || 0)), 0);
             
@@ -1670,15 +1846,20 @@
                 order: maxOrder + 1,
                 visible: isVisible,
                 pinned: false,
+                inUpdate: inUpdate,
+                updatedAt: inUpdate ? new Date().toISOString() : null,
                 createdAt: new Date().toISOString()
             };
             
             try {
                 await db.collection("items").doc(newId).set(newItemData);
                 showToast(isVisible ? "✅ Item added successfully!" : "🔒 Item added in hidden mode");
+                notifySubscribers();
                 document.getElementById("addItemForm").reset();
                 addImagePicker.reset();
+                addExtraPicker.reset();
                 document.getElementById("itemVisible").checked = true;
+                document.getElementById("itemInUpdate").checked = false;
                 await loadItems();
                 await loadStats();
             } catch(e) {
@@ -1704,8 +1885,11 @@
             document.getElementById("editDownloadUrl").value = item.downloadUrl || "";
             editImagePicker.setValue(item.imageUrl || "");
             document.getElementById("editVideoUrl").value = item.videoUrl || "";
-            document.getElementById("editExtraImages").value = item.extraImages ? (Array.isArray(item.extraImages) ? item.extraImages.join(', ') : item.extraImages) : "";
+            const extraSplit = splitExtraImages(item.extraImages);
+            document.getElementById("editExtraImages").value = extraSplit.links.join(', ');
+            editExtraPicker.setValues(extraSplit.data);
             document.getElementById("editVisible").checked = item.visible !== false;
+            document.getElementById("editInUpdate").checked = isUpdateActive(item);
             document.getElementById("editModal").classList.add("show");
         }
         
@@ -1722,6 +1906,7 @@
             const category = document.getElementById("editCategory").value;
             const description = document.getElementById("editDescription").value.trim();
             const downloadUrl = document.getElementById("editDownloadUrl").value.trim() || "#";
+            if (editExtraPicker.isBusy()) { showToast("⏳ Gambar tambahan masih diproses, tunggu sebentar...", 'warning'); return; }
             if (editImagePicker.isBusy()) { showToast("⏳ Gambar masih diproses, tunggu sebentar...", 'warning'); return; }
             const imageUrl = editImagePicker.getValue();
             if (editImagePicker.getMode() === 'upload' && !imageUrl) {
@@ -1731,6 +1916,7 @@
             const videoUrl = document.getElementById("editVideoUrl").value.trim() || "";
             const extraImagesRaw = document.getElementById("editExtraImages").value.trim();
             const isVisible = document.getElementById("editVisible").checked;
+            const inUpdate = document.getElementById("editInUpdate").checked;
             
             if (!title || !description) {
                 showToast("⚠️ Title and description are required!", 'error');
@@ -1739,6 +1925,7 @@
             
             let extraImages = [];
             if (extraImagesRaw) extraImages = extraImagesRaw.split(',').map(url => url.trim()).filter(url => url);
+            extraImages = extraImages.concat(editExtraPicker.getValues());
             
             const updatedData = {
                 title: title,
@@ -1748,13 +1935,16 @@
                 downloadUrl: downloadUrl,
                 visible: isVisible,
                 videoUrl: videoUrl,
-                extraImages: extraImages
+                extraImages: extraImages,
+                inUpdate: inUpdate,
+                updatedAt: inUpdate ? new Date().toISOString() : null
             };
             if (imageUrl) updatedData.imageUrl = imageUrl;
             
             try {
                 await db.collection("items").doc(id).update(updatedData);
                 showToast("✅ Item updated successfully!");
+                notifySubscribers();
                 document.getElementById("editModal").classList.remove("show");
                 await loadItems();
                 await loadStats();
@@ -1763,6 +1953,98 @@
                 console.error(e);
             }
         });
+        
+        // ============================================================
+        // 📢 PENGUMUMAN (koleksi "announcements" di Firestore)
+        // ============================================================
+        let adminAnnouncements = [];
+        
+        async function loadAnnouncementsAdmin() {
+            if (!db) return;
+            try {
+                const snap = await db.collection("announcements").get();
+                adminAnnouncements = [];
+                snap.forEach(doc => adminAnnouncements.push({ id: doc.id, ...doc.data() }));
+                adminAnnouncements.sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+                renderAnnouncementsAdmin();
+            } catch (e) {
+                console.error(e);
+                showToast("❌ Gagal memuat pengumuman!", 'error');
+            }
+        }
+        
+        function renderAnnouncementsAdmin() {
+            const box = document.getElementById("announceAdminList");
+            if (!box) return;
+            if (!adminAnnouncements.length) {
+                box.innerHTML = `<div class="empty-state"><i class="fas fa-bullhorn"></i><p>Belum ada pengumuman</p></div>`;
+                return;
+            }
+            box.innerHTML = adminAnnouncements.map(a => {
+                const id = safeEscape(a.id);
+                const vis = a.visible !== false;
+                const pinned = !!a.pinned;
+                const date = a.createdAt ? new Date(a.createdAt).toLocaleString("id-ID", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+                const preview = String(a.message || "").slice(0, 90) + (String(a.message || "").length > 90 ? "..." : "");
+                return `<div class="admin-item">
+                    <div class="admin-item-content">
+                        <strong>📢 ${safeEscape(a.title)}</strong>
+                        ${pinned ? '<span class="pinned-badge">📌 PINNED</span>' : ''}
+                        ${!vis ? `<span style="color:#ffa502; font-size:0.7rem;"><i class="fas fa-eye-slash"></i> Hidden</span>` : `<span style="color:#2ed573; font-size:0.7rem;"><i class="fas fa-eye"></i> Public</span>`}
+                        <br><small>${safeEscape(date)} | ${safeEscape(preview)}</small>
+                    </div>
+                    <div class="admin-item-actions">
+                        <button class="${pinned ? 'unpin-btn' : 'pin-btn'}" onclick="toggleAnnouncePin('${id}', ${pinned})" title="${pinned ? 'Unpin' : 'Pin'}"><i class="fas fa-thumbtack" style="${pinned ? 'color:#ffa502;' : 'opacity:0.5;'}"></i></button>
+                        <button class="toggle-visibility-btn" onclick="toggleAnnounceVisible('${id}', ${vis})" title="Toggle Visibility"><i class="fas fa-${vis ? 'eye-slash' : 'eye'}"></i></button>
+                        <button class="delete-btn" onclick="deleteAnnouncement('${id}')" title="Delete"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>`;
+            }).join("");
+        }
+        
+        document.getElementById("announceForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+            if (!db) { showToast("⚠️ Database belum siap!", 'error'); return; }
+            const title = document.getElementById("annTitle").value.trim();
+            const message = document.getElementById("annMessage").value.trim();
+            const pinned = document.getElementById("annPinned").checked;
+            if (!title || !message) { showToast("⚠️ Judul dan pesan wajib diisi!", 'error'); return; }
+            try {
+                await db.collection("announcements").doc(Date.now().toString()).set({
+                    title, message, pinned, visible: true, createdAt: new Date().toISOString()
+                });
+                showToast("✅ Pengumuman terkirim!");
+                document.getElementById("announceForm").reset();
+                await loadAnnouncementsAdmin();
+            } catch (err) {
+                showToast("❌ Gagal mengirim pengumuman!", 'error');
+                console.error(err);
+            }
+        });
+        
+        async function toggleAnnouncePin(id, current) {
+            try {
+                await db.collection("announcements").doc(id).update({ pinned: !current });
+                await loadAnnouncementsAdmin();
+            } catch (e) { showToast("❌ Gagal mengubah pin!", 'error'); console.error(e); }
+        }
+        
+        async function toggleAnnounceVisible(id, current) {
+            try {
+                await db.collection("announcements").doc(id).update({ visible: !current });
+                showToast(!current ? "✅ Pengumuman tampil" : "🔒 Pengumuman disembunyikan");
+                await loadAnnouncementsAdmin();
+            } catch (e) { showToast("❌ Gagal mengubah tampilan!", 'error'); console.error(e); }
+        }
+        
+        async function deleteAnnouncement(id) {
+            if (!confirm("Hapus pengumuman ini?")) return;
+            try {
+                await db.collection("announcements").doc(id).delete();
+                showToast("✅ Pengumuman dihapus!");
+                await loadAnnouncementsAdmin();
+            } catch (e) { showToast("❌ Gagal menghapus!", 'error'); console.error(e); }
+        }
         
         async function deleteItem(itemId) {
             if (!confirm("Delete this item?")) return;
@@ -1781,6 +2063,7 @@
             try {
                 await db.collection("items").doc(itemId).update({ visible: !currentVisible });
                 showToast(!currentVisible ? "✅ Item now VISIBLE" : "🔒 Item now HIDDEN");
+                notifySubscribers();
                 await loadItems();
                 await loadStats();
             } catch(e) {
@@ -1833,9 +2116,16 @@
         
         console.log('%c🔒 FaizCraftMC Admin Panel v2.0', 'font-size: 20px; color: #ff4757; font-weight: bold;');
         console.log('%c🔑 Password 100% from server (not in HTML!)', 'font-size: 14px; color: #2ed573;');
-        console.log('%c🔐 Domain locked to: faizcraftmc.vercel.app', 'font-size: 14px; color: #ffa502;');
+        console.log('%c🔐 Domain locked to: www.faizcraftmc.my.id', 'font-size: 14px; color: #ffa502;');
         console.log('%c📌 Pin feature added!', 'font-size: 14px; color: #00a8ff;');
         console.log('%c✍️ Creator feature added!', 'font-size: 14px; color: #2ed573;');
+    
+        // Centang "Update" hanya berlaku 7 hari sejak disimpan
+        function isUpdateActive(item) {
+            const u = item.updatedAt;
+            const t = !u ? 0 : typeof u.toMillis === 'function' ? u.toMillis() : typeof u === 'number' ? u : (Date.parse(u) || 0);
+            return item.inUpdate === true && Date.now() - t < 7 * 24 * 60 * 60 * 1000;
+        }
     </script>
 </body>
 </html>
