@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <link rel="icon" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <meta name="theme-color" content="#0a0c15">
@@ -29,7 +31,7 @@
 
         .detail-fullscreen{position:fixed;inset:0;z-index:2000;overflow-y:auto;background:transparent}
         .detail-header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem 2rem;background:rgba(10,12,21,.92);border-bottom:1px solid var(--line)}
-        .detail-header h2{font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:.6rem;background:linear-gradient(135deg,var(--orange),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+        .detail-header h2{font-size:1.1rem;font-weight:700;display:flex;align-items:center;gap:.6rem;background:linear-gradient(135deg,#fbaab5,#f26d80);-webkit-background-clip:text;background-clip:text;color:transparent}
         .close-detail-full{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:#fff;font-size:1rem;cursor:pointer;display:grid;place-items:center;transition:background .2s}
         .close-detail-full:hover{background:var(--red)}
         .detail-body-full{max-width:1240px;margin:0 auto;padding:2rem 2rem 4rem}
@@ -49,7 +51,7 @@
         .tag,.detail-flag{display:inline-flex;align-items:center;gap:.35rem;padding:.28rem .65rem;border-radius:6px;font-size:.72rem;font-weight:700;letter-spacing:.04em}
         .tag{background:rgba(255,71,87,.16);color:var(--pink)}
         .detail-flag.new{background:var(--red);color:#fff}
-        .detail-flag.pin{background:var(--orange);color:#0a0c15}
+        .detail-flag.pin{background:#fbaab5;color:#0a0c15}
         .link-status{display:inline-flex;align-items:center;gap:.45rem;font-size:.78rem;font-weight:600}
         .link-status::before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
         .link-status i{display:none}
@@ -118,7 +120,7 @@
         .detail-desc{padding:1.5rem 1.6rem;border-radius:16px;border:1px solid var(--line);background:var(--surface)}
         .desc-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.8rem 1rem;margin-bottom:1.1rem}
         .desc-head h3{display:flex;align-items:center;gap:.6rem;font-size:1.1rem;font-weight:700}
-        .desc-head h3 i{color:var(--orange)}
+        .desc-head h3 i{background:linear-gradient(135deg,#fbaab5,#f26d80);-webkit-background-clip:text;background-clip:text;color:transparent}
         .translate-section{display:flex;gap:.5rem;flex-wrap:wrap}
         .language-select{max-width:100%;padding:.5rem .9rem;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:#fff;font-family:inherit;font-size:.85rem;cursor:pointer}
         .language-select option{background:#10121c}
@@ -129,10 +131,10 @@
         .rec-section{margin-top:3rem;animation:layoutIn .5s ease .1s both}
         .rec-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;margin-bottom:1rem}
         .rec-head h3{display:flex;align-items:center;gap:.6rem;font-size:1.5rem;font-weight:800;letter-spacing:-.01em}
-        .rec-head h3 i{color:var(--orange);font-size:1.15rem}
+        .rec-head h3 i{background:linear-gradient(135deg,#fbaab5,#f26d80);-webkit-background-clip:text;background-clip:text;color:transparent;font-size:1.15rem}
         .rec-head p{margin-top:.25rem;font-size:.85rem;color:var(--muted)}
         .rec-controls{display:flex;align-items:center;gap:.5rem}
-        .rec-all{display:inline-flex;align-items:center;gap:.4rem;margin-right:.6rem;font-size:.85rem;font-weight:600;color:var(--orange);text-decoration:none}
+        .rec-all{display:inline-flex;align-items:center;gap:.4rem;margin-right:.6rem;font-size:.85rem;font-weight:600;color:#fbaab5;text-decoration:none}
         .rec-all:hover{text-decoration:underline}
         .rec-nav{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .2s}
         .rec-nav:hover{background:var(--red)}
@@ -151,8 +153,6 @@
         .rec-rate{color:var(--orange);font-weight:700}
         .rec-dl{color:var(--muted)}
 
-        .toast{position:fixed;bottom:110px;right:30px;background:#1e1f2e;padding:.8rem 1.5rem;border-radius:50px;color:#fff;z-index:2500;animation:slideInRight .3s ease;border-left:4px solid var(--green);font-size:.85rem;box-shadow:0 4px 15px rgba(0,0,0,.3)}
-        .toast.error{border-left-color:var(--red)}
         @keyframes slideInRight{from{transform:translateX(100px);opacity:0}to{transform:translateX(0);opacity:1}}
 
         @media (min-width:1025px) and (min-height:900px){.detail-side{position:sticky;top:5rem}}
@@ -170,12 +170,68 @@
             .rec-section{margin-top:2.2rem}
             .rec-card{flex-basis:62%}
             .rec-nav{display:none}
-            .toast{bottom:110px;right:15px;font-size:.75rem;padding:.6rem 1.2rem}
         }
         @media (prefers-reduced-motion:reduce){
             .bg-animation,.particle,.detail-layout,.rec-section,.toast{animation:none}
             *{transition-duration:.01ms!important}
         }
+    /* ===== Notifikasi di web (toast) ===== */
+.toast-stack {
+    position: fixed; z-index: 3000; top: calc(72px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+    width: min(360px, calc(100vw - 24px)); display: flex; flex-direction: column; gap: 10px; pointer-events: none;
+}
+.toast {
+    --tone: #2ed573; position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px;
+    padding: 12px 12px 15px; border-radius: 20px; color: #fff; pointer-events: auto;
+    background: rgba(24, 26, 42, 0.92); border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45); animation: toastIn 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+.toast.error { --tone: #ff4757; }
+.toast.new-item { --tone: #fbaab5; }
+.toast-icon { flex-shrink: 0; width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; background: var(--tone); color: #12141f; font-size: 1.05rem; }
+.toast-body { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 0.78rem; line-height: 1.4; overflow-wrap: anywhere; }
+.toast-body strong { font-size: 0.86rem; }
+.toast-body span { opacity: 0.75; }
+.toast-close { flex-shrink: 0; width: 30px; height: 30px; border: none; border-radius: 50%; background: rgba(255, 255, 255, 0.08); color: #fff; cursor: pointer; }
+.toast-bar { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--tone); transform-origin: left; animation: toastBar 4.5s linear forwards; }
+.toast.leaving { opacity: 0; transform: translateY(-12px); transition: opacity 0.25s, transform 0.25s; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(-18px) scale(0.95); } to { opacity: 1; transform: none; } }
+@keyframes toastBar { to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .toast { animation: none; } .toast-bar { display: none; } }
+
+
+        /* ===== DROPDOWN BAHASA (bendera gambar, bukan emoji) ===== */
+        .flag{display:inline-block;flex:none;width:24px;height:16px;border-radius:3px;background-size:100% 100%;background-repeat:no-repeat;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+        .flag-gb{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3CclipPath id='s'%3E%3Cpath d='M0%2C0 v40 h60 v-40 z'/%3E%3C/clipPath%3E%3CclipPath id='t'%3E%3Cpath d='M30%2C20 h30 v20 z v20 h-30 z h-30 v-20 z v-20 h30 z'/%3E%3C/clipPath%3E%3Cg clip-path='url%28%23s%29'%3E%3Cpath d='M0%2C0 v40 h60 v-40 z' fill='%23012169'/%3E%3Cpath d='M0%2C0 L60%2C40 M60%2C0 L0%2C40' stroke='%23fff' stroke-width='8'/%3E%3Cpath d='M0%2C0 L60%2C40 M60%2C0 L0%2C40' clip-path='url%28%23t%29' stroke='%23C8102E' stroke-width='3'/%3E%3Cpath d='M30%2C0 v40 M0%2C20 h60' stroke='%23fff' stroke-width='13'/%3E%3Cpath d='M30%2C0 v40 M0%2C20 h60' stroke='%23C8102E' stroke-width='8'/%3E%3C/g%3E%3C/svg%3E")}
+        .flag-id{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Crect width='60' height='20' fill='%23E70011'/%3E%3Crect y='20' width='60' height='20' fill='%23fff'/%3E%3C/svg%3E")}
+        .flag-sa{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Crect width='60' height='40' fill='%23006C35'/%3E%3Crect x='13' y='11' width='34' height='5' rx='2.5' fill='%23fff'/%3E%3Crect x='19' y='18.5' width='22' height='3' rx='1.5' fill='%23fff'/%3E%3Crect x='12' y='28' width='36' height='2' rx='1' fill='%23fff'/%3E%3Crect x='12' y='26.5' width='6' height='5' rx='1' fill='%23fff'/%3E%3C/svg%3E")}
+        .flag-cn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Crect width='60' height='40' fill='%23DE2910'/%3E%3Cpolygon points='10.00%2C4.00 11.35%2C8.15 15.71%2C8.15 12.18%2C10.71 13.53%2C14.85 10.00%2C12.29 6.47%2C14.85 7.82%2C10.71 4.29%2C8.15 8.65%2C8.15' fill='%23FFDE00'/%3E%3Cpolygon points='18.29%2C5.03 19.24%2C3.93 18.49%2C2.69 19.83%2C3.26 20.78%2C2.16 20.66%2C3.61 21.99%2C4.18 20.58%2C4.50 20.45%2C5.95 19.70%2C4.70' fill='%23FFDE00'/%3E%3Cpolygon points='22.02%2C8.28 23.32%2C7.64 23.12%2C6.20 24.13%2C7.25 25.44%2C6.61 24.76%2C7.89 25.77%2C8.93 24.34%2C8.69 23.66%2C9.97 23.45%2C8.53' fill='%23FFDE00'/%3E%3Cpolygon points='22.08%2C13.45 23.53%2C13.40 23.93%2C12.00 24.43%2C13.37 25.88%2C13.31 24.73%2C14.21 25.23%2C15.57 24.03%2C14.76 22.88%2C15.66 23.28%2C14.26' fill='%23FFDE00'/%3E%3Cpolygon points='18.44%2C16.75 19.80%2C17.26 20.71%2C16.13 20.64%2C17.58 22.00%2C18.09 20.60%2C18.48 20.53%2C19.93 19.73%2C18.71 18.33%2C19.10 19.24%2C17.96' fill='%23FFDE00'/%3E%3C/svg%3E")}
+        .flag-jp{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Crect width='60' height='40' fill='%23fff'/%3E%3Ccircle cx='30' cy='20' r='12' fill='%23BC002D'/%3E%3C/svg%3E")}
+        .flag-kr{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Crect width='60' height='40' fill='%23fff'/%3E%3Ccircle cx='30' cy='20' r='10' fill='%230047A0'/%3E%3Cpath d='M20%2C20 A10%2C10 0 0 1 40%2C20 Z' fill='%23CD2E3A'/%3E%3Ccircle cx='35' cy='20' r='5' fill='%230047A0'/%3E%3Ccircle cx='25' cy='20' r='5' fill='%23CD2E3A'/%3E%3Cg transform='rotate%28-56.3 30 20%29' fill='%23000'%3E%3Crect x='26' y='4.8' width='8' height='1.4'/%3E%3Crect x='26' y='2.8' width='8' height='1.4'/%3E%3Crect x='26' y='0.8' width='8' height='1.4'/%3E%3C/g%3E%3Cg transform='rotate%2856.3 30 20%29' fill='%23000'%3E%3Crect x='26' y='4.8' width='8' height='1.4'/%3E%3Crect x='26' y='2.8' width='3.4' height='1.4'/%3E%3Crect x='30.6' y='2.8' width='3.4' height='1.4'/%3E%3Crect x='26' y='0.8' width='8' height='1.4'/%3E%3C/g%3E%3Cg transform='rotate%28-123.7 30 20%29' fill='%23000'%3E%3Crect x='26' y='4.8' width='3.4' height='1.4'/%3E%3Crect x='30.6' y='4.8' width='3.4' height='1.4'/%3E%3Crect x='26' y='2.8' width='8' height='1.4'/%3E%3Crect x='26' y='0.8' width='3.4' height='1.4'/%3E%3Crect x='30.6' y='0.8' width='3.4' height='1.4'/%3E%3C/g%3E%3Cg transform='rotate%28123.7 30 20%29' fill='%23000'%3E%3Crect x='26' y='4.8' width='3.4' height='1.4'/%3E%3Crect x='30.6' y='4.8' width='3.4' height='1.4'/%3E%3Crect x='26' y='2.8' width='3.4' height='1.4'/%3E%3Crect x='30.6' y='2.8' width='3.4' height='1.4'/%3E%3Crect x='26' y='0.8' width='3.4' height='1.4'/%3E%3Crect x='30.6' y='0.8' width='3.4' height='1.4'/%3E%3C/g%3E%3C/svg%3E")}
+        .flag-es{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Crect width='60' height='40' fill='%23AA151B'/%3E%3Crect y='10' width='60' height='20' fill='%23F1BF00'/%3E%3Cpath d='M14%2C15 h8 v6 q0%2C4 -4%2C5 q-4%2C-1 -4%2C-5 z' fill='%23AD1519' stroke='%238a5a00' stroke-width='0.8'/%3E%3C/svg%3E")}
+        .flag-fr{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Crect width='20' height='40' fill='%230055A4'/%3E%3Crect x='20' width='20' height='40' fill='%23fff'/%3E%3Crect x='40' width='20' height='40' fill='%23EF4135'/%3E%3C/svg%3E")}
+        .flag-de{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Crect width='60' height='13.4' fill='%23000'/%3E%3Crect y='13.3' width='60' height='13.4' fill='%23DD0000'/%3E%3Crect y='26.6' width='60' height='13.4' fill='%23FFCE00'/%3E%3C/svg%3E")}
+        .flag-ru{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Crect width='60' height='13.4' fill='%23fff'/%3E%3Crect y='13.3' width='60' height='13.4' fill='%230039A6'/%3E%3Crect y='26.6' width='60' height='13.4' fill='%23D52B1E'/%3E%3C/svg%3E")}
+        .flag-in{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Crect width='60' height='13.4' fill='%23FF9933'/%3E%3Crect y='13.3' width='60' height='13.4' fill='%23fff'/%3E%3Crect y='26.6' width='60' height='13.4' fill='%23138808'/%3E%3Cg stroke='%23000080' stroke-width='0.45' fill='none'%3E%3Ccircle cx='30' cy='20' r='4.5' stroke-width='0.8'/%3E%3Cline x1='30' y1='15.5' x2='30' y2='24.5' transform='rotate%280 30 20%29'/%3E%3Cline x1='30' y1='15.5' x2='30' y2='24.5' transform='rotate%2815 30 20%29'/%3E%3Cline x1='30' y1='15.5' x2='30' y2='24.5' transform='rotate%2830 30 20%29'/%3E%3Cline x1='30' y1='15.5' x2='30' y2='24.5' transform='rotate%2845 30 20%29'/%3E%3Cline x1='30' y1='15.5' x2='30' y2='24.5' transform='rotate%2860 30 20%29'/%3E%3Cline x1='30' y1='15.5' x2='30' y2='24.5' transform='rotate%2875 30 20%29'/%3E%3Cline x1='30' y1='15.5' x2='30' y2='24.5' transform='rotate%2890 30 20%29'/%3E%3Cline x1='30' y1='15.5' x2='30' y2='24.5' transform='rotate%28105 30 20%29'/%3E%3Cline x1='30' y1='15.5' x2='30' y2='24.5' transform='rotate%28120 30 20%29'/%3E%3Cline x1='30' y1='15.5' x2='30' y2='24.5' transform='rotate%28135 30 20%29'/%3E%3Cline x1='30' y1='15.5' x2='30' y2='24.5' transform='rotate%28150 30 20%29'/%3E%3Cline x1='30' y1='15.5' x2='30' y2='24.5' transform='rotate%28165 30 20%29'/%3E%3C/g%3E%3C/svg%3E")}
+        .flag-pt{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Crect width='60' height='40' fill='%23FF0000'/%3E%3Crect width='24' height='40' fill='%23006600'/%3E%3Ccircle cx='24' cy='20' r='6.5' fill='%23FFE000'/%3E%3Cpath d='M21.3%2C16.8 h5.4 v4 q0%2C3 -2.7%2C4 q-2.7%2C-1 -2.7%2C-4 z' fill='%23FF0000' stroke='%23fff' stroke-width='0.9'/%3E%3C/svg%3E")}
+        .flag-it{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Crect width='20' height='40' fill='%23009246'/%3E%3Crect x='20' width='20' height='40' fill='%23fff'/%3E%3Crect x='40' width='20' height='40' fill='%23CE2B37'/%3E%3C/svg%3E")}
+        .flag-tr{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Crect width='60' height='40' fill='%23E30A17'/%3E%3Ccircle cx='22' cy='20' r='10' fill='%23fff'/%3E%3Ccircle cx='25' cy='20' r='8' fill='%23E30A17'/%3E%3Cpolygon points='39.00%2C20.00 35.55%2C21.12 35.55%2C24.76 33.41%2C21.82 29.95%2C22.94 32.09%2C20.00 29.95%2C17.06 33.41%2C18.18 35.55%2C15.24 35.55%2C18.88' fill='%23fff'/%3E%3C/svg%3E")}
+        .flag-th{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Crect width='60' height='40' fill='%23A51931'/%3E%3Crect y='6.67' width='60' height='6.67' fill='%23fff'/%3E%3Crect y='13.33' width='60' height='13.34' fill='%232D2A4A'/%3E%3Crect y='26.67' width='60' height='6.67' fill='%23fff'/%3E%3C/svg%3E")}
+        .flag-vn{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Crect width='60' height='40' fill='%23DA251D'/%3E%3Cpolygon points='30.00%2C10.50 32.47%2C18.10 40.46%2C18.10 34.00%2C22.80 36.47%2C30.40 30.00%2C25.70 23.53%2C30.40 26.00%2C22.80 19.54%2C18.10 27.53%2C18.10' fill='%23FFFF00'/%3E%3C/svg%3E")}
+        .flag-my{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Crect width='60' height='40' fill='%23fff'/%3E%3Crect y='0.00' width='60' height='2.86' fill='%23CC0001'/%3E%3Crect y='5.71' width='60' height='2.86' fill='%23CC0001'/%3E%3Crect y='11.43' width='60' height='2.86' fill='%23CC0001'/%3E%3Crect y='17.14' width='60' height='2.86' fill='%23CC0001'/%3E%3Crect y='22.86' width='60' height='2.86' fill='%23CC0001'/%3E%3Crect y='28.57' width='60' height='2.86' fill='%23CC0001'/%3E%3Crect y='34.29' width='60' height='2.86' fill='%23CC0001'/%3E%3Crect width='30' height='22.9' fill='%23010066'/%3E%3Ccircle cx='11' cy='11.4' r='7' fill='%23FC0'/%3E%3Ccircle cx='13' cy='11.4' r='5.7' fill='%23010066'/%3E%3Cpolygon points='19.50%2C5.80 20.12%2C8.67 21.93%2C6.35 21.25%2C9.21 23.88%2C7.91 22.02%2C10.19 24.96%2C10.15 22.30%2C11.40 24.96%2C12.65 22.02%2C12.61 23.88%2C14.89 21.25%2C13.59 21.93%2C16.45 20.12%2C14.13 19.50%2C17.00 18.88%2C14.13 17.07%2C16.45 17.75%2C13.59 15.12%2C14.89 16.98%2C12.61 14.04%2C12.65 16.70%2C11.40 14.04%2C10.15 16.98%2C10.19 15.12%2C7.91 17.75%2C9.21 17.07%2C6.35 18.88%2C8.67' fill='%23FC0'/%3E%3C/svg%3E")}
+        .detail-desc{position:relative;z-index:5}
+        .lang-dropdown{position:relative}
+        .lang-btn{display:flex;align-items:center;gap:.55rem;padding:.5rem .9rem;border-radius:10px;border:1px solid var(--line);background:var(--surface-2);color:#fff;font-family:inherit;font-size:.85rem;cursor:pointer;transition:border-color .2s,background .2s}
+        .lang-btn:hover,.lang-dropdown.open .lang-btn{border-color:#f26d80;background:rgba(242,109,128,.16)}
+        .lang-btn:focus-visible{outline:none;border-color:#f26d80;box-shadow:0 0 10px rgba(242,109,128,.35)}
+        .lang-caret{font-size:.65rem;color:#fbaab5;transition:transform .25s}
+        .lang-dropdown.open .lang-caret{transform:rotate(180deg)}
+        .lang-menu{position:absolute;left:0;top:calc(100% + 6px);z-index:50;min-width:100%;max-height:280px;overflow-y:auto;padding:.3rem;background:#10121c;border:1px solid rgba(242,109,128,.35);border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.55);display:none;flex-direction:column;gap:.15rem}
+        .lang-dropdown.open .lang-menu{display:flex}
+        .lang-opt{display:flex;align-items:center;gap:.6rem;width:100%;background:transparent;border:0;padding:.5rem .7rem;border-radius:8px;color:#fff;font-family:inherit;font-size:.85rem;text-align:left;white-space:nowrap;cursor:pointer}
+        .lang-opt:hover,.lang-opt:focus-visible{outline:none;background:rgba(242,109,128,.2)}
+        .lang-opt[aria-selected="true"]{background:rgba(242,109,128,.3)}
     </style>
 </head>
 <body class="detail-open">
@@ -242,11 +298,35 @@ function sanitizeHTML(str) {
 function safeEscape(str) { return sanitizeHTML(str); }
 
 function showToast(msg, isErr = false) {
+    let stack = document.getElementById("toastStack");
+    if (!stack) {
+        stack = document.createElement("div");
+        stack.id = "toastStack";
+        stack.className = "toast-stack";
+        stack.setAttribute("aria-live", "polite");
+        document.body.appendChild(stack);
+    }
+    const tone = isErr ? "error" : "success";
+    const icon = { success: "fa-check", error: "fa-triangle-exclamation", "new-item": "fa-circle-info" }[tone];
+    const title = { success: ["Success", "Berhasil"], error: ["Oops", "Gagal"], "new-item": ["Note", "Perhatian"] }[tone][currentLanguage === "id" ? 1 : 0];
+    // Ikon sudah ada di kartu, jadi emoji di depan/belakang teks dibuang
+    const text = String(msg).replace(/^(?:⚠️|✅|⏳|❌|🔒|👋|🔧|📌|⬆️|⬇️|🔄)\s*|\s*✅$/gu, "");
+
     const toast = document.createElement("div");
-    toast.className = `toast ${isErr ? "error" : ""}`;
-    toast.innerHTML = `<i class="fas ${isErr ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i> ${safeEscape(msg)}`;
-    document.body.appendChild(toast);
-    setTimeout(() => toast.remove(), 4000);
+    toast.className = `toast ${tone}`;
+    toast.innerHTML = `
+        <span class="toast-icon"><i class="fas ${icon}"></i></span>
+        <span class="toast-body"><strong>${title}</strong><span>${safeEscape(text)}</span></span>
+        <button type="button" class="toast-close" aria-label="Close"><i class="fas fa-xmark"></i></button>
+        <span class="toast-bar"></span>`;
+    const close = () => {
+        toast.classList.add("leaving");
+        setTimeout(() => toast.remove(), 250);
+    };
+    toast.querySelector(".toast-close").addEventListener("click", close);
+    stack.appendChild(toast);
+    if (stack.children.length > 3) stack.firstElementChild.remove();
+    setTimeout(close, 4500);
 }
 
 // ============================================================
@@ -574,24 +654,46 @@ async function openDetailFullscreen(item) {
         <div class="desc-head">
             <h3><i class="fas fa-align-left"></i> ${safeEscape(t.descTitle)}</h3>
             <div class="translate-section">
-                <select id="languageSelect" aria-label="Translate description" class="language-select">
-                <option value="en">🇬🇧 English (Original)</option>
-                <option value="id">🇮🇩 Indonesia</option>
-                <option value="ar">🇸🇦 العربية</option>
-                <option value="zh">🇨🇳 中文</option>
-                <option value="ja">🇯🇵 日本語</option>
-                <option value="ko">🇰🇷 한국어</option>
-                <option value="es">🇪🇸 Español</option>
-                <option value="fr">🇫🇷 Français</option>
-                <option value="de">🇩🇪 Deutsch</option>
-                <option value="ru">🇷🇺 Русский</option>
-                <option value="hi">🇮🇳 हिन्दी</option>
-                <option value="pt">🇵🇹 Português</option>
-                <option value="it">🇮🇹 Italiano</option>
-                <option value="tr">🇹🇷 Türkçe</option>
-                <option value="th">🇹🇭 ภาษาไทย</option>
-                <option value="vi">🇻🇳 Tiếng Việt</option>
-                <option value="ms">🇲🇾 Bahasa Melayu</option>
+                <div class="lang-dropdown" id="langDropdown">
+                <button type="button" id="langBtn" class="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Translate description"><span class="flag flag-gb" id="langBtnFlag"></span><span id="langBtnText">English (Original)</span><i class="fas fa-chevron-down lang-caret"></i></button>
+                <div class="lang-menu" id="langMenu" role="listbox">
+                    <button type="button" class="lang-opt" role="option" data-lang="en" aria-selected="true"><span class="flag flag-gb"></span>English (Original)</button>
+                    <button type="button" class="lang-opt" role="option" data-lang="id" aria-selected="false"><span class="flag flag-id"></span>Indonesia</button>
+                    <button type="button" class="lang-opt" role="option" data-lang="ar" aria-selected="false"><span class="flag flag-sa"></span>العربية</button>
+                    <button type="button" class="lang-opt" role="option" data-lang="zh" aria-selected="false"><span class="flag flag-cn"></span>中文</button>
+                    <button type="button" class="lang-opt" role="option" data-lang="ja" aria-selected="false"><span class="flag flag-jp"></span>日本語</button>
+                    <button type="button" class="lang-opt" role="option" data-lang="ko" aria-selected="false"><span class="flag flag-kr"></span>한국어</button>
+                    <button type="button" class="lang-opt" role="option" data-lang="es" aria-selected="false"><span class="flag flag-es"></span>Español</button>
+                    <button type="button" class="lang-opt" role="option" data-lang="fr" aria-selected="false"><span class="flag flag-fr"></span>Français</button>
+                    <button type="button" class="lang-opt" role="option" data-lang="de" aria-selected="false"><span class="flag flag-de"></span>Deutsch</button>
+                    <button type="button" class="lang-opt" role="option" data-lang="ru" aria-selected="false"><span class="flag flag-ru"></span>Русский</button>
+                    <button type="button" class="lang-opt" role="option" data-lang="hi" aria-selected="false"><span class="flag flag-in"></span>हिन्दी</button>
+                    <button type="button" class="lang-opt" role="option" data-lang="pt" aria-selected="false"><span class="flag flag-pt"></span>Português</button>
+                    <button type="button" class="lang-opt" role="option" data-lang="it" aria-selected="false"><span class="flag flag-it"></span>Italiano</button>
+                    <button type="button" class="lang-opt" role="option" data-lang="tr" aria-selected="false"><span class="flag flag-tr"></span>Türkçe</button>
+                    <button type="button" class="lang-opt" role="option" data-lang="th" aria-selected="false"><span class="flag flag-th"></span>ภาษาไทย</button>
+                    <button type="button" class="lang-opt" role="option" data-lang="vi" aria-selected="false"><span class="flag flag-vn"></span>Tiếng Việt</button>
+                    <button type="button" class="lang-opt" role="option" data-lang="ms" aria-selected="false"><span class="flag flag-my"></span>Bahasa Melayu</button>
+                </div>
+                </div>
+                <select id="languageSelect" aria-label="Translate description" class="language-select" hidden>
+                <option value="en">English (Original)</option>
+                <option value="id">Indonesia</option>
+                <option value="ar">العربية</option>
+                <option value="zh">中文</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+                <option value="es">Español</option>
+                <option value="fr">Français</option>
+                <option value="de">Deutsch</option>
+                <option value="ru">Русский</option>
+                <option value="hi">हिन्दी</option>
+                <option value="pt">Português</option>
+                <option value="it">Italiano</option>
+                <option value="tr">Türkçe</option>
+                <option value="th">ภาษาไทย</option>
+                <option value="vi">Tiếng Việt</option>
+                <option value="ms">Bahasa Melayu</option>
             </select>
                 <button id="translateBtn" class="translate-btn"><i class="fas fa-language"></i> ${safeEscape(t.translate)}</button>
             </div>
@@ -617,17 +719,19 @@ async function openDetailFullscreen(item) {
     // Load Adsterra Display Banner 320x50 after its container exists.
     const adsterraContainer = body.querySelector("#adsterra-display-ad");
     if (adsterraContainer) {
-        window.atOptions = {
-            key: "6f4c2319f366af3c381bbbc33127847d",
-            format: "iframe",
-            height: 50,
-            width: 320,
-            params: {}
-        };
-        const adsterraScript = document.createElement("script");
-        adsterraScript.setAttribute("data-cfasync", "false");
-        adsterraScript.src = "https://bicea.org/22/6f4c2319f366af3c381bbbc33127847d";
-        adsterraContainer.appendChild(adsterraScript);
+        // Dimuat di dalam iframe supaya skrip banner bisa menulis iklannya
+        const adFrame = document.createElement("iframe");
+        adFrame.title = "Advertisement";
+        adFrame.width = 320;
+        adFrame.height = 50;
+        adFrame.scrolling = "no";
+        // Iklan tidak boleh pindah halaman sendiri, hanya kalau bannernya diklik
+        adFrame.setAttribute("sandbox", "allow-scripts allow-popups allow-popups-to-escape-sandbox allow-top-navigation-by-user-activation");
+        adFrame.srcdoc = '<!DOCTYPE html><html><body style="margin:0">'
+            + "<scr" + "ipt>atOptions = {'key':'68a7921eefd690e820781f2f084aff44','format':'iframe','height':50,'width':320,'params':{}};</scr" + "ipt>"
+            + '<scr' + 'ipt data-cfasync="false" src="https://bauval.org/22/68a7921eefd690e820781f2f084aff44"></scr' + 'ipt>'
+            + '</body></html>';
+        adsterraContainer.appendChild(adFrame);
     }
 
     if (swiperInstance) { swiperInstance.destroy(true, true); swiperInstance = null; }
@@ -685,6 +789,7 @@ async function openDetailFullscreen(item) {
     
     const translateBtn = body.querySelector("#translateBtn");
     const langSelect = body.querySelector("#languageSelect");
+    initLangDropdown(body.querySelector("#langDropdown"), langSelect);
     const descriptionTextEl = body.querySelector("#descriptionText");
     if (translateBtn) {
         translateBtn.addEventListener("click", async () => { 
@@ -807,6 +912,35 @@ async function submitUserRating(itemId, newRating) {
         console.error("Error submitting rating:", e);
         showToast("❌ Failed to submit rating!", true);
     }
+}
+
+function closeLangDropdowns() {
+    document.querySelectorAll(".lang-dropdown.open").forEach(d => {
+        d.classList.remove("open");
+        const b = d.querySelector(".lang-btn"); if (b) b.setAttribute("aria-expanded", "false");
+    });
+}
+function initLangDropdown(dd, sel) {
+    if (!dd || !sel) return;
+    if (!window.__langDropdownBound) {
+        window.__langDropdownBound = true;
+        document.addEventListener("click", (e) => { if (!e.target.closest || !e.target.closest(".lang-dropdown")) closeLangDropdowns(); });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeLangDropdowns(); });
+    }
+    const btn = dd.querySelector(".lang-btn");
+    btn.addEventListener("click", () => {
+        const willOpen = !dd.classList.contains("open");
+        closeLangDropdowns();
+        if (willOpen) { dd.classList.add("open"); btn.setAttribute("aria-expanded", "true"); }
+    });
+    dd.querySelectorAll(".lang-opt").forEach(opt => opt.addEventListener("click", () => {
+        sel.value = opt.dataset.lang;
+        dd.querySelector("#langBtnFlag").className = opt.querySelector(".flag").className;
+        dd.querySelector("#langBtnText").textContent = sel.options[sel.selectedIndex].text;
+        dd.querySelectorAll(".lang-opt").forEach(o => o.setAttribute("aria-selected", o === opt ? "true" : "false"));
+        closeLangDropdowns();
+        btn.focus();
+    }));
 }
 
 async function translateText(text, targetLang) { 
@@ -1012,6 +1146,48 @@ initDetailPage();
 console.log('✅ FaizCraftMC Detail Page Ready!');
 console.log('🔗 URL cantik: /shared/:slug');
 console.log('⭐ Multi-user rating system active!');
+</script>
+<!-- MAINTENANCE: ikut toggle di admin panel (settings/maintenance) -->
+<script>
+(function () {
+  var box = null, on = false, clicks = 0, timer = null, bypassUntil = 0, cfg = null, prevOverflow = '';
+  function show(v) {
+    if (v && !box) {
+      box = document.createElement('div');
+      box.setAttribute('role', 'alertdialog');
+      box.id = 'fcm-mt';
+      box.innerHTML = '<style>#fcm-mt{position:fixed;top:0;left:0;width:100%;height:100%;background:linear-gradient(135deg,#0a0c15,#1a0b1a);z-index:2147483647;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;backdrop-filter:blur(10px);font-family:\'Poppins\',sans-serif;line-height:normal;color:#fff}#fcm-mt *{margin:0;padding:0;box-sizing:border-box}#fcm-mt .ic{font-size:4rem;color:rgba(255,165,2,.7);margin-bottom:1.2rem;animation:fcmPulse 2s ease infinite}#fcm-mt h2{font-size:1.8rem;margin-bottom:.8rem;font-weight:500;letter-spacing:1px;color:rgba(255,255,255,.9)}#fcm-mt h2 span{cursor:pointer;display:inline-block}#fcm-mt p{color:rgba(255,255,255,.5);max-width:400px;line-height:1.6;margin-bottom:.8rem;font-size:.9rem}#fcm-mt p.sm{font-size:.7rem;opacity:.3}@keyframes fcmPulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.05);opacity:1}}@media (max-width: 768px){#fcm-mt .ic{font-size:3rem}#fcm-mt h2{font-size:1.4rem}}</style>'
+        + '<div class="ic"><i class="fas fa-tools"></i></div><h2>Under <span data-m>M</span>aintenance</h2>'
+        + '<p>The website is currently under maintenance.<br>Please come back later.</p><p class="sm">FaizCraftMC</p>';
+      box.querySelector('[data-m]').onclick = function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { clicks = 0; }, 5000);
+        if (++clicks >= 20) { clicks = 0; bypassUntil = Date.now() + 30 * 60 * 1000; show(false); }
+      };
+      prevOverflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
+      document.body.appendChild(box);
+    } else if (!v && box) {
+      box.remove(); box = null;
+      document.documentElement.style.overflow = prevOverflow;
+    }
+  }
+  function check() {
+    (cfg ? Promise.resolve(cfg) : fetch('/api/config', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (c) { return (cfg = c.firebase); }))
+      .then(function (c) {
+        return fetch('https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(c.projectId) + '/databases/(default)/documents/settings/maintenance?key=' + encodeURIComponent(c.apiKey), { cache: 'no-store' });
+      })
+      .then(function (r) { if (r.status === 404) return {}; if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (d) {
+        on = !!(d.fields && d.fields.enabled && d.fields.enabled.booleanValue);
+        show(on && Date.now() > bypassUntil);
+      })
+      .catch(function (e) { console.warn('maintenance check:', e); });
+  }
+  check();
+  setInterval(function () { if (!document.hidden) check(); }, 30000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+})();
 </script>
 </body>
 </html>
