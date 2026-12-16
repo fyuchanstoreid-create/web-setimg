@@ -1672,3 +1672,15 @@ html:has(#feedbackModal.show) body, html:has(#tutorialModal.show) body { overflo
     .announce-title { font-size: 1.4rem; }
     .announce-card { padding: 1.1rem 1.2rem; border-radius: 24px; }
 }
+
+
+/* ===== NAVBAR 3 TAB: teks tidak keluar/terpotong di HP ===== */
+.bottom-nav { grid-auto-columns: minmax(0, 1fr); }
+.nav-tab { min-width: 0; }
+.nav-tab span { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 480px) {
+    .bottom-nav { width: calc(100vw - 9.5rem); max-width: 24rem; --nav-px: 0.3rem; }
+    .nav-tab { padding: 0.5rem 0.2rem; }
+    .nav-tab span { font-size: 0.56rem; letter-spacing: 0.2px; }
+    .nav-badge { left: calc(50% + 0.35rem); }
+}
