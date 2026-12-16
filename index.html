@@ -62,6 +62,7 @@
 
 <div class="bottom-nav">
     <button class="nav-tab active" data-tab="home"><i class="fas fa-home"></i><span id="navHomeText">Home</span></button>
+    <button class="nav-tab" data-tab="announce"><i class="fas fa-bullhorn"></i><span id="navAnnounceText">Pengumuman</span><em class="nav-badge" id="announceBadge" hidden></em></button>
     <button class="nav-tab" data-tab="settings"><i class="fas fa-sliders-h"></i><span id="navSettingsText">Settings</span></button>
 </div>
 
@@ -108,6 +109,10 @@
             </div>
             <div class="content-grid" id="contentGrid"><div class="loader"><i class="fas fa-spinner fa-pulse"></i> Loading marketplace...</div></div>
         </div>
+    </div>
+    <div id="announcePage" class="settings-page announce-page">
+        <h2 class="announce-title"><i class="fas fa-bullhorn"></i><span id="announceTitleText">Pengumuman</span></h2>
+        <div class="announce-list" id="announceList"><div class="loader"><i class="fas fa-spinner fa-pulse"></i></div></div>
     </div>
     <div id="settingsPage" class="settings-page">
         <div class="settings-card">
@@ -335,7 +340,9 @@ const translations = {
         notifUnsupported: "This browser doesn't support notifications. Open in Chrome (iPhone: Add to Home Screen first).",
         notifAllowed: "Notifications allowed ✅", notifTurnedOff: "Notifications turned off",
         notifLocalOnly: "Allowed, but new pack notifications aren't connected to the server yet.",
-        byCreator: "by"
+        byCreator: "by",
+        navAnnounce: "Announcements", announceTitle: "Announcements", announceEmptyTitle: "No announcements yet",
+        announceEmptyDesc: "New announcements from the admin will show up here.", announcePinned: "PINNED", announceLoadFail: "Failed to load announcements"
     },
     id: {
         navHome: "Beranda", navSettings: "Pengaturan",
@@ -360,7 +367,9 @@ const translations = {
         notifUnsupported: "Browser ini belum mendukung notifikasi. Buka di Chrome (iPhone: Tambahkan ke Layar Utama dulu).",
         notifAllowed: "Notifikasi diizinkan ✅", notifTurnedOff: "Notifikasi dimatikan",
         notifLocalOnly: "Sudah diizinkan, tapi notif pack baru belum tersambung ke server.",
-        byCreator: "oleh"
+        byCreator: "oleh",
+        navAnnounce: "Pengumuman", announceTitle: "Pengumuman", announceEmptyTitle: "Belum ada pengumuman",
+        announceEmptyDesc: "Pengumuman baru dari admin akan muncul di sini.", announcePinned: "DISEMATKAN", announceLoadFail: "Gagal memuat pengumuman"
     }
 };
 
@@ -921,6 +930,9 @@ function applyLanguage() {
     syncLangUI();
     document.getElementById("navHomeText").innerText = t.navHome;
     document.getElementById("navSettingsText").innerText = t.navSettings;
+    document.getElementById("navAnnounceText").innerText = t.navAnnounce;
+    document.getElementById("announceTitleText").innerText = t.announceTitle;
+    renderAnnouncements();
     document.getElementById("heroDesc").innerText = t.heroDesc;
     const statDownloadLabel = document.getElementById("statDownloadLabel");
     const statItemsLabel = document.getElementById("statItemsLabel");
@@ -1472,6 +1484,7 @@ async function startApp() {
         loadMaintenanceStatus();
         loadLanguagePreference();
         await loadItems();
+        loadAnnouncements();
         startTypingAnimation();
         switchTab("home");
         restoreMainState();
@@ -1481,6 +1494,7 @@ async function startApp() {
         setInterval(async () => { 
             if (db && !isMaintenanceMode) {
                 await loadItems();
+                loadAnnouncements();
             }
         }, 30000);
         
@@ -1556,7 +1570,7 @@ async function sendToTelegram(name, rating, message) {
     }
 }
 
-const tabScrollPos = { home: 0, settings: 0 };
+const tabScrollPos = { home: 0, announce: 0, settings: 0 };
 let tabTransitionTimer = null;
 
 // Selesaikan transisi yang masih berjalan: halaman yang keluar benar-benar disembunyikan
@@ -1565,7 +1579,7 @@ function finishTabTransition() {
     document.querySelectorAll('.page-leaving').forEach(el => {
         el.classList.remove('page-leaving', 'page-out-left', 'page-out-right');
         el.removeAttribute('style');
-        if (el.id === 'settingsPage') el.classList.remove('active');
+        if (el.classList.contains('settings-page')) el.classList.remove('active');
         else el.style.display = 'none';
     });
     document.querySelectorAll('.page-in-left, .page-in-right').forEach(el => el.classList.remove('page-in-left', 'page-in-right'));
@@ -1584,22 +1598,24 @@ function enterPage(el, dirClass) {
     el.classList.add(dirClass);
 }
 
+const TAB_ORDER = ["home", "announce", "settings"];
+const TAB_PAGES = { home: "homePage", announce: "announcePage", settings: "settingsPage" };
+
 function switchTab(tab) {
     const prevTab = currentTab;
-    const homePage = document.getElementById("homePage");
-    const settingsPage = document.getElementById("settingsPage");
+    const page = (k) => document.getElementById(TAB_PAGES[k]);
     const mainFooter = document.getElementById("mainFooter");
-    const homeTab = document.querySelector('.nav-tab[data-tab="home"]');
-    const settingsTab = document.querySelector('.nav-tab[data-tab="settings"]');
     
-    homeTab.classList.toggle("active", tab === "home");
-    settingsTab.classList.toggle("active", tab === "settings");
+    document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+    if (tab === "announce") markAnnouncementsSeen();
     
     if (prevTab === tab) {
         // keadaan awal / klik tab yang sama: cukup pastikan tampilan benar
         finishTabTransition();
-        homePage.style.display = tab === "home" ? "block" : "none";
-        settingsPage.classList.toggle("active", tab === "settings");
+        TAB_ORDER.forEach(k => {
+            if (k === "home") page(k).style.display = tab === "home" ? "block" : "none";
+            else page(k).classList.toggle("active", k === tab);
+        });
         mainFooter.style.display = tab === "home" ? "block" : "none";
         return;
     }
@@ -1608,32 +1624,112 @@ function switchTab(tab) {
     finishTabTransition();
     currentTab = tab;
     
-    const toSettings = tab === "settings";
-    const outClass = toSettings ? "page-out-left" : "page-out-right";
-    const inClass = toSettings ? "page-in-right" : "page-in-left";
+    const forward = TAB_ORDER.indexOf(tab) > TAB_ORDER.indexOf(prevTab);
+    const outClass = forward ? "page-out-left" : "page-out-right";
+    const inClass = forward ? "page-in-right" : "page-in-left";
+    const outgoing = page(prevTab);
+    const incoming = page(tab);
     
     // 1) bekukan halaman yang keluar sebelum apa pun berubah
-    const outgoing = toSettings ? homePage : settingsPage;
     leavePage(outgoing, outClass);
-    if (toSettings && mainFooter.style.display !== "none") leavePage(mainFooter, outClass);
+    if (prevTab === "home" && mainFooter.style.display !== "none") leavePage(mainFooter, outClass);
     
     // 2) tampilkan halaman yang masuk
-    if (toSettings) {
-        settingsPage.classList.add("active");
-        enterPage(settingsPage, inClass);
-    } else {
-        homePage.style.display = "block";
+    if (tab === "home") {
+        incoming.style.display = "block";
         mainFooter.style.display = "block";
-        enterPage(homePage, inClass);
+        enterPage(incoming, inClass);
         enterPage(mainFooter, inClass);
+    } else {
+        incoming.classList.add("active");
+        enterPage(incoming, inClass);
     }
     window.scrollTo({ top: tabScrollPos[tab] || 0, behavior: "instant" });
     
     // 3) setelah transisi selesai, rapikan
     tabTransitionTimer = setTimeout(() => {
         finishTabTransition();
-        if (toSettings) mainFooter.style.display = "none";
+        if (tab !== "home") mainFooter.style.display = "none";
     }, 380);
+}
+
+// ===== PENGUMUMAN (pengunjung hanya bisa membaca; admin posting lewat halaman admin) =====
+const ANNOUNCE_SEEN_KEY = "faizcraftmc_announce_seen";
+let announcements = [];
+let announceLoaded = false;
+
+function annTime(a) { const t = Date.parse(a.createdAt || ""); return isNaN(t) ? 0 : t; }
+
+function linkifySafe(text) {
+    // teks di-escape dulu, baru link http(s) dijadikan <a>; baris baru jadi <br>
+    return safeEscape(text)
+        .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>')
+        .replace(/\n/g, "<br>");
+}
+
+function getSeenTime() { try { return parseInt(localStorage.getItem(ANNOUNCE_SEEN_KEY) || "0", 10) || 0; } catch (e) { return 0; } }
+
+function updateAnnounceBadge() {
+    const badge = document.getElementById("announceBadge");
+    if (!badge) return;
+    const seen = getSeenTime();
+    const unread = currentTab !== "announce" && announcements.some(a => annTime(a) > seen);
+    badge.hidden = !unread;
+}
+
+function markAnnouncementsSeen() {
+    if (!announcements.length) { updateAnnounceBadge(); return; }
+    const latest = Math.max(...announcements.map(annTime));
+    try { localStorage.setItem(ANNOUNCE_SEEN_KEY, String(latest)); } catch (e) {}
+    const badge = document.getElementById("announceBadge");
+    if (badge) badge.hidden = true;
+}
+
+function renderAnnouncements() {
+    const box = document.getElementById("announceList");
+    if (!box) return;
+    const t = translations[currentLanguage];
+    if (!announceLoaded) return;
+    if (!announcements.length) {
+        box.innerHTML = `<div class="empty-state"><i class="fas fa-bullhorn"></i><h3>${safeEscape(t.announceEmptyTitle)}</h3><p>${safeEscape(t.announceEmptyDesc)}</p></div>`;
+        return;
+    }
+    const locale = currentLanguage === "id" ? "id-ID" : "en-US";
+    const seen = getSeenTime();
+    box.innerHTML = announcements.map(a => {
+        const ts = annTime(a);
+        const date = ts ? new Date(ts).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" }) : "";
+        const isNew = ts > seen && currentTab !== "announce";
+        return `<article class="announce-card${a.pinned ? " pinned" : ""}${isNew ? " is-new" : ""}">
+            <div class="announce-meta">
+                ${a.pinned ? `<span class="announce-pin"><i class="fas fa-thumbtack"></i> ${safeEscape(t.announcePinned)}</span>` : ""}
+                <span class="announce-date"><i class="far fa-clock"></i> ${safeEscape(date)}</span>
+            </div>
+            <h3 class="announce-card-title">${safeEscape(a.title || "")}</h3>
+            <div class="announce-body">${linkifySafe(a.message || "")}</div>
+        </article>`;
+    }).join("");
+}
+
+async function loadAnnouncements() {
+    if (!db) return;
+    try {
+        const snap = await db.collection("announcements").get();
+        const list = [];
+        snap.forEach(doc => list.push({ id: doc.id, ...doc.data() }));
+        announcements = list
+            .filter(a => a.visible !== false)
+            .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || annTime(b) - annTime(a));
+        announceLoaded = true;
+        renderAnnouncements();
+        if (currentTab === "announce") markAnnouncementsSeen(); else updateAnnounceBadge();
+    } catch (e) {
+        console.error("Announcements error:", e);
+        if (!announceLoaded) {
+            const box = document.getElementById("announceList");
+            if (box) box.innerHTML = `<div class="empty-state"><i class="fas fa-triangle-exclamation"></i><p>${safeEscape(translations[currentLanguage].announceLoadFail)}</p></div>`;
+        }
+    }
 }
 
 startApp();
