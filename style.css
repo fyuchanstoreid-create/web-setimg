@@ -1684,3 +1684,42 @@ html:has(#feedbackModal.show) body, html:has(#tutorialModal.show) body { overflo
     .nav-tab span { font-size: 0.56rem; letter-spacing: 0.2px; }
     .nav-badge { left: calc(50% + 0.35rem); }
 }
+
+
+/* ===== PERPINDAHAN TAB LEBIH MULUS ===== */
+:root { --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.4, 0, 1, 1); }
+
+/* halaman: yang lama cepat memudar, yang baru masuk menyusul sedikit (tanpa "kedip gelap" di tengah) */
+@keyframes pageOutLeft  { from { opacity: 1; transform: translate3d(0,0,0); } to { opacity: 0; transform: translate3d(-18px,0,0); } }
+@keyframes pageOutRight { from { opacity: 1; transform: translate3d(0,0,0); } to { opacity: 0; transform: translate3d(18px,0,0); } }
+@keyframes pageInRight  { from { opacity: 0; transform: translate3d(28px,0,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
+@keyframes pageInLeft   { from { opacity: 0; transform: translate3d(-28px,0,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
+.page-out-left  { animation: pageOutLeft  0.2s var(--ease-in) both !important; }
+.page-out-right { animation: pageOutRight 0.2s var(--ease-in) both !important; }
+.page-in-right  { animation: pageInRight  0.45s var(--ease-out) 0.08s both !important; }
+.page-in-left   { animation: pageInLeft   0.45s var(--ease-out) 0.08s both !important; }
+.page-leaving, .page-in-left, .page-in-right { will-change: opacity, transform; backface-visibility: hidden; }
+
+/* pil kaca: geser halus, tanpa "squish" yang bikin patah-patah */
+.bottom-nav::before {
+    transition: transform 0.5s cubic-bezier(0.3, 1.2, 0.4, 1);
+    will-change: transform;
+}
+.bottom-nav:has(.nav-tab[data-tab="home"].active)::before,
+.bottom-nav:has(.nav-tab[data-tab="announce"].active)::before,
+.bottom-nav:has(.nav-tab[data-tab="settings"].active)::before { animation: none; }
+
+/* tombol tab: respons langsung, tidak melonjak */
+.nav-tab {
+    transition: color 0.25s ease, transform 0.2s var(--ease-out);
+    touch-action: manipulation;
+}
+.nav-tab i { transition: transform 0.35s var(--ease-out), text-shadow 0.3s ease; }
+.nav-tab.active i { animation: navIconPop 0.4s var(--ease-out) both; }
+@keyframes navIconPop { 0% { transform: scale(0.85) translateY(1px); } 100% { transform: translateY(-2px) scale(1.1); } }
+.nav-tab:active { transform: scale(0.94); }
+
+@media (prefers-reduced-motion: reduce) {
+    .page-in-left, .page-in-right, .page-out-left, .page-out-right { animation-duration: 0.01s !important; animation-delay: 0s !important; }
+    .bottom-nav::before { transition: none; }
+}
