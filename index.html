@@ -1617,7 +1617,7 @@ function switchTab(tab) {
             if (k === "home") page(k).style.display = tab === "home" ? "block" : "none";
             else page(k).classList.toggle("active", k === tab);
         });
-        mainFooter.style.display = tab === "home" ? "block" : "none";
+        mainFooter.style.display = "block";
         return;
     }
     
@@ -1633,24 +1633,22 @@ function switchTab(tab) {
     
     // 1) bekukan halaman yang keluar sebelum apa pun berubah
     leavePage(outgoing, outClass);
-    if (prevTab === "home" && mainFooter.style.display !== "none") leavePage(mainFooter, outClass);
     
     // 2) tampilkan halaman yang masuk
     if (tab === "home") {
         incoming.style.display = "block";
-        mainFooter.style.display = "block";
         enterPage(incoming, inClass);
-        enterPage(mainFooter, inClass);
     } else {
         incoming.classList.add("active");
         enterPage(incoming, inClass);
     }
+    // Bagian "Ikuti FaizCraftMC" tampil di semua tab, masuk bersama halamannya
+    enterPage(mainFooter, inClass);
     window.scrollTo({ top: tabScrollPos[tab] || 0, behavior: "instant" });
     
     // 3) setelah transisi selesai, rapikan
     tabTransitionTimer = setTimeout(() => {
         finishTabTransition();
-        if (tab !== "home") mainFooter.style.display = "none";
     }, 500);
 }
 
@@ -1697,7 +1695,7 @@ function renderAnnouncements() {
     }
     const locale = currentLanguage === "id" ? "id-ID" : "en-US";
     const seen = getSeenTime();
-    box.innerHTML = announcements.map(a => {
+    box.innerHTML = announcements.map((a, idx) => {
         const ts = annTime(a);
         const date = ts ? new Date(ts).toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" }) : "";
         const isNew = ts > seen && currentTab !== "announce";
@@ -1707,10 +1705,31 @@ function renderAnnouncements() {
                 <span class="announce-date"><i class="far fa-clock"></i> ${safeEscape(date)}</span>
             </div>
             <h3 class="announce-card-title">${safeEscape(a.title || "")}</h3>
+            ${a.image ? `<div class="announce-img" role="img" data-i="${idx}"></div>` : ""}
             <div class="announce-body">${linkifySafe(a.message || "")}</div>
         </article>`;
     }).join("");
+    hydrateAnnounceImages(box);
 }
+
+// Gambar pengumuman dipasang sebagai background <div> (bukan <img>) supaya tidak punya
+// menu "simpan gambar" / tahan-lama di HP. Klik kanan & drag juga diblokir.
+const ANN_IMG_RE = /^data:image\/(?:webp|jpeg|png|gif);base64,[A-Za-z0-9+\/=]+$/;
+function hydrateAnnounceImages(box) {
+    box.querySelectorAll(".announce-img[data-i]").forEach(el => {
+        const a = announcements[parseInt(el.dataset.i, 10)];
+        if (!a || typeof a.image !== "string" || !ANN_IMG_RE.test(a.image)) { el.remove(); return; }
+        el.style.backgroundImage = 'url("' + a.image + '")';
+        el.setAttribute("aria-label", a.title || "");
+        const w = Number(a.imageW), h = Number(a.imageH);
+        el.style.aspectRatio = (w > 0 && h > 0) ? (w + " / " + h) : "16 / 9";
+    });
+}
+["contextmenu", "dragstart", "selectstart"].forEach(evt => {
+    document.addEventListener(evt, e => {
+        if (e.target && e.target.closest && e.target.closest(".announce-img")) e.preventDefault();
+    });
+});
 
 async function loadAnnouncements() {
     if (!db) return;
