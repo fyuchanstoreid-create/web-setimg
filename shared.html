@@ -112,7 +112,7 @@
 
         .detail-adsterra-wrap{overflow:hidden}
         .detail-adsterra-label{display:block;margin-bottom:.5rem;color:rgba(255,255,255,.5);font-size:.7rem}
-        .xt-ad{position:relative;display:block;width:100%;max-width:350px;height:50px;margin:0 auto;box-sizing:border-box;overflow:hidden;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/6px 6px,linear-gradient(120deg,#1d3446 0%,#141b3a 45%,#0b1024 100%);box-shadow:0 4px 14px rgba(0,0,0,.35);font-family:Poppins,sans-serif;text-decoration:none;white-space:nowrap;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;transition:filter .2s,transform .2s}
+        .xt-ad{container-type:inline-size;position:relative;display:block;width:100%;max-width:350px;height:50px;margin:0 auto;box-sizing:border-box;overflow:hidden;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/6px 6px,linear-gradient(120deg,#1d3446 0%,#141b3a 45%,#0b1024 100%);box-shadow:0 4px 14px rgba(0,0,0,.35);font-family:Poppins,sans-serif;text-decoration:none;white-space:nowrap;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none;transition:filter .2s,transform .2s}
         .xt-ad:hover{filter:brightness(1.12);transform:translateY(-1px)}
         .xt-ad::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#4fc3f7,#9aa5d6 55%,#ffb341)}
         .xt-ad-icons{position:absolute;left:8px;top:11px;width:72px;height:28px;pointer-events:none}
@@ -122,11 +122,11 @@
         .xt-ad-card.c2{left:21px;top:0;width:28px;height:28px;z-index:2;background:linear-gradient(145deg,rgba(255,255,255,.3),rgba(255,255,255,.1))}
         .xt-ad-card.c2 svg{width:15px;height:15px}
         .xt-ad-card.c3{left:44px;transform:rotate(7deg)}
-        .xt-ad-text{position:absolute;left:90px;right:74px;top:7px;overflow:hidden}
-        .xt-ad-title{display:block;font-size:17px;line-height:20px;font-weight:700;color:#fff;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis}
+        .xt-ad-text{position:absolute;left:88px;right:72px;top:8px;overflow:hidden}
+        .xt-ad-title{display:block;font-size:16px;line-height:19px;font-weight:700;color:#fff;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis}
         .xt-ad-title b{font-weight:700;color:#ffa726}
         .xt-ad-subs{position:relative;display:block;height:14px;margin-top:1px}
-        .xt-ad-sub{position:absolute;left:0;top:0;font-size:10.5px;line-height:14px;color:#d3d8ee;opacity:0;animation:xtSub 6s infinite}
+        .xt-ad-sub{position:absolute;left:0;top:0;font-size:clamp(7.5px,calc((100cqw - 165px)/17.5),10px);line-height:14px;color:#d3d8ee;opacity:0;animation:xtSub 6s infinite}
         .xt-ad-sub.s2{animation-delay:3s}
         @keyframes xtSub{0%{opacity:0;transform:translateY(4px)}8%,42%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(-4px)}}
         .xt-ad-btn{position:absolute;right:8px;top:13px;width:58px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:12px;font-weight:700;color:#1d1306;background:linear-gradient(180deg,#ffc94d,#ff9a1f);box-shadow:0 2px 8px rgba(255,160,30,.45),inset 0 1px 0 rgba(255,255,255,.5)}
