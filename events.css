@@ -30,9 +30,10 @@ html.ev-on .bg-animation::before {
 
 /* Siluet bawah layar */
 .ev-scene {
-    left: 0; right: 0; bottom: 0; height: min(24vh, 190px); opacity: .7;
-    background-size: auto 100%;
+    left: 0; right: 0; bottom: 0; height: min(24vh, 190px); opacity: 0;
+    background-size: auto 100%; transition: opacity 1.8s ease;
 }
+html.ev-ready .ev-scene { opacity: .7; }
 html.ev-natal .ev-scene       { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='130' viewBox='0 0 300 130'%3E%3Cpath d='M0 118Q75 104 150 118T300 118V130H0Z' fill='%23dbe9f5'/%3E%3Cg transform='translate(20,8) scale(0.9)'%3E%3Crect x='38' y='98' width='4' height='12' fill='%232a1a10'/%3E%3Cpath d='M40 20L26 52H54Z' fill='%230f3b27'/%3E%3Cpath d='M40 38L22 74H58Z' fill='%2314513a'/%3E%3Cpath d='M40 58L18 98H62Z' fill='%230f3b27'/%3E%3Cpath d='M40 20L35 30h10zM40 38l-6 12h12zM40 58l-8 16h16z' fill='%23fff' opacity='.75'/%3E%3C/g%3E%3Cg transform='translate(105,28) scale(0.65)'%3E%3Crect x='38' y='98' width='4' height='12' fill='%232a1a10'/%3E%3Cpath d='M40 20L26 52H54Z' fill='%2314513a'/%3E%3Cpath d='M40 38L22 74H58Z' fill='%230f3b27'/%3E%3Cpath d='M40 58L18 98H62Z' fill='%2314513a'/%3E%3Cpath d='M40 20L35 30h10zM40 38l-6 12h12zM40 58l-8 16h16z' fill='%23fff' opacity='.75'/%3E%3C/g%3E%3Cg transform='translate(170,0) scale(1.0)'%3E%3Crect x='38' y='98' width='4' height='12' fill='%232a1a10'/%3E%3Cpath d='M40 20L26 52H54Z' fill='%230f3b27'/%3E%3Cpath d='M40 38L22 74H58Z' fill='%2314513a'/%3E%3Cpath d='M40 58L18 98H62Z' fill='%230f3b27'/%3E%3Cpath d='M40 20L35 30h10zM40 38l-6 12h12zM40 58l-8 16h16z' fill='%23fff' opacity='.75'/%3E%3C/g%3E%3Cg transform='translate(255,34) scale(0.6)'%3E%3Crect x='38' y='98' width='4' height='12' fill='%232a1a10'/%3E%3Cpath d='M40 20L26 52H54Z' fill='%2314513a'/%3E%3Cpath d='M40 38L22 74H58Z' fill='%230f3b27'/%3E%3Cpath d='M40 58L18 98H62Z' fill='%2314513a'/%3E%3Cpath d='M40 20L35 30h10zM40 38l-6 12h12zM40 58l-8 16h16z' fill='%23fff' opacity='.75'/%3E%3C/g%3E%3C/svg%3E"); background-repeat: repeat-x; background-position: left bottom; }
 html.ev-tahunbaru .ev-scene   { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='130' viewBox='0 0 300 130'%3E%3Crect x='0' y='35' width='30' height='95' fill='%230b0e22'/%3E%3Crect x='4' y='41' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='18' y='41' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='4' y='50' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='11' y='50' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='11' y='59' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='18' y='59' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='25' y='59' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='4' y='68' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='11' y='68' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='25' y='68' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='11' y='77' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='11' y='86' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='18' y='95' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='25' y='95' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='4' y='104' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='11' y='104' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='4' y='113' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='11' y='122' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='25' y='122' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='33' y='64' width='28' height='66' fill='%230b0e22'/%3E%3Crect x='47' y='50' width='1.5' height='14' fill='%230b0e22'/%3E%3Crect x='37' y='70' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='44' y='79' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='37' y='88' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='51' y='88' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='37' y='97' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='37' y='106' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='44' y='115' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='37' y='124' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='51' y='124' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='62' y='36' width='28' height='94' fill='%230b0e22'/%3E%3Crect x='66' y='42' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='73' y='42' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='73' y='51' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='80' y='60' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='66' y='69' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='73' y='69' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='80' y='69' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='66' y='78' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='73' y='78' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='80' y='78' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='66' y='87' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='66' y='96' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='80' y='96' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='66' y='105' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='66' y='114' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='80' y='114' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='73' y='123' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='91' y='82' width='18' height='48' fill='%230b0e22'/%3E%3Crect x='100' y='68' width='1.5' height='14' fill='%230b0e22'/%3E%3Crect x='95' y='88' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='102' y='88' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='102' y='97' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='113' y='85' width='20' height='45' fill='%230b0e22'/%3E%3Crect x='117' y='91' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='124' y='91' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='117' y='100' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='124' y='100' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='137' y='60' width='18' height='70' fill='%230b0e22'/%3E%3Crect x='146' y='46' width='1.5' height='14' fill='%230b0e22'/%3E%3Crect x='141' y='93' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='148' y='93' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='148' y='102' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='141' y='111' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='148' y='111' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='141' y='120' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='158' y='53' width='28' height='77' fill='%230b0e22'/%3E%3Crect x='172' y='39' width='1.5' height='14' fill='%230b0e22'/%3E%3Crect x='162' y='77' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='169' y='77' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='162' y='86' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='169' y='86' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='176' y='95' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='169' y='104' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='176' y='113' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='162' y='122' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='169' y='122' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='187' y='65' width='26' height='65' fill='%230b0e22'/%3E%3Crect x='205' y='71' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='191' y='80' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='205' y='80' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='205' y='89' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='191' y='98' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='198' y='98' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='191' y='116' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='198' y='116' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='205' y='116' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='217' y='47' width='17' height='83' fill='%230b0e22'/%3E%3Crect x='221' y='53' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='228' y='53' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='221' y='80' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='228' y='80' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='221' y='89' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='221' y='98' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='228' y='98' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='221' y='107' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='221' y='116' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='234' y='76' width='21' height='54' fill='%230b0e22'/%3E%3Crect x='244' y='62' width='1.5' height='14' fill='%230b0e22'/%3E%3Crect x='245' y='82' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='238' y='91' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='238' y='100' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='238' y='109' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='255' y='55' width='28' height='75' fill='%230b0e22'/%3E%3Crect x='259' y='61' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='273' y='61' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='266' y='70' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='273' y='70' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='266' y='79' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='273' y='79' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='259' y='88' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='273' y='88' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='259' y='106' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='259' y='115' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='259' y='124' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='266' y='124' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='287' y='37' width='32' height='93' fill='%230b0e22'/%3E%3Crect x='298' y='43' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='305' y='43' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='312' y='43' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='291' y='52' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='298' y='52' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='305' y='52' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='312' y='52' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='298' y='61' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='312' y='61' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='291' y='70' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='305' y='79' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='312' y='79' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='291' y='88' width='3' height='3' fill='%23f5b700' opacity='0.5'/%3E%3Crect x='291' y='97' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='305' y='97' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='312' y='106' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='291' y='115' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3Crect x='305' y='115' width='3' height='3' fill='%23f5b700' opacity='0.7'/%3E%3Crect x='291' y='124' width='3' height='3' fill='%23f5b700' opacity='0.9'/%3E%3C/svg%3E");  background-repeat: repeat-x; background-position: left bottom; height: min(26vh, 210px); }
 html.ev-ramadhan .ev-scene,
@@ -113,23 +114,54 @@ html.ev-natal .ev-strip.s-b { background-image: url("data:image/svg+xml,%3Csvg x
 @keyframes evBlinkO { from { opacity: 1; } to { opacity: .25; } }
 html.ev-kemerdekaan .ev-strip { height: 22px; background-size: 72px 22px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='22' viewBox='0 0 72 22'%3E%3Cpath d='M0 1H72' stroke='%23dddddd' stroke-width='1.5'/%3E%3Cpath d='M0 1H36L18 21Z' fill='%23e11d2e'/%3E%3Cpath d='M36 1H72L54 21Z' fill='%23ffffff'/%3E%3C/svg%3E"); }
 
+/* Lampu hias kecil yang berkedip bergantian di sepanjang garis cahaya */
+html.ev-tahunbaru .ev-strip::before, html.ev-tahunbaru .ev-strip::after,
+html.ev-ramadhan .ev-strip::before,  html.ev-ramadhan .ev-strip::after,
+html.ev-idulfitri .ev-strip::before, html.ev-idulfitri .ev-strip::after,
+html.ev-iduladha .ev-strip::before,  html.ev-iduladha .ev-strip::after,
+html.ev-halloween .ev-strip::before, html.ev-halloween .ev-strip::after,
+html.ev-valentine .ev-strip::before, html.ev-valentine .ev-strip::after {
+    content: ''; position: absolute; left: 0; right: 0; top: 2px; height: 12px; pointer-events: none;
+    background-image: radial-gradient(circle at 50% 5px, rgba(var(--ev-glow), 1) 0 2px, rgba(var(--ev-glow), .32) 2.5px 5px, transparent 6px);
+    background-size: 44px 12px; background-repeat: repeat-x;
+    animation: evBlinkO 1.7s ease-in-out infinite alternate;
+}
+html.ev-tahunbaru .ev-strip::after, html.ev-ramadhan .ev-strip::after, html.ev-idulfitri .ev-strip::after,
+html.ev-iduladha .ev-strip::after, html.ev-halloween .ev-strip::after, html.ev-valentine .ev-strip::after {
+    background-position: 22px 0; animation-direction: alternate-reverse;
+}
+
 /* ---------- Hiasan gantung ---------- */
 .ev-hang { position: fixed; left: 0; right: 0; top: var(--ev-nav-h, 70px); height: 0; z-index: 998; pointer-events: none; }
 .ev-hang-item {
     position: absolute; top: 0; display: flex; flex-direction: column; align-items: center; line-height: 0;
-    transform-origin: 50% 0; animation: evSwing 3.4s ease-in-out infinite alternate;
+    transform-origin: 50% 0;
     filter: drop-shadow(0 4px 8px rgba(0, 0, 0, .45));
+    animation: evSwing var(--ev-dur, 3.4s) ease-in-out infinite alternate;
 }
-.ev-hang-item::before { content: ''; width: 1px; height: var(--ev-len, 30px); background: rgba(255, 255, 255, .35); }
-.ev-hang-item.t-lantern { filter: drop-shadow(0 0 9px rgba(255, 200, 80, .7)); }
-.ev-hang-item.t-crescent { filter: drop-shadow(0 0 8px rgba(255, 233, 160, .6)); }
-.ev-hang-item.t-star { filter: drop-shadow(0 0 8px rgba(255, 212, 71, .7)); }
-.ev-hang-item.t-pumpkin { filter: drop-shadow(0 0 9px rgba(255, 122, 0, .6)); }
-.ev-hang-item.t-heart { filter: drop-shadow(0 0 8px rgba(255, 77, 141, .6)); }
-.ev-hang-item.t-flag { animation: none; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .45)); }
+.ev-hang-item::before { content: ''; width: 1px; height: var(--ev-len, 30px); background: linear-gradient(rgba(255, 255, 255, .12), rgba(255, 255, 255, .45)); }
+/* Yang menyala: cahayanya berdenyut pelan */
+.ev-hang-item.t-lantern, .ev-hang-item.t-crescent, .ev-hang-item.t-star, .ev-hang-item.t-pumpkin,
+.ev-hang-item.t-heart, .ev-hang-item.t-ghost, .ev-hang-item.t-bell {
+    animation: evSwing var(--ev-dur, 3.4s) ease-in-out infinite alternate, evHalo 2.4s ease-in-out infinite alternate;
+}
+.ev-hang-item.t-lantern  { --hc: 255, 200, 80; }
+.ev-hang-item.t-crescent { --hc: 255, 233, 160; }
+.ev-hang-item.t-star     { --hc: 255, 212, 71; }
+.ev-hang-item.t-pumpkin  { --hc: 255, 140, 20; }
+.ev-hang-item.t-heart    { --hc: 255, 77, 141; }
+.ev-hang-item.t-ghost    { --hc: 196, 166, 255; }
+.ev-hang-item.t-bell     { --hc: 255, 220, 120; }
+.ev-hang-item.t-flag { animation: none; margin-top: 24px; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .45)); }
 .ev-hang-item.t-flag::before { display: none; }
-@keyframes evSwing { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
-@keyframes evWave { from { transform: skewY(-5deg) scaleX(1); } to { transform: skewY(5deg) scaleX(.92); } }
+@keyframes evSwing {
+    from { transform: rotate(calc(var(--ev-ang, 6deg) * -1)); }
+    to   { transform: rotate(var(--ev-ang, 6deg)); }
+}
+@keyframes evHalo {
+    from { filter: drop-shadow(0 0 4px rgba(var(--hc, 255, 255, 255), .4)); }
+    to   { filter: drop-shadow(0 0 14px rgba(var(--hc, 255, 255, 255), .95)); }
+}
 
 /* ---------- Partikel ---------- */
 .ev-p { position: absolute; top: 0; will-change: transform, opacity; pointer-events: none; line-height: 1; }
@@ -165,14 +197,78 @@ html.ev-kemerdekaan .ev-strip { height: 22px; background-size: 72px 22px; backgr
 /* ---------- Kembang api ---------- */
 .ev-fireworks { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 995; pointer-events: none; }
 
+/* ---------- Vinyet: tepi layar sedikit gelap, cahaya event turun dari atas ---------- */
+.ev-vignette {
+    inset: 0;
+    background: radial-gradient(70% 45% at 50% 0%, rgba(var(--ev-glow), .12), transparent 70%),
+                radial-gradient(130% 100% at 50% 45%, transparent 55%, rgba(0, 0, 0, .4) 100%);
+}
+
+/* ---------- Pola bintang segi delapan (Ramadhan, Idul Fitri, Idul Adha) ---------- */
+.ev-pattern {
+    inset: 0; opacity: .55;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffe9a0' stroke-opacity='.17' stroke-width='1'%3E%3Cpath d='M16 16h32v32H16z'/%3E%3Cpath d='M32 9.4L54.6 32 32 54.6 9.4 32z'/%3E%3Ccircle cx='32' cy='32' r='5'/%3E%3C/g%3E%3Cg fill='%23ffe9a0' fill-opacity='.15'%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='64' cy='0' r='2'/%3E%3Ccircle cx='0' cy='64' r='2'/%3E%3Ccircle cx='64' cy='64' r='2'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 64px 64px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .4) 45%, transparent 78%);
+            mask-image: linear-gradient(to bottom, #000 0%, rgba(0, 0, 0, .4) 45%, transparent 78%);
+}
+
+/* ---------- Cahaya berdenyut seperti detak jantung (Valentine) ---------- */
+.ev-bloom {
+    left: 50%; bottom: -22vh; width: 130vw; height: 64vh; margin-left: -65vw; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(255, 90, 150, .3), rgba(255, 90, 150, .08) 60%, transparent 100%);
+    transform-origin: 50% 70%; animation: evBeat 3.4s ease-in-out infinite;
+}
+@keyframes evBeat {
+    0%, 100% { transform: scale(1);    opacity: .75; }
+    12%      { transform: scale(1.07); opacity: 1; }
+    24%      { transform: scale(1);    opacity: .8; }
+    36%      { transform: scale(1.05); opacity: .95; }
+    55%      { transform: scale(1);    opacity: .75; }
+}
+
+/* ---------- Ombak merah putih mengalir pelan di bawah layar (Kemerdekaan) ---------- */
+html.ev-kemerdekaan .ev-scene {
+    height: 130px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='130' viewBox='0 0 400 130'%3E%3Cpath d='M0 62Q100 34 200 62T400 62V130H0Z' fill='%23e11d2e' fill-opacity='.85'/%3E%3C/svg%3E"),
+                      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='130' viewBox='0 0 400 130'%3E%3Cpath d='M0 92Q100 64 200 92T400 92V130H0Z' fill='%23ffffff' fill-opacity='.55'/%3E%3C/svg%3E");
+    background-size: 400px 130px, 400px 130px;
+    background-repeat: repeat-x;
+    background-position: 0 100%, 0 100%;
+    animation: evWaveRun 24s linear infinite;
+}
+html.ev-ready.ev-kemerdekaan .ev-scene { opacity: .7; }
+@keyframes evWaveRun { to { background-position: 400px 100%, -400px 100%; } }
+
+/* ---------- Bintang jatuh ---------- */
+.ev-meteor {
+    position: fixed; z-index: -2; pointer-events: none; width: 140px; height: 2px; border-radius: 2px; opacity: 0;
+    background: linear-gradient(90deg, #fff, rgba(255, 255, 255, .45) 28%, transparent);
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, .9));
+    transform-origin: 0 50%; rotate: -33deg;
+    animation: evMeteor linear infinite;
+}
+@keyframes evMeteor {
+    0%   { translate: 0 0; opacity: 0; }
+    1.5% { opacity: 1; }
+    8%   { translate: -62vh 40vh; opacity: 0; }
+    100% { translate: -62vh 40vh; opacity: 0; }
+}
+
+/* ---------- Semua hiasan muncul pelan-pelan saat halaman dibuka ---------- */
+.ev-hang, .ev-strip, .ev-front, .ev-fireworks { opacity: 0; transition: opacity 1.4s ease; }
+html.ev-ready .ev-hang, html.ev-ready .ev-strip, html.ev-ready .ev-front, html.ev-ready .ev-fireworks { opacity: 1; }
+
 /* ---------- HP kecil & pengguna yang mematikan animasi ---------- */
 @media (max-width: 600px) {
     .ev-hang-item:nth-child(2), .ev-hang-item:nth-child(3) { display: none; }
     .ev-hang-item.t-flag:nth-child(n) { display: flex; }
     .ev-orb { width: 60px; height: 60px; right: 5%; }
+    .ev-pattern { opacity: .35; }
     html.ev-halloween .ev-orb { width: 76px; height: 76px; }
     html.ev-ramadhan .ev-orb, html.ev-idulfitri .ev-orb, html.ev-iduladha .ev-orb { box-shadow: inset -16px 6px 0 0 #ffe9a0; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .ev-hang-item, .ev-strip, .ev-aurora, .ev-fog, .ev-bokeh, .ev-bat, .ev-bat-in, .ev-bat svg { animation: none !important; }
+    .ev-hang-item, .ev-strip, .ev-strip::before, .ev-strip::after, .ev-aurora, .ev-fog, .ev-bokeh, .ev-bloom, .ev-meteor,
+    html.ev-kemerdekaan .ev-scene, .ev-bat, .ev-bat-in, .ev-bat svg { animation: none !important; }
 }
