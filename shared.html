@@ -117,14 +117,17 @@
         .xt-ad::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,#4fc3f7,#9aa5d6 55%,#ffb341)}
         .xt-ad-icons{position:absolute;left:8px;top:11px;width:72px;height:28px;pointer-events:none}
         .xt-ad-card{position:absolute;top:2px;width:25px;height:25px;border-radius:8px;border:1px solid rgba(255,255,255,.38);background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.06));display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+        .xt-ad-card{--r:0deg;transform:rotate(var(--r));animation:xtPop 3s ease-in-out infinite}
+        @keyframes xtPop{0%,34%,100%{transform:rotate(var(--r)) translateY(0) scale(1);border-color:rgba(255,255,255,.38);box-shadow:0 2px 6px rgba(0,0,0,.3)}8%{transform:rotate(calc(var(--r) + 8deg)) translateY(-4px) scale(1.18);border-color:rgba(255,255,255,.8);box-shadow:0 5px 12px rgba(255,255,255,.22)}16%{transform:rotate(calc(var(--r) - 8deg)) translateY(-4px) scale(1.18);border-color:rgba(255,255,255,.8)}26%{transform:rotate(var(--r)) translateY(0) scale(1.04)}}
         .xt-ad-card svg{width:13px;height:13px;display:block}
-        .xt-ad-card.c1{left:0;transform:rotate(-7deg)}
+        .xt-ad-card.c1{left:0;--r:-7deg}
         .xt-ad-card.c2{left:21px;top:0;width:28px;height:28px;z-index:2;background:linear-gradient(145deg,rgba(255,255,255,.3),rgba(255,255,255,.1))}
         .xt-ad-card.c2 svg{width:15px;height:15px}
-        .xt-ad-card.c3{left:44px;transform:rotate(7deg)}
+        .xt-ad-card.c3{left:44px;--r:7deg;animation-delay:2s}
+        .xt-ad-card.c2{animation-delay:1s}
         .xt-ad-text{position:absolute;left:88px;right:72px;top:8px;overflow:hidden}
         .xt-ad-title{display:block;font-size:16px;line-height:19px;font-weight:700;color:#fff;letter-spacing:-.2px;overflow:hidden;text-overflow:ellipsis}
-        .xt-ad-title b{font-weight:700;color:#ffa726}
+        .xt-ad-title b{font-weight:700;color:#fff}
         .xt-ad-subs{position:relative;display:block;height:14px;margin-top:1px}
         .xt-ad-sub{position:absolute;left:0;top:0;font-size:clamp(7.5px,calc((100cqw - 165px)/17.5),10px);line-height:14px;color:#d3d8ee;opacity:0;animation:xtSub 6s infinite}
         .xt-ad-sub.s2{animation-delay:3s}
@@ -132,7 +135,7 @@
         .xt-ad-btn{position:absolute;right:8px;top:13px;width:58px;height:24px;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:12px;font-weight:700;color:#1d1306;background:linear-gradient(180deg,#ffc94d,#ff9a1f);box-shadow:0 2px 8px rgba(255,160,30,.45),inset 0 1px 0 rgba(255,255,255,.5)}
         .xt-ad-btn::before{content:"";position:absolute;top:0;bottom:0;width:16px;left:-24px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:xtShine 3s infinite}
         @keyframes xtShine{0%,60%{left:-24px}100%{left:70px}}
-        @media (prefers-reduced-motion:reduce){.xt-ad-sub{animation:none}.xt-ad-sub.s1{opacity:1}.xt-ad-btn::before{animation:none}}
+        @media (prefers-reduced-motion:reduce){.xt-ad-sub{animation:none}.xt-ad-card{animation:none}.xt-ad-sub.s1{opacity:1}.xt-ad-btn::before{animation:none}}
         .share-btn-full{width:100%;display:flex;justify-content:center;align-items:center;gap:.6rem;padding:.8rem 1.2rem;border-radius:12px;font-weight:600;font-size:.92rem;color:#fff;cursor:pointer;background:transparent;border:1px solid rgba(0,168,255,.5);transition:background .2s}
         .share-btn-full:hover{background:rgba(0,168,255,.14)}
 
