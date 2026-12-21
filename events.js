@@ -44,9 +44,9 @@
     // meteors = jumlah bintang jatuh | glow = partikel bercahaya
     var FX = {
         natal: {
-            layers: ['scene', 'aurora'], strips: ['w', 'a', 'b'], meteors: 2,
+            layers: ['scene', 'aurora'], strips: ['w', 'a', 'b'], meteors: 2, sleigh: true,
             mode: 'fall', n: 44, glow: true, chars: ['❄', '❅', '❆'], colors: ['#ffffff', '#dff3ff'], size: [9, 24],
-            hang: [['bell', 5, 26], ['star', 14, 44], ['bauble', 86, 36, '#2ecc71'], ['bauble', 95, 22, '#e63946']]
+            hang: [['bell', 5, 26], ['star', 14, 44], ['wreath', 86, 34], ['bauble', 95, 22, '#e63946']]
         },
         tahunbaru: {
             layers: ['scene'], strips: [''], bokeh: 9,
@@ -228,6 +228,34 @@
                 "<path d='" + stripe(4, 16, 2.4) + "' fill='#e11d2e'>" + wave(4, 16) + "</path>" +
                 "<path d='" + stripe(16, 28, 2.4) + "' fill='#ffffff'>" + wave(16, 28) + "</path></svg>";
         },
+        wreath: function () {
+            var dots = '';
+            [[17, 6, 0], [26.5, 10, 0], [28, 21, 0], [20, 27, 0], [8, 24, 0], [6.5, 12, 0]].forEach(function (b) {
+                dots += "<circle cx='" + b[0] + "' cy='" + b[1] + "' r='1.6' fill='#e63946'/>";
+            });
+            return "<svg viewBox='0 0 34 38' width='32' height='36'>" +
+                "<circle cx='17' cy='16' r='11' fill='none' stroke='#165c30' stroke-width='7'/>" +
+                "<circle cx='17' cy='16' r='11' fill='none' stroke='#2fae5c' stroke-width='3.200' stroke-dasharray='3 2.200'/>" + dots +
+                "<path d='M17 28l-6 7 2-8zM17 28l6 7-2-8z' fill='#c92a38'/><path d='M17 27c-5-4-8-1-6 1.500zM17 27c5-4 8-1 6 1.500z' fill='#e63946'/><circle cx='17' cy='27.500' r='1.800' fill='#a81f2c'/></svg>";
+        },
+        sleigh: function () {
+            function deer(cx, lead) {
+                return "<ellipse cx='" + cx + "' cy='27' rx='11' ry='5' fill='#9a6330'/>" +
+                    "<path d='M" + (cx + 8) + ' 24l5-7M' + (cx - 11) + " 25l-3 2' stroke='#9a6330' stroke-width='3.500' stroke-linecap='round' fill='none'/>" +
+                    "<circle cx='" + (cx + 14) + "' cy='17' r='3.600' fill='#a8693a'/>" +
+                    "<path d='M" + (cx + 13) + ' 14l-1-6m1 3l-3-2M' + (cx + 16) + " 14l1-6m-1 3l3-2' stroke='#e0bb7a' stroke-width='1' fill='none' stroke-linecap='round'/>" +
+                    "<path d='M" + (cx - 7) + ' 31l-5 7M' + (cx - 4) + ' 31l3 8M' + (cx + 5) + ' 31l5 6M' + (cx + 8) + " 31l-2 8' stroke='#7a4a20' stroke-width='1.800' stroke-linecap='round' fill='none'/>" +
+                    (lead ? "<circle cx='" + (cx + 17.600) + "' cy='18.500' r='4' fill='#ff3030' opacity='.35'/><circle cx='" + (cx + 17.600) + "' cy='18.500' r='1.700' fill='#ff3b3b'/>" : '');
+            }
+            return "<svg viewBox='0 0 150 48' width='150' height='48'>" +
+                "<path d='M42 29L78 27M78 27L112 27' stroke='#c9a24a' stroke-width='.9' fill='none'/>" +
+                deer(78, false) + deer(112, true) +
+                "<path d='M4 41q20 4 40 0M4 41q-4-4 0-9' stroke='#e8c25a' stroke-width='2' fill='none' stroke-linecap='round'/>" +
+                "<path d='M8 24h34q0 12-8 14H16q-8-2-8-14z' fill='#d62839'/><path d='M8 24h34' stroke='#ffd447' stroke-width='1.600'/>" +
+                "<path d='M17 24q3-9 12 0z' fill='#e63946'/><circle cx='25' cy='17.500' r='4.300' fill='#ffd9b3'/><circle cx='25' cy='20.500' r='2.800' fill='#fff'/>" +
+                "<path d='M20.500 16q5-9 11-1z' fill='#e63946'/><circle cx='32' cy='14.500' r='1.700' fill='#fff'/>" +
+                "<rect x='30' y='29' width='9' height='7' rx='1' fill='#2ecc71'/><path d='M34.500 29v7M30 32.500h9' stroke='#ffd447' stroke-width='1'/></svg>";
+        },
         bat: function () {
             return "<svg viewBox='0 0 40 20' width='38' height='19'><path d='M20 8c-3-5-8-7-16-6 3 2 4 5 4 8 2-2 5-2 7 1 1-2 3-3 5-3s4 1 5 3c2-3 5-3 7-1 0-3 1-6 4-8-8-1-13 1-16 6z' fill='#2b1747' stroke='#a855f7' stroke-opacity='.7' stroke-width='.8'/></svg>";
         }
@@ -327,6 +355,18 @@
             m.addEventListener('animationiteration', (function (node) { return function () { place(node); }; })(m));
             document.body.appendChild(m);
         }
+    }
+
+    // Kereta Santa: melintas sesekali, tinggi lintasan diacak lagi tiap putaran
+    function buildSleigh() {
+        var s = hidden(el('div', 'ev-sleigh')), inner = el('span', 'ev-sleigh-in');
+        function place() { s.style.top = rand(9, 26) + 'vh'; }
+        place();
+        s.style.animationDelay = '-47s';                     // muncul pertama kali sekitar 5 detik setelah halaman dibuka
+        s.addEventListener('animationiteration', place);
+        inner.innerHTML = ART.sleigh();
+        s.appendChild(inner);
+        document.body.appendChild(s);
     }
 
     function buildHang(items) {
@@ -458,6 +498,7 @@
         if (fx.bokeh) buildBokeh(fx.bokeh);
         if (fx.bats) buildBats(fx.bats);
         if (fx.meteors) buildMeteors(window.innerWidth < 600 ? 1 : fx.meteors);
+        if (fx.sleigh) buildSleigh();
         if (fx.fireworks) fireworks(fx.fireworks);
     }
 
