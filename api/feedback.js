@@ -10,7 +10,7 @@ export default async function handler(req, res) {
 
     const host = String(req.headers.host || '').split(':')[0].toLowerCase();
     const origin = req.headers.origin;
-    const allowedHosts = ['faizcraftmc.vercel.app', 'localhost', '127.0.0.1'];
+    const allowedHosts = ['web-seting.vercel.app', 'localhost', '127.0.0.1'];
 
     if (origin) {
         let originHost = '';
