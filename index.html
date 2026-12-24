@@ -562,7 +562,7 @@ function renderBannerSlider() {
                 <p class="banner-desc">${desc}</p>
                 <div class="banner-meta">
                     ${rating > 0 ? `<span><i class="fas fa-star"></i> ${rating.toFixed(1)}</span>` : ''}
-                    ${item.creator ? `<span>by ${safeEscape(item.creator)}</span>` : ''}
+                    ${item.creator ? `<span><span class="creator-by">By</span> ${safeEscape(item.creator)}</span>` : ''}
                 </div>
             </div>
             <button type="button" class="banner-download" data-id="${safeEscape(item.id)}">
@@ -1107,7 +1107,7 @@ function buildMiniCard(item) {
     <div class="mini-card" data-id="${safeEscape(item.id)}" role="link" tabindex="0" aria-label="${title}">
         <div class="mini-img"><img src="${safeEscape(imgUrl)}" alt="${title}" loading="lazy" onerror="this.src='${DEFAULT_IMAGE}'"></div>
         <div class="mini-title">${title}</div>
-        <div class="mini-creator">${item.creator ? `By ${safeEscape(item.creator)}` : '&nbsp;'}</div>
+        <div class="mini-creator">${item.creator ? `<span class="creator-by">By</span> ${safeEscape(item.creator)}` : '&nbsp;'}</div>
         <div class="mini-type">${getCategoryIcon(item.category)} ${safeEscape(getCategoryLabel(item.category))}</div>
     </div>`;
 }
@@ -1220,7 +1220,7 @@ function renderItems() {
             : `<span class="rating-display no-rating"><i class="far fa-star"></i> —</span>`;
         
         const creatorDisplay = item.creator 
-            ? `<span class="creator-display">by ${safeEscape(item.creator)}</span>` 
+            ? `<span class="creator-display"><span class="creator-by">By</span> ${safeEscape(item.creator)}</span>` 
             : '';
         
         const pinnedBadge = item.pinned ? '<span style="background:#fbaab5;color:#0a0c15;font-size:0.5rem;padding:0.1rem 0.5rem;border-radius:30px;font-weight:700;margin-left:0.5rem;">📌</span>' : '';

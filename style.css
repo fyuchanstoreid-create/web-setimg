@@ -1742,3 +1742,8 @@ html:has(#feedbackModal.show) body, html:has(#tutorialModal.show) body { overflo
 .mini-creator { width: 0; min-width: 100%; margin-top: 0.15rem; font-size: 0.64rem; line-height: 0.9rem; font-style: italic; font-weight: 600; color: rgba(0, 168, 255, 0.9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .card, .card-content { min-width: 0; }
 .card-title { line-height: 1.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* "By" pink gradasi seperti nama FaizCraftMC, nama kreator putih */
+.mini-creator, .creator-display { color: #fff; }
+.creator-display { background: rgba(255, 255, 255, 0.06); }
+.creator-by { background: linear-gradient(135deg, #ffd6dc 0%, #fbaab5 50%, #f26d80 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; padding-right: 0.1em; }
