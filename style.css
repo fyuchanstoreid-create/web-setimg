@@ -1736,3 +1736,9 @@ html:has(#feedbackModal.show) body, html:has(#tutorialModal.show) body { overflo
 
 /* ===== "IKUTI FAIZCRAFTMC" TAMPIL JUGA DI PENGUMUMAN & PENGATURAN ===== */
 #announcePage, #settingsPage { margin-bottom: 0; padding-bottom: 0.5rem; }
+
+/* ===== NAMA PACK SATU BARIS + NAMA KREATOR ===== */
+.mini-title { display: block; min-height: 0; line-height: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-creator { width: 0; min-width: 100%; margin-top: 0.15rem; font-size: 0.64rem; line-height: 0.9rem; font-style: italic; font-weight: 600; color: rgba(0, 168, 255, 0.9); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card, .card-content { min-width: 0; }
+.card-title { line-height: 1.5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

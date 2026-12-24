@@ -1107,9 +1107,28 @@ function buildMiniCard(item) {
     <div class="mini-card" data-id="${safeEscape(item.id)}" role="link" tabindex="0" aria-label="${title}">
         <div class="mini-img"><img src="${safeEscape(imgUrl)}" alt="${title}" loading="lazy" onerror="this.src='${DEFAULT_IMAGE}'"></div>
         <div class="mini-title">${title}</div>
+        <div class="mini-creator">${item.creator ? `By ${safeEscape(item.creator)}` : '&nbsp;'}</div>
         <div class="mini-type">${getCategoryIcon(item.category)} ${safeEscape(getCategoryLabel(item.category))}</div>
     </div>`;
 }
+
+// Nama pack selalu satu baris: font mengecil kalau nama lebih lebar dari card
+function fitTitle(el) {
+    el.style.fontSize = '';
+    if (!el.clientWidth) return;
+    const min = el.classList.contains('card-title') ? 13 : 10;
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth && size > min) {
+        size -= 0.5;
+        el.style.fontSize = size + 'px';
+    }
+}
+const titleObserver = window.ResizeObserver ? new ResizeObserver(entries => entries.forEach(e => fitTitle(e.target))) : null;
+function watchTitles(grid) {
+    if (titleObserver) titleObserver.disconnect();
+    grid.querySelectorAll('.mini-title, .card-title').forEach(el => titleObserver ? titleObserver.observe(el) : fitTitle(el));
+}
+if (document.fonts) document.fonts.addEventListener('loadingdone', () => document.querySelectorAll('.mini-title, .card-title').forEach(fitTitle));
 
 // Beranda: Populer, lalu "terbaru" untuk tiap kategori, masing-masing satu baris mendatar
 function renderSections(items, t) {
@@ -1141,6 +1160,7 @@ function renderSections(items, t) {
         <div class="row-track" data-key="${sec.key}">${sec.items.map(buildMiniCard).join("")}</div>
     </section>`).join("");
     
+    watchTitles(grid);
     grid.querySelectorAll(".row-track").forEach(el => { if (saved[el.dataset.key]) el.scrollLeft = saved[el.dataset.key]; });
 }
 
@@ -1222,6 +1242,8 @@ function renderItems() {
             </div>
         </div>`; 
     }).join("");
+    
+    watchTitles(grid);
     
     document.querySelectorAll(".card").forEach(card => { 
         card.addEventListener("click", () => { 
